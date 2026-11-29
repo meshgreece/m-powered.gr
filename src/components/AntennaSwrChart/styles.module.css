@@ -1,0 +1,82 @@
+.root {
+  --swr-35: var(--tw-green);
+  --swr-mikrotik: var(--tw-blue);
+  --swr-24: var(--tw-orange);
+  --swr-55: #8250df;
+}
+
+:global([data-theme='dark']) .root {
+  --swr-55: #bc8cff;
+}
+
+.box {
+  width: 100%;
+  min-width: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--tw-border);
+  stroke-width: 1;
+}
+
+.tick {
+  fill: var(--tw-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.band {
+  fill: color-mix(in srgb, var(--tw-blue) 22%, transparent);
+}
+
+.bandLabel {
+  fill: var(--tw-blue);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.curve {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.tone35 {
+  stroke: var(--swr-35);
+}
+
+.toneMikrotik {
+  stroke: var(--swr-mikrotik);
+}
+
+.tone24 {
+  stroke: var(--swr-24);
+}
+
+.tone55 {
+  stroke: var(--swr-55);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--tw-muted);
+  font-size: 0.875rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

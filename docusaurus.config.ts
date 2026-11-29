@@ -28,6 +28,18 @@ const config: Config = {
     defaultLocale: 'el',
     locales: ['el'],
   },
+  plugins: [
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'community',
+        path: 'community',
+        routeBasePath: 'community',
+        sidebarPath: './sidebarsCommunity.ts',
+        editUrl: 'https://github.com/meshgreece/m-powered.gr/tree/master/',
+      },
+    ],
+  ],
   presets: [
     [
       'classic',
@@ -77,6 +89,13 @@ const config: Config = {
           position: 'left',
           label: 'Οδηγοί',
         },
+        {
+          type: 'docSidebar',
+          sidebarId: 'communitySidebar',
+          docsPluginId: 'community',
+          position: 'left',
+          label: 'Από την κοινότητα',
+        },
         {to: '/blog', label: 'Ενημερώσεις', position: 'left'},
         {to: '/status', label: 'Κατάσταση', position: 'left'},
         {
@@ -105,6 +124,7 @@ const config: Config = {
           href: 'https://meshtastic.org/',
           label: 'Meshtastic Project',
           position: 'left',
+          className: 'navbar-meshtastic-link',
         },
         {
           href: 'https://github.com/meshgreece/m-powered.gr',
@@ -160,6 +180,10 @@ const config: Config = {
             {
               label: 'Εργαλεία κοινότητας',
               to: '/docs/community-tools',
+            },
+            {
+              label: 'Από την κοινότητα',
+              to: '/community',
             },
             {
               label: 'Πολιτική απορρήτου',

@@ -1,0 +1,35 @@
+.credit {
+  margin: 0 0 var(--ifm-leading);
+}
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.875rem;
+}
+
+.author {
+  color: var(--ifm-font-color-base);
+}
+
+.pill {
+  padding: 2px 8px;
+  border: 1px solid var(--ifm-color-emphasis-500);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.note {
+  margin: 6px 0 0;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.8125rem;
+}

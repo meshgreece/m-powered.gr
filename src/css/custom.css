@@ -42,9 +42,20 @@
   --ifm-hero-text-color: #ffffff;
 }
 
-/* Header reduction sequence; the mobile sidebar takes over at 996px. */
+/* Header reduction sequence; the mobile sidebar takes over at 996px.
+   Items never wrap; the title truncates when space runs short. */
+.navbar__item {
+  white-space: nowrap;
+}
+
 @media (max-width: 1300px) {
   .navbar__title {
+    display: none;
+  }
+}
+
+@media (max-width: 1460px) {
+  .navbar__link.navbar-meshtastic-link {
     display: none;
   }
 }
