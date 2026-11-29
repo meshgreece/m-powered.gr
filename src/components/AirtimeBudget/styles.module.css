@@ -1,0 +1,118 @@
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+}
+
+.root {
+  --ab-position: var(--tw-blue);
+  --ab-telemetry: var(--tw-orange);
+  --ab-nodeinfo: #8250df;
+  --ab-messages: var(--tw-green);
+  --ab-overlap: var(--tw-red);
+  margin: 12px 0;
+}
+
+:global([data-theme='dark']) .root {
+  --ab-nodeinfo: #bc8cff;
+}
+
+.strip {
+  display: grid;
+  gap: 4px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 2.5em 1fr;
+  align-items: center;
+  gap: 6px;
+}
+
+.rowLabel {
+  color: var(--tw-muted);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.track {
+  position: relative;
+  height: 22px;
+  background: var(--tw-surface);
+  border: 1px solid var(--tw-border);
+  border-radius: 3px;
+}
+
+.block {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  min-width: 4px;
+  border-radius: 2px;
+  opacity: 0.9;
+}
+
+.position {
+  background: var(--ab-position);
+}
+.telemetry {
+  background: var(--ab-telemetry);
+}
+.nodeinfo {
+  background: var(--ab-nodeinfo);
+}
+.messages {
+  background: var(--ab-messages);
+}
+
+/* Overlaps stay red but carry a diagonal stripe so they never rely on colour alone. */
+.overlap {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--ab-overlap) 0 3px,
+    color-mix(in srgb, var(--ab-overlap) 45%, var(--tw-on-ink)) 3px 5px
+  );
+  outline: 1px solid var(--ab-overlap);
+  z-index: 1;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+@container (max-width: 560px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+}
