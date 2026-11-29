@@ -9,7 +9,8 @@ export type NodeTokenState =
   | 'transmitting'
   | 'received'
   | 'silenced'
-  | 'clash';
+  | 'clash'
+  | 'ignored';
 
 export const NODE_TOKEN_RADIUS = 22;
 
@@ -21,6 +22,7 @@ export const NODE_STATE_LABELS: Record<NodeTokenState, string> = {
   received: 'Έλαβε',
   silenced: 'Σιώπησε',
   clash: 'Σύγκρουση',
+  ignored: 'Δεν το προωθεί',
 };
 
 const BADGE_CLASS: Partial<Record<NodeTokenState, string>> = {

@@ -272,6 +272,10 @@
   fill: var(--tw-blue);
   stroke: var(--tw-blue);
 }
+.token_ignored {
+  fill: var(--tw-surface);
+  stroke: var(--tw-line);
+}
 .token_waiting {
   fill: color-mix(in srgb, var(--tw-amber) 15%, var(--tw-surface));
   stroke: var(--tw-amber);

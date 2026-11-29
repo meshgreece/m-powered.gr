@@ -1,0 +1,149 @@
+.board {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.narrow {
+  display: none;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.toggle {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.toggle:disabled {
+  opacity: 0.4;
+}
+
+.toggle:disabled * {
+  cursor: not-allowed;
+}
+
+@container (max-width: 560px) {
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: block;
+  }
+}
+
+.order circle {
+  fill: var(--tw-blue);
+}
+
+.order text {
+  fill: var(--tw-on-accent);
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+/* timing strip */
+.strip {
+  display: grid;
+  gap: 6px;
+  font-size: 0.8125rem;
+}
+
+.stripRow {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.stripLabel {
+  font-weight: 600;
+}
+
+.bands {
+  display: flex;
+  min-width: 0;
+  border: 1px solid var(--tw-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 34px;
+  padding: 2px 4px;
+  border-left: 1px solid var(--tw-border);
+}
+
+.band:first-child {
+  border-left: none;
+}
+
+.bandHead {
+  min-height: 0;
+  color: var(--tw-muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+}
+
+.pill {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 11px;
+  background: var(--tw-blue);
+  color: var(--tw-on-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pillCancelled {
+  background: transparent;
+  border: 1.5px dashed var(--tw-red);
+  color: var(--tw-red);
+}
+
+.pillMuted {
+  background: transparent;
+  border: 1.5px solid var(--tw-line);
+  color: var(--tw-muted);
+}
+
+@container (max-width: 560px) {
+  .pill {
+    padding: 2px 2px;
+    font-size: 0.625rem;
+    letter-spacing: -0.01em;
+  }
+
+  .pillRest {
+    display: none;
+  }
+
+  .stripRow {
+    grid-template-columns: 2.4rem 1fr;
+    gap: 6px;
+  }
+}
