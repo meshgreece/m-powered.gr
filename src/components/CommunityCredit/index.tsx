@@ -1,7 +1,7 @@
 import styles from './styles.module.css';
 
 const NOT_OFFICIAL =
-  'Δουλειά μέλους της κοινότητας, γραμμένη ξανά από το m-powered.gr. Δεν είναι οδηγός του site ούτε σύσταση αγοράς.';
+  'Δουλειά μέλους της κοινότητας, γραμμένη ξανά από το m-powered.gr. Δεν είναι οδηγός του ιστότοπου ούτε σύσταση αγοράς.';
 
 /** Credit strip at the top of every community piece: who did the work, when, and where the original lives. */
 export default function CommunityCredit({

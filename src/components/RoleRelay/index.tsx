@@ -45,7 +45,7 @@ const favoriteOptions = [
 const BANDS: {id: RelayWindow; label: string; flex: number}[] = [
   {id: 'router', label: 'ROUTER', flex: 2},
   {id: 'client', label: 'CLIENT', flex: 3},
-  {id: 'late', label: 'αργά', flex: 2},
+  {id: 'late', label: 'late', flex: 2},
 ];
 
 function nodeState(id: RoleNodeId, step: number, current: RoleStep, full: RelayOutcome): NodeTokenState {
@@ -155,7 +155,7 @@ function TimingStrip({step, current, full}: {step: number; current: RoleStep; fu
                 let pill: {text: string; cls?: string; short?: string} | null = null;
                 if (idx > 0 && win === b.id) pill = {text: `${idx + 1}. εκπέμπει`, short: `${idx + 1}.`};
                 else if (cancelled && win === b.id) pill = {text: 'ακυρώθηκε', cls: styles.pillCancelled};
-                else if (mutes && b.id === 'client') pill = {text: 'δεν προωθεί', cls: styles.pillMuted};
+                else if (mutes && b.id === 'client') pill = {text: 'δεν αναμεταδίδει', cls: styles.pillMuted};
                 return (
                   <span key={b.id} className={styles.band} style={{flex: b.flex}}>
                     {pill && (

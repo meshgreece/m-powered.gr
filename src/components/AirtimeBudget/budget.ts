@@ -134,12 +134,12 @@ const twoDecimals = new Intl.NumberFormat('el-GR', {maximumFractionDigits: 2, us
 export function budgetCaption(_input: BudgetInput, budget: Budget): string {
   const perNode = twoDecimals.format(budget.perNodePercent);
   if (budget.channelPercent < 15) {
-    return `Το κανάλι είναι ελεύθερο το μεγαλύτερο μέρος του χρόνου. Κάθε κόμβος σαν εσένα προσθέτει περίπου ${perNode}%.`;
+    return `Το κανάλι είναι ελεύθερο το μεγαλύτερο μέρος του χρόνου. Κάθε κόμβος σαν τον δικό σου προσθέτει περίπου ${perNode}%.`;
   }
   if (budget.capped) {
-    return `Οι κόμβοι θα ήθελαν να καταλάβουν το κανάλι ${formatNumber(budget.demandPercent)}% του χρόνου. Πάνω από 25%, το firmware παραλείπει εκπομπές θέσης και telemetry, οπότε το κανάλι μένει κοντά στο 25% και οι θέσεις φτάνουν πιο αραιά.`;
+    return `Χωρίς το όριο, το κανάλι θα ήταν κατειλημμένο ${formatNumber(budget.demandPercent)}% του χρόνου. Πάνω από 25%, το firmware παραλείπει εκπομπές θέσης και telemetry, οπότε το κανάλι μένει κοντά στο 25% και οι θέσεις φτάνουν πιο αραιά.`;
   }
-  return `Το κανάλι είναι κατειλημμένο ${formatNumber(budget.channelPercent)}% του χρόνου. Οι συγκρούσεις γίνονται συχνότερες, και κάθε κόμβος σαν εσένα προσθέτει περίπου ${perNode}%.`;
+  return `Το κανάλι είναι κατειλημμένο ${formatNumber(budget.channelPercent)}% του χρόνου. Οι συγκρούσεις γίνονται συχνότερες, και κάθε κόμβος σαν τον δικό σου προσθέτει περίπου ${perNode}%.`;
 }
 
 export function budgetTiles(
@@ -154,7 +154,7 @@ export function budgetTiles(
       ...(budget.capped ? {hint: `χωρίς το όριο θα ήταν ${formatNumber(budget.demandPercent)}%`} : {}),
     },
     {
-      label: 'Κάθε κόμβος σαν εσένα προσθέτει',
+      label: 'Κάθε κόμβος σαν τον δικό σου προσθέτει',
       value: `${twoDecimals.format(budget.perNodePercent)}%`,
     },
     {

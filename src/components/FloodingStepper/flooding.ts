@@ -62,7 +62,7 @@ function finalCaption(hopLimit: number, unreached: NodeId[], wasted: boolean, tr
   if (unreached.length === 1) return `Με hop limit ${hopLimit}, ο ${unreached[0]} δεν το έλαβε.`;
   if (unreached.length > 1) return `Με hop limit ${hopLimit}, οι ${joinGreek(unreached)} δεν το έλαβαν.`;
   if (wasted) {
-    return 'Ο H επανέλαβε το μήνυμα χωρίς να το ακούσει κανείς νέος. Μεγαλύτερο hop limit από όσο χρειάζεται σπαταλά airtime.';
+    return 'Ο H επανέλαβε το μήνυμα χωρίς να το λάβει κανένας νέος κόμβος. Μεγαλύτερο hop limit από όσο χρειάζεται σπαταλά airtime.';
   }
   return `Όλοι οι κόμβοι έλαβαν το μήνυμα με ${transmissions} εκπομπές αντί για ${NODE_IDS.length}.`;
 }

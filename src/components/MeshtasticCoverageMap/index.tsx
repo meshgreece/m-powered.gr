@@ -313,9 +313,9 @@ export default function MeshtasticCoverageMap() {
                 />
 
                 <div className={styles.positionless}>
-                  <p className={styles.detailTitle}>Χωρίς κοινοποίηση θέσης</p>
+                  <p className={styles.detailTitle}>Χωρίς συντεταγμένες</p>
                   <p className={styles.footnote}>
-                    Οι καταγραφές δεν έχουν συντεταγμένες. Αυτό δεν σημαίνει
+                    Οι καταχωρίσεις δεν έχουν συντεταγμένες. Αυτό δεν σημαίνει
                     ότι ο χρήστης απενεργοποίησε την κοινοποίηση.
                   </p>
                   <CountList
@@ -377,7 +377,7 @@ export default function MeshtasticCoverageMap() {
         παλιές ή άσχετες με την κοινότητα ρυθμίσεις. Κόμβοι χωρίς θέση δεν
         τοποθετούνται στον χάρτη. Μπορεί επίσης να λείπουν κόμβοι χωρίς πρόσφατο
         uplink. Λίγοι κόμβοι μπορούν να αλλάξουν το αποτέλεσμα.
-        Οι καταγραφές δεν αποδεικνύουν RF κάλυψη ή παράδοση μηνυμάτων.
+        Οι καταχωρίσεις δεν αποδεικνύουν κάλυψη RF ή παράδοση μηνυμάτων.
       </p>
 
       <p className={styles.attribution}>

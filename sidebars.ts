@@ -35,7 +35,7 @@ const sidebars: SidebarsConfig = {
         {
           type: 'doc',
           id: 'get-started',
-          label: 'Ξεκινώντας',
+          label: 'Πρώτα βήματα',
         },
         {
           type: 'doc',

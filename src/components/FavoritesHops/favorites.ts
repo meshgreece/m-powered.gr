@@ -50,9 +50,9 @@ export const CHAIN_STEP_COUNT =
 const STEP_CAPTIONS: readonly string[] = [
   'Ο A στέλνει με hop limit 3.',
   'Ο A στέλνει στον R1 με hop limit 3, με ή χωρίς Favorites.',
-  'Ο R1 το επαναλαμβάνει στον R2 με hop limit 2, με ή χωρίς Favorites. Το πρώτο hop μετράει πάντα και η συνθήκη των Favorites ισχύει μόνο από τον R2 και μετά.',
-  'Ο R2 το επαναλαμβάνει στον R3. Χωρίς Favorites το hop limit πέφτει στο 1. Με Favorites μένει 2, γιατί ο R2 έχει τον R1 στα Favorites του και είναι και οι δύο router.',
-  'Ο R3 το επαναλαμβάνει στον R4. Χωρίς Favorites το hop limit πέφτει στο 0. Με Favorites μένει 2, γιατί ο R3 έχει τον R2 στα Favorites του και είναι και οι δύο router.',
+  'Ο R1 το επαναλαμβάνει στον R2 με hop limit 2, με ή χωρίς Favorites. Το πρώτο hop μετράει πάντα και ο κανόνας των Favorites ισχύει μόνο από τον R2 και μετά.',
+  'Ο R2 το επαναλαμβάνει στον R3. Χωρίς Favorites το hop limit πέφτει στο 1. Με Favorites μένει στο 2, γιατί ο R2 έχει τον R1 στα Favorites του και είναι και οι δύο router.',
+  'Ο R3 το επαναλαμβάνει στον R4. Χωρίς Favorites το hop limit πέφτει στο 0. Με Favorites μένει στο 2, γιατί ο R3 έχει τον R2 στα Favorites του και είναι και οι δύο router.',
   'Χωρίς Favorites, ο R4 το λαμβάνει με hop limit 0 και δεν το επαναλαμβάνει. Με Favorites, μόνο το πρώτο hop μετράει και ο B το λαμβάνει με hop limit 2.',
 ];
 

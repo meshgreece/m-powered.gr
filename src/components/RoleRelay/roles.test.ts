@@ -66,11 +66,11 @@ describe('role relay scenario', () => {
       }
     }
     it('ROUTER final caption is the neutral one', () =>
-      expect(roleSteps('ROUTER', false).at(-1)!.caption).toContain('Σε καλή θέση backbone'));
+      expect(roleSteps('ROUTER', false).at(-1)!.caption).toContain('Σε καλή θέση για backbone'));
     it('CLIENT_MUTE says nobody would have forwarded it', () =>
       expect(roleSteps('CLIENT_MUTE', false).at(-1)!.caption).toContain('κανείς'));
-    it('favorite CLIENT_BASE calls S το φορητό σου', () =>
-      expect(roleSteps('CLIENT_BASE', true).at(-1)!.caption).toContain('το φορητό σου'));
+    it('favorite CLIENT_BASE calls S ο φορητός κόμβος σου', () =>
+      expect(roleSteps('CLIENT_BASE', true).at(-1)!.caption).toContain('ο φορητός κόμβος σου'));
   });
 
   it('takeaway', () => expect(roleTakeaway()).toContain('Οι ρόλοι υποδομής'));

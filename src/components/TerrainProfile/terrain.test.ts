@@ -78,7 +78,7 @@ describe('analyzeTerrain', () => {
   });
   it('default caption', () => {
     const {caption} = run(10, 25, 2, 10);
-    expect(caption.startsWith('Σε 10 km η απόσταση μόνη της κοστίζει περίπου 111 dB.')).toBe(true);
+    expect(caption.startsWith('Σε 10 km μόνο η απόσταση προκαλεί απώλειες περίπου 111 dB.')).toBe(true);
     expect(caption).toContain('Ο λόφος κόβει τη νοητή γραμμή');
   });
   it('all 108 combinations are sane', () => {

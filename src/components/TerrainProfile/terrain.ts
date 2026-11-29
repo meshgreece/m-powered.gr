@@ -18,7 +18,7 @@ export type PathStatus = 'clear' | 'partial' | 'blocked';
 export const PATH_STATUS_LABELS: Record<PathStatus, string> = {
   clear: 'Η ζώνη Fresnel είναι ελεύθερη',
   partial: 'Το έδαφος μπαίνει στη ζώνη Fresnel',
-  blocked: 'Οι κεραίες δεν βλέπονται',
+  blocked: 'Οι κεραίες δεν έχουν οπτική επαφή',
 };
 
 const FREQ_GHZ = 0.869;
@@ -96,14 +96,14 @@ export function profileHeightMaxM(input: TerrainInput): number {
 }
 
 export function terrainCaption(input: TerrainInput, result: TerrainResult): string {
-  const lead = `Σε ${input.distanceKm} km η απόσταση μόνη της κοστίζει περίπου ${Math.round(result.freeSpaceLossDb)} dB.`;
+  const lead = `Σε ${input.distanceKm} km μόνο η απόσταση προκαλεί απώλειες περίπου ${Math.round(result.freeSpaceLossDb)} dB.`;
   const j = Math.round(result.obstacleLossDb);
   if (result.status === 'clear') {
     return `${lead} Το έδαφος μένει έξω από τη ζώνη Fresnel και δεν προσθέτει απώλειες.`;
   }
   if (result.status === 'partial') {
     const tail = j === 0 ? 'λιγότερο από 1 dB' : `περίπου ${j} dB`;
-    return `${lead} Οι κεραίες βλέπονται, αλλά το έδαφος μπαίνει στη ζώνη Fresnel και προσθέτει ${tail}.`;
+    return `${lead} Οι κεραίες έχουν οπτική επαφή, αλλά το έδαφος μπαίνει στη ζώνη Fresnel και προσθέτει ${tail}.`;
   }
   const cause = input.hillM === 0 ? 'Η καμπυλότητα της Γης' : 'Ο λόφος';
   return `${lead} ${cause} κόβει τη νοητή γραμμή ανάμεσα στις κεραίες. Το σήμα φτάνει μόνο με περίθλαση και χάνει περίπου ${j} dB επιπλέον.`;

@@ -140,7 +140,7 @@ export default function MeshtasticConfigGenerator() {
   const positionSummary =
     selection.positionPrecision === 0
       ? 'χωρίς κοινοποίηση θέσης'
-      : `ρύθμιση θέσης: ${selection.positionPrecision} (${precisionLabel})`;
+      : `ακρίβεια θέσης: ${selection.positionPrecision} (${precisionLabel})`;
   const isCustomized = isAdvancedCustomized(
     advanced,
     selection.additionalChannels,
@@ -276,7 +276,7 @@ export default function MeshtasticConfigGenerator() {
                   <Link to="/docs/network-settings">
                     ρυθμίσεις δικτύου
                   </Link>
-                  . Επίλεξε συνήθως <code>CLIENT</code> ή <code>CLIENT_MUTE</code>.
+                  . Στις περισσότερες περιπτώσεις, επίλεξε <code>CLIENT</code> ή <code>CLIENT_MUTE</code>.
                   Για <code>ROUTER</code> ή <code>ROUTER_LATE</code>, συνεννοήσου
                   πρώτα με την κοινότητα.
                 </span>
@@ -319,7 +319,7 @@ export default function MeshtasticConfigGenerator() {
               ) : (
                 <>
                   Για 2.7: ισοδύναμες custom ρυθμίσεις στο <code>EU_868</code>, γιατί
-                  το 2.7 δεν γνωρίζει το <code>EU_N_868</code>.
+                  το 2.7 δεν υποστηρίζει το <code>EU_N_868</code>.
                 </>
               )}
             </p>

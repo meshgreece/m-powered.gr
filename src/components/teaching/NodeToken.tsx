@@ -22,7 +22,7 @@ export const NODE_STATE_LABELS: Record<NodeTokenState, string> = {
   received: 'Έλαβε',
   silenced: 'Σιώπησε',
   clash: 'Σύγκρουση',
-  ignored: 'Δεν το προωθεί',
+  ignored: 'Δεν το αναμεταδίδει',
 };
 
 const BADGE_CLASS: Partial<Record<NodeTokenState, string>> = {

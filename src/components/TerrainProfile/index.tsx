@@ -99,7 +99,7 @@ export default function TerrainProfile() {
       </div>
       <div className={styles.tiles}>
         <MetricTile label="Ακτίνα ζώνης Fresnel στο μέσο" value={Math.round(result.midRadiusM)} unit="m" />
-        <MetricTile label="Κόστος από το έδαφος" value={cost.value}>
+        <MetricTile label="Απώλειες από το έδαφος" value={cost.value}>
           {cost.hint}
         </MetricTile>
       </div>

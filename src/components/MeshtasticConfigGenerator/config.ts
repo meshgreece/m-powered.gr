@@ -86,7 +86,7 @@ export const ADDITIONAL_CHANNEL_DESCRIPTIONS: Record<
   AdditionalChannelId,
   string
 > = {
-  Test: 'σύντομες, συνεννοημένες δοκιμές χωρίς να γεμίζει το κύριο κανάλι',
+  Test: 'σύντομες δοκιμές, έπειτα από συνεννόηση, χωρίς να γεμίζει το κύριο κανάλι',
   Bots: 'αυτοματισμοί και bots της κοινότητας',
 };
 

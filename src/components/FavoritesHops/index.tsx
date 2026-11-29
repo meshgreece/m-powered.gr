@@ -29,7 +29,7 @@ const NOTE =
   'Ένας ROUTER, ROUTER_LATE ή CLIENT_BASE δεν μειώνει το hop limit όταν ακούει το πακέτο από ROUTER, ROUTER_LATE ή CLIENT_BASE που έχει στα Favorites του. Το πρώτο hop μετράει πάντα. Σύμφωνα με το firmware 2.8.2.';
 
 const TAKEAWAY =
-  'σε κάθε backbone router, βάλε στα Favorites τους γειτονικούς router της διαδρομής. Έτσι το backbone δεν ξοδεύει το hop limit των μηνυμάτων.';
+  'σε κάθε backbone router, βάλε στα Favorites τους γειτονικούς router της διαδρομής. Έτσι το backbone δεν μειώνει το hop limit των μηνυμάτων.';
 
 const LANE_TITLES = ['Χωρίς Favorites', 'Κάθε router έχει τον προηγούμενο στα Favorites'] as const;
 

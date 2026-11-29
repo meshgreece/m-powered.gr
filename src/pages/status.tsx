@@ -735,7 +735,7 @@ function NodeCard({
             isStale={node.isStale}
           />
           <VitalsCell
-            label="Πακέτα 24ω"
+            label="Πακέτα 24ώρου"
             value={String(node.packets24h)}
             isLoading={node.isLoading}
           />
@@ -825,9 +825,9 @@ function StatusHeader({
           </a>
           {isLoading ? '…' : '.'}{' '}
           Τα στοιχεία δραστηριότητας για τους backbone κόμβους της κοινοτικής λίστας
-          προέρχονται από πακέτα που έφτασαν μέσω MQTT. Η καταγραφή ενός πακέτου
+          προέρχονται από πακέτα που έφτασαν μέσω MQTT. Η καταχώριση ενός πακέτου
           δεν επιβεβαιώνει παράδοση σε άλλον κόμβο.
-          Για την ερμηνεία των δεδομένων δες τα{' '}
+          Για να ερμηνεύσεις τα δεδομένα, δες τα{' '}
           <a className={styles.pageSubtitleLink} href="/docs/community-tools">
             εργαλεία κοινότητας
           </a>{' '}
