@@ -1,0 +1,79 @@
+.lanes {
+  display: grid;
+  gap: 12px;
+}
+
+.laneTitle {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+}
+
+.board {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.narrow {
+  display: none;
+  max-width: 130px;
+  margin: 0 auto;
+}
+
+.end {
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+@container (max-width: 560px) {
+  .lanes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .laneTitle {
+    min-height: 4.2em;
+    font-size: 0.85rem;
+  }
+
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: block;
+  }
+
+  .end {
+    text-anchor: start;
+  }
+}
+
+.pill rect {
+  fill: var(--tw-blue);
+}
+
+.pillKept rect {
+  fill: var(--tw-green);
+}
+
+.pill text {
+  fill: var(--tw-on-accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.role {
+  fill: var(--tw-muted);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+
+.endBad {
+  fill: var(--tw-red);
+}
+
+.endGood {
+  fill: var(--tw-green);
+}
