@@ -1,0 +1,77 @@
+---
+title: Κόμβος με ηλιακό σε κουτί διακλάδωσης 101×101
+description: "Σχέδιο κόμβου Meshtastic με ηλιακό σε κουτί διακλάδωσης Kouvidis 101×101 mm IP65. Αρχεία STL για βάση στήριξης με θέσεις για τέσσερις μπαταρίες 18650, το XIAO nRF52840 και τον φορτιστή CN3791."
+keywords:
+  - Meshtastic κόμβος ηλιακό
+  - κουτί διακλάδωσης IP65
+  - Kouvidis 101x101
+  - CN3791
+  - SS12D00
+  - XIAO nRF52840
+  - Wio-SX1262
+  - Seeed XIAO Meshtastic kit
+  - 18650
+  - STL
+---
+
+import CommunityCredit from '@site/src/components/CommunityCredit';
+import JunctionBoxViewer, {JunctionBoxDownloads} from '@site/src/components/JunctionBoxViewer';
+
+# Κόμβος με ηλιακό σε κουτί διακλάδωσης 101×101
+
+<CommunityCredit label="Σχέδιο" author="μέλος της κοινότητας" month="Οκτώβριος 2026" />
+
+:::tip[Τι να κρατήσεις]
+
+Το σχέδιο είναι για κόμβο με ηλιακό σε κοινό κουτί διακλάδωσης 101×101 mm IP65. Η βάση στήριξης έχει θέσεις για τέσσερις μπαταρίες 18650, ένα XIAO nRF52840 και τον ηλιακό φορτιστή CN3791. Τα αρχεία για εκτύπωση είναι παρακάτω. Το σχέδιο δεν έχει θέση για πλακέτα προστασίας μπαταρίας, οπότε βάλε μια 1S όπου χωράει, π.χ. πάνω στις μπαταρίες.
+
+:::
+
+<JunctionBoxViewer />
+
+## Πώς δένει
+
+Η βάση στήριξης μπαίνει στο κουτί και τη συγκρατούν η υποδοχή της κεραίας και ο στυπιοθλίπτης. Οι εγκοπές της αφήνουν χώρο για να περνούν τα καλώδια.
+
+Η βάση είναι ένα ενιαίο κομμάτι με δύο τμήματα: τη θήκη των μπαταριών και μια στενή λωρίδα στο πλάι της θήκης. Οι αριθμοί σε παρένθεση αντιστοιχούν στις αριθμημένες επεξηγήσεις του τρισδιάστατου μοντέλου.
+
+- Στη θήκη (1) μπαίνουν οι τέσσερις μπαταρίες 18650 δίπλα δίπλα, μία σε κάθε αυλάκι. Στις δύο άκρες της θήκης υπάρχουν θέσεις για τα ελατήρια επαφής.
+- Η λωρίδα ξεκινά με την εσοχή για την υποδοχή USB-C. Το καπάκι USB-C (2) βιδώνεται στις δύο κολόνες πάνω από την υποδοχή USB-C και τη συγκρατεί. Ακολουθεί η υποδοχή για το XIAO nRF52840 και τη μονάδα LoRa Wio-SX1262 σε στοίβα (3). Η υποδοχή αυτή έχει δύο σειρές με 7 τρύπες η καθεμία, μία για κάθε ακίδα του XIAO. Η λωρίδα τελειώνει με τη σχισμή για τον διακόπτη τροφοδοσίας SS12D00 (4).
+- Δίπλα στον διακόπτη βρίσκεται ο ψηλός τοίχος στην άκρη της θήκης. Ο φορτιστής CN3791 μπαίνει στη σχισμή ανάμεσα στους δύο οδηγούς, στην εξωτερική πλευρά του τοίχου προς το πλαϊνό του κουτιού (5). Η μπάρα φορτιστή βιδώνεται όρθια στις δύο κολόνες του τοίχου και συγκρατεί τον CN3791 στη σχισμή (6).
+
+Το καλώδιο USB του εξωτερικού ηλιακού πάνελ συνδέεται στην υποδοχή USB-C της βάσης και τροφοδοτεί τον CN3791. Ο CN3791 φορτίζει μπαταρία ενός στοιχείου (3,7 V), άρα οι τέσσερις μπαταρίες συνδέονται παράλληλα. Ο CN3791 όμως δεν τις αποσυνδέει όταν αδειάσουν. Το σχέδιο δεν έχει θέση για πλακέτα προστασίας 1S, οπότε σύνδεσε μια ανάμεσα στις μπαταρίες και στο υπόλοιπο κύκλωμα: τα B+/B− στις μπαταρίες και τα P+/P− στον φορτιστή και στο φορτίο.
+
+## Τι χρειάζεσαι
+
+| Εξάρτημα | Μοντέλο | Τιμή | Σύνδεσμος |
+| --- | --- | --- | --- |
+| Κουτί διακλάδωσης 101×101 mm IP65 | Kouvidis, κωδ. 3022032 (CONDUR ISR 1250NT) | <span style={{whiteSpace: 'nowrap'}}>3,35 €</span> | <a href="https://www.kafkas.gr/ilektrologika/plastika-spiral-koutia-chalyvdina/vareos-typou/koutia-vareos-typou-betou/koutia-vareos-typou/kouvidis-kouti-epitoicho-eisodos-101x101mm-ip65-anoichto-gkri-tetragono_180595/" target="_blank" rel="nofollow noopener noreferrer" aria-label="Σελίδα του Kafkas για το κουτί διακλάδωσης Kouvidis (ανοίγει σε νέα καρτέλα)" style={{whiteSpace: 'nowrap'}}>Kafkas ↗</a> |
+| Στυπιοθλίπτης | όποιος ταιριάζει | — | — |
+| Ηλιακός φορτιστής MPPT | CN3791 για 1 στοιχείο 3,7 V. Διάλεξε την έκδοση για την τάση του πάνελ (6, 9 ή 12 V). | <span style={{whiteSpace: 'nowrap'}}>3,44 €</span> | <a href="https://www.aliexpress.com/item/1005008744020414.html" target="_blank" rel="nofollow noopener noreferrer" aria-label="Αγγελία στο AliExpress για τον φορτιστή CN3791 (ανοίγει σε νέα καρτέλα)" style={{whiteSpace: 'nowrap'}}>AliExpress ↗</a> |
+| Υποδοχή USB-C | AOKIN, θηλυκή για σασί, 2 ακίδες, 5 τεμ. | <span style={{whiteSpace: 'nowrap'}}>3,82 € / 5 τεμ.</span> | <a href="https://www.aliexpress.com/item/1005009816091295.html" target="_blank" rel="nofollow noopener noreferrer" aria-label="Αγγελία στο AliExpress για την υποδοχή USB-C της AOKIN (ανοίγει σε νέα καρτέλα)" style={{whiteSpace: 'nowrap'}}>AliExpress ↗</a> |
+| Διακόπτης on/off | SS12D00, 3 ακίδες, 20 τεμ. | <span style={{whiteSpace: 'nowrap'}}>2,57 € / 20 τεμ.</span> | <a href="https://www.aliexpress.com/item/1005008330569768.html" target="_blank" rel="nofollow noopener noreferrer" aria-label="Αγγελία στο AliExpress για τον διακόπτη SS12D00 (ανοίγει σε νέα καρτέλα)" style={{whiteSpace: 'nowrap'}}>AliExpress ↗</a> |
+| Ελατήρια επαφής 18650 | 10 ζεύγη +/− | <span style={{whiteSpace: 'nowrap'}}>2,70 € / 20 τεμ.</span> | <a href="https://www.aliexpress.com/item/1005007394265670.html" target="_blank" rel="nofollow noopener noreferrer" aria-label="Αγγελία στο AliExpress για τα ελατήρια επαφής 18650 (ανοίγει σε νέα καρτέλα)" style={{whiteSpace: 'nowrap'}}>AliExpress ↗</a> |
+| Βίδες | M3 × 6 mm, κεφαλή pan ή button, 4 τεμ. (2 για το καπάκι USB-C, 2 για την μπάρα φορτιστή). Βιδώνουν απευθείας στις κολόνες, χωρίς inserts ή παξιμάδια. | — | — |
+| XIAO nRF52840 με πλακέτα LoRa | XIAO nRF52840 & Wio-SX1262 Kit for Meshtastic<br />κωδ. 102010710, Semtech SX1262 (862–930 MHz) | <span style={{whiteSpace: 'nowrap'}}>13,49 $</span> | <a href="https://www.seeedstudio.com/XIAO-nRF52840-Wio-SX1262-Kit-for-Meshtastic-p-6400.html" target="_blank" rel="nofollow noopener noreferrer" aria-label="Σελίδα της Seeed για το σετ XIAO nRF52840 με Wio-SX1262 (ανοίγει σε νέα καρτέλα)" style={{whiteSpace: 'nowrap'}}>Seeed ↗</a> |
+| Μπαταρίες 18650 | 4 τεμ. | — | — |
+| Πλακέτα προστασίας μπαταρίας | BMS 1S, 3,7 V, 3 A, 10 τεμ. | <span style={{whiteSpace: 'nowrap'}}>3,10 € / 10 τεμ.</span> | <a href="https://www.aliexpress.com/item/1005012274085943.html" target="_blank" rel="nofollow noopener noreferrer" aria-label="Αγγελία στο AliExpress για την πλακέτα προστασίας 1S (ανοίγει σε νέα καρτέλα)" style={{whiteSpace: 'nowrap'}}>AliExpress ↗</a> |
+| Ηλιακό πάνελ | εξωτερικό, όποιο ταιριάζει στην έκδοση του CN3791 που επέλεξες: 6, 9 ή 12 V | — | — |
+| Κεραία | όποια θέλεις. Άνοιξε στο κουτί τρύπα για υποδοχή SMA ή τύπου N. | — | — |
+
+Οι τιμές καταγράφηκαν στις 30/11/2026 και όσες είναι σε ευρώ περιλαμβάνουν ΦΠΑ. Η τιμή της Seeed είναι σε δολάρια ΗΠΑ, χωρίς μεταφορικά και δασμούς.
+
+Οι σύνδεσμοι είναι για αναφορά: από αυτούς μπορείς να βρεις το ίδιο μοντέλο στην αγγελία ή στο κατάστημα. Δεν προτείνουμε κάποιον πωλητή και οι αγγελίες μπορεί να αλλάξουν ή να καταργηθούν.
+
+Τα κομμάτια για εκτύπωση είναι τρία:
+
+- Βάση στήριξης (99 × 99 × 32 mm). Μπαίνει στο κουτί και συγκρατεί τις μπαταρίες, το XIAO, τον φορτιστή και τον διακόπτη.
+- Καπάκι USB-C (19 × 10 × 2 mm). Συγκρατεί την υποδοχή USB-C για το καλώδιο του εξωτερικού ηλιακού πάνελ.
+- Μπάρα φορτιστή (30 × 4,5 × 2 mm). Συγκρατεί τον φορτιστή CN3791.
+
+## Αρχεία εκτύπωσης
+
+<JunctionBoxDownloads />
+
+Προτείνεται ASA, με nozzle 0,4 mm, layer height 0,16 mm, 2 walls και infill 15%, χωρίς supports.
+
+Τα αρχεία διατίθενται με την άδεια [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.el). Μπορείς να τα τυπώσεις, να τα αλλάξεις και να τα μοιραστείς χωρίς εμπορικό σκοπό, αρκεί να αναφέρεις την πηγή και να κρατήσεις την ίδια άδεια αν μοιραστείς αλλαγμένα αρχεία. Για την αναφορά γράψε «μέλος του Meshtastic Greece Community».

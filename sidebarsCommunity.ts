@@ -21,6 +21,18 @@ const sidebars: SidebarsConfig = {
         },
       ],
     },
+    {
+      type: 'category',
+      label: 'Κόμβοι',
+      collapsed: false,
+      items: [
+        {
+          type: 'doc',
+          id: 'nodes/junction-box-node',
+          label: 'Κόμβος σε κουτί διακλάδωσης',
+        },
+      ],
+    },
   ],
 };
 

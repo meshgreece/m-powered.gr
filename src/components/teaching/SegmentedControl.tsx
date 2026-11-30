@@ -7,15 +7,17 @@ export function SegmentedControl<T extends string | number>({
   options,
   value,
   onChange,
+  disabled,
 }: {
   legend: string;
   options: readonly {value: T; label: string}[];
   value: T;
   onChange: (value: T) => void;
+  disabled?: boolean;
 }) {
   const name = useId();
   return (
-    <fieldset className={styles.group}>
+    <fieldset className={styles.group} disabled={disabled}>
       <legend className={styles.segmentLegend}>{legend}</legend>
       <div className={styles.segments}>
         {options.map((option) => (

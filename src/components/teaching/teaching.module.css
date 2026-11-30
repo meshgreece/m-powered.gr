@@ -145,6 +145,11 @@
   outline-color: var(--tw-on-ink);
 }
 
+.group:disabled .segment {
+  opacity: 0.5;
+  cursor: default;
+}
+
 /* MetricTile */
 .tile {
   display: flex;
