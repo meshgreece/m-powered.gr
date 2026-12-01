@@ -2,6 +2,9 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
+import {cardForFile} from './src/lib/ogCards';
+import {OG_CATEGORIES, contentTitleOf} from './src/plugins/og-cards/content';
+
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
@@ -24,6 +27,25 @@ const config: Config = {
 
   onBrokenLinks: 'throw',
 
+  markdown: {
+    // Give every guide, community page and blog post its own share card
+    // (drawn by src/plugins/og-cards). `image:` in front matter still wins.
+    parseFrontMatter: async (params) => {
+      const result = await params.defaultParseFrontMatter(params);
+      if (result.frontMatter.image === undefined) {
+        const card = cardForFile({
+          siteDir: __dirname,
+          filePath: params.filePath,
+          frontMatter: result.frontMatter,
+          contentTitle: contentTitleOf(result.content),
+          categories: OG_CATEGORIES,
+        });
+        if (card) result.frontMatter.image = card.url;
+      }
+      return result;
+    },
+  },
+
   i18n: {
     defaultLocale: 'el',
     locales: ['el'],
@@ -39,6 +61,7 @@ const config: Config = {
         editUrl: 'https://github.com/meshgreece/m-powered.gr/tree/master/',
       },
     ],
+    './src/plugins/og-cards/index.ts',
   ],
   presets: [
     [

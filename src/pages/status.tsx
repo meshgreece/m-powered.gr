@@ -1,6 +1,8 @@
 import {useEffect, useRef, useState} from 'react';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
+import {PageMetadata} from '@docusaurus/theme-common';
+import {STATUS_CARD} from '@site/src/lib/ogCards';
 import styles from './status.module.css';
 import {
   EMPTY_ACTIVITY_SERIES,
@@ -1039,6 +1041,7 @@ export default function StatusPage() {
     <Layout
       title="Κατάσταση backbone κόμβων της κοινότητας"
       description="Πρόσφατη δραστηριότητα MQTT και telemetry 24ώρου από το Meshview του m-powered.gr για τους backbone κόμβους της λίστας της κοινότητας, χωρίς επιβεβαίωση παράδοσης.">
+      <PageMetadata image={STATUS_CARD.url} />
       <main className={styles.page}>
         <div className={`container ${styles.shell}`}>
           <StatusHeader
