@@ -14,7 +14,10 @@ import {
   formatOneDecimal,
   type NodeTokenState,
 } from '@site/src/components/teaching';
-import {airtimeMs, COMMUNITY_SETTING} from '@site/src/components/AirtimeExplorer/airtime';
+import {
+  airtimeMs,
+  COMMUNITY_SETTING,
+} from '@site/src/components/AirtimeExplorer/airtime';
 import {useReducedMotion} from '@site/src/lib/useReducedMotion';
 import {useStepPlayer} from '@site/src/lib/useStepPlayer';
 
@@ -34,12 +37,19 @@ import styles from './styles.module.css';
 
 const STEP_MS = 1600;
 
-const LEGEND: NodeTokenState[] = ['idle', 'waiting', 'transmitting', 'received', 'silenced'];
+const LEGEND: NodeTokenState[] = [
+  'idle',
+  'waiting',
+  'transmitting',
+  'received',
+  'silenced',
+];
 
 const NOTE =
   'Κάθε κόμβος που ακούει το μήνυμα για πρώτη φορά περιμένει λίγο. Ο πιο μακρινός επαναλαμβάνει πρώτος και όσοι τον ακούσουν σωπαίνουν. Το hop limit ορίζει πόσες επαναλήψεις επιτρέπονται.';
 
-const DIAGRAM_LABEL = 'Δίκτυο οκτώ κόμβων, A έως H, που επαναλαμβάνουν ένα μήνυμα';
+const DIAGRAM_LABEL =
+  'Δίκτυο οκτώ κόμβων, A έως H, που επαναλαμβάνουν ένα μήνυμα';
 
 // Positions on the wide board; every "far" listener sits farther than the "near" ones.
 const WIDE_POS: Record<NodeId, [number, number]> = {
@@ -73,7 +83,15 @@ type BoardProps = {
   originLabel: 'above' | 'below';
 };
 
-function Board({current, isOrigin, pos, width, height, className, originLabel}: BoardProps) {
+function Board({
+  current,
+  isOrigin,
+  pos,
+  width,
+  height,
+  className,
+  originLabel,
+}: BoardProps) {
   const tx = current.transmitter;
 
   return (
@@ -81,7 +99,8 @@ function Board({current, isOrigin, pos, width, height, className, originLabel}: 
       className={clsx(styles.board, className)}
       viewBox={`0 0 ${width} ${height}`}
       role="img"
-      aria-label={DIAGRAM_LABEL}>
+      aria-label={DIAGRAM_LABEL}
+    >
       {FLOOD_LINKS.map(({a, b, weak}) => (
         <LinkLine
           key={`${a}${b}`}
@@ -93,7 +112,10 @@ function Board({current, isOrigin, pos, width, height, className, originLabel}: 
       {NODE_IDS.map((id) => {
         const {state, hop, wait} = current.nodes[id];
         const origin = isOrigin(id);
-        const progressed = origin && current.acked && state !== 'transmitting' ? '✓ προχώρησε' : undefined;
+        const progressed =
+          origin && current.acked && state !== 'transmitting'
+            ? '✓ προχώρησε'
+            : undefined;
         return (
           <NodeToken
             key={id}
@@ -134,7 +156,11 @@ export default function FloodingStepper() {
   const [hopLimit, setHopLimit] = useState(DEFAULT_HOP_LIMIT);
   const steps = useMemo(() => simulateFlood(hopLimit), [hopLimit]);
   const reducedMotion = useReducedMotion();
-  const {step, done, playing, play, pause, next, reset} = useStepPlayer(steps.length, STEP_MS, reducedMotion);
+  const {step, done, playing, play, pause, next, reset} = useStepPlayer(
+    steps.length,
+    STEP_MS,
+    reducedMotion,
+  );
   const current = steps[Math.min(step, steps.length - 1)];
   const isOrigin = (id: NodeId) => steps[0].nodes[id].state === 'origin';
   const transmissions = transmissionsUpTo(steps, step);
@@ -152,24 +178,55 @@ export default function FloodingStepper() {
           reset();
         }}
       />
-      <Board current={current} isOrigin={isOrigin} pos={WIDE_POS} width={WIDE_W} height={WIDE_H} className={styles.wide} originLabel="below" />
-      <Board current={current} isOrigin={isOrigin} pos={NARROW_POS} width={NARROW_W} height={NARROW_H} className={styles.narrow} originLabel="above" />
+      <Board
+        current={current}
+        isOrigin={isOrigin}
+        pos={WIDE_POS}
+        width={WIDE_W}
+        height={WIDE_H}
+        className={styles.wide}
+        originLabel="below"
+      />
+      <Board
+        current={current}
+        isOrigin={isOrigin}
+        pos={NARROW_POS}
+        width={NARROW_W}
+        height={NARROW_H}
+        className={styles.narrow}
+        originLabel="above"
+      />
       <StateLegend states={LEGEND} />
-      <PlayControls playing={playing} done={done} onPlay={play} onPause={pause} onNext={next} onReset={reset}>
+      <PlayControls
+        playing={playing}
+        done={done}
+        onPlay={play}
+        onPause={pause}
+        onNext={next}
+        onReset={reset}
+      >
         <StepDots step={step} count={steps.length} />
       </PlayControls>
       <StepCaption number={step + 1}>{current.caption}</StepCaption>
       <div className={styles.metrics}>
-        <MetricTile label="Το έλαβαν" value={`${reachedCount(current)} / ${NODE_IDS.length}`} />
+        <MetricTile
+          label="Το έλαβαν"
+          value={`${reachedCount(current)} / ${NODE_IDS.length}`}
+        />
         <MetricTile label="Εκπομπές" value={transmissions} />
         <MetricTile
           label="Airtime"
           value={formatOneDecimal(seconds)}
           unit="s"
-          bar={{fraction: transmissions / NODE_IDS.length, tone: wasted ? 'orange' : 'blue'}}
+          bar={{
+            fraction: transmissions / NODE_IDS.length,
+            tone: wasted ? 'orange' : 'blue',
+          }}
         />
       </div>
-      {done && <Takeaway>{floodTakeaway(floodOutcome(steps), hopLimit)}</Takeaway>}
+      {done && (
+        <Takeaway>{floodTakeaway(floodOutcome(steps), hopLimit)}</Takeaway>
+      )}
     </WidgetFrame>
   );
 }

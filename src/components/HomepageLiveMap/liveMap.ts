@@ -46,7 +46,11 @@ export function projectMeshviewNodes(
     const latitude = normalizeMeshviewCoordinate(node.last_lat, 90);
     const longitude = normalizeMeshviewCoordinate(node.last_long, 180);
 
-    if (!Number.isSafeInteger(nodeId) || latitude === null || longitude === null)
+    if (
+      !Number.isSafeInteger(nodeId) ||
+      latitude === null ||
+      longitude === null
+    )
       continue;
 
     const point = project([longitude, latitude]);
@@ -83,7 +87,9 @@ export function retainFocusedNode(
 ): MeshviewNode[] {
   if (focusedNodeId === null) return nodes;
 
-  const replacement = nodes.find((node) => Number(node.node_id) === focusedNodeId);
+  const replacement = nodes.find(
+    (node) => Number(node.node_id) === focusedNodeId,
+  );
   if (
     replacement &&
     normalizeMeshviewCoordinate(replacement.last_lat, 90) !== null &&
@@ -92,9 +98,14 @@ export function retainFocusedNode(
     return nodes;
   }
 
-  const previous = previousNodes.find((node) => Number(node.node_id) === focusedNodeId);
+  const previous = previousNodes.find(
+    (node) => Number(node.node_id) === focusedNodeId,
+  );
   return previous
-    ? [...nodes.filter((node) => Number(node.node_id) !== focusedNodeId), previous]
+    ? [
+        ...nodes.filter((node) => Number(node.node_id) !== focusedNodeId),
+        previous,
+      ]
     : nodes;
 }
 
@@ -215,7 +226,11 @@ export function getAdaptiveCameraTarget(
       : lerp(area.left, area.right, lerp(BAND_MIN, BAND_MAX, eastward)),
     y:
       size.height *
-      lerp(FRAME_MIN, FRAME_MAX, smoothstep(normalizeWithin(node.y, bounds.y0, bounds.y1))),
+      lerp(
+        FRAME_MIN,
+        FRAME_MAX,
+        smoothstep(normalizeWithin(node.y, bounds.y0, bounds.y1)),
+      ),
   };
 }
 
@@ -294,8 +309,16 @@ export function getSafeInsets(
     return {left: 56, right: 56, top: 56, bottom: 56};
   }
 
-  const left = Math.max(size.width * 0.5, copyRight === null ? 0 : copyRight + 32);
-  return {left: Math.min(left, size.width - 160), right: 72, top: 72, bottom: 72};
+  const left = Math.max(
+    size.width * 0.5,
+    copyRight === null ? 0 : copyRight + 32,
+  );
+  return {
+    left: Math.min(left, size.width - 160),
+    right: 72,
+    top: 72,
+    bottom: 72,
+  };
 }
 
 export function getFocusCamera(
@@ -330,13 +353,20 @@ export function getOverviewCamera(
   size: MapSize,
   isNarrow: boolean,
 ): CameraTransform {
-  const centre = {x: (bounds.x0 + bounds.x1) / 2, y: (bounds.y0 + bounds.y1) / 2};
+  const centre = {
+    x: (bounds.x0 + bounds.x1) / 2,
+    y: (bounds.y0 + bounds.y1) / 2,
+  };
 
   // Every hero above the narrow breakpoint shares the shifted desktop framing;
   // the narrow layout gives the map its own band, so it frames centred at the
   // scale the projection already fitted to that band.
   if (isNarrow) {
-    return getCameraTransform(centre, {x: size.width / 2, y: size.height / 2}, 1);
+    return getCameraTransform(
+      centre,
+      {x: size.width / 2, y: size.height / 2},
+      1,
+    );
   }
 
   const target = {x: size.width * OVERVIEW_CENTRE_X, y: size.height / 2};
@@ -404,7 +434,9 @@ export function getCameraUpdate(
   }
 
   // First placement, a resize (coordinates changed) and reduced motion snap.
-  return from === null || !sameSize || prefersReducedMotion ? 'snap' : 'animate';
+  return from === null || !sameSize || prefersReducedMotion
+    ? 'snap'
+    : 'animate';
 }
 
 /**

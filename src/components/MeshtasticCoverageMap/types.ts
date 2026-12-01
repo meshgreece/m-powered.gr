@@ -47,5 +47,4 @@ export type Coverage = {
   unitsWithNodes: number;
   positionlessByPreset: Record<PresetChannel, number>;
   positionlessTotal: number;
-
 };

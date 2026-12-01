@@ -7,7 +7,10 @@ export const DEFAULT_HOP_LIMIT = 3;
 const ORIGIN: NodeId = 'A';
 
 // "far" listeners hear the transmitter with low SNR, so they wait less before repeating.
-export const RANGE: Record<NodeId, {far: readonly NodeId[]; near: readonly NodeId[]}> = {
+export const RANGE: Record<
+  NodeId,
+  {far: readonly NodeId[]; near: readonly NodeId[]}
+> = {
   A: {far: ['C'], near: ['B']},
   B: {far: [], near: ['A', 'C']},
   C: {far: ['D'], near: ['A', 'B', 'E']},
@@ -21,7 +24,13 @@ export const RANGE: Record<NodeId, {far: readonly NodeId[]; near: readonly NodeI
 const FAR_WAIT = 1;
 const NEAR_WAIT = 2;
 
-export type NodeState = 'idle' | 'origin' | 'waiting' | 'transmitting' | 'received' | 'silenced';
+export type NodeState =
+  | 'idle'
+  | 'origin'
+  | 'waiting'
+  | 'transmitting'
+  | 'received'
+  | 'silenced';
 
 export interface NodeView {
   state: NodeState;
@@ -55,12 +64,21 @@ function transmitCaption(id: NodeId, hop: number): string {
 }
 
 function joinGreek(ids: NodeId[]): string {
-  return ids.length === 1 ? ids[0] : `${ids.slice(0, -1).join(', ')} και ${ids.at(-1)}`;
+  return ids.length === 1
+    ? ids[0]
+    : `${ids.slice(0, -1).join(', ')} και ${ids.at(-1)}`;
 }
 
-function finalCaption(hopLimit: number, unreached: NodeId[], wasted: boolean, transmissions: number): string {
-  if (unreached.length === 1) return `Με hop limit ${hopLimit}, ο ${unreached[0]} δεν το έλαβε.`;
-  if (unreached.length > 1) return `Με hop limit ${hopLimit}, οι ${joinGreek(unreached)} δεν το έλαβαν.`;
+function finalCaption(
+  hopLimit: number,
+  unreached: NodeId[],
+  wasted: boolean,
+  transmissions: number,
+): string {
+  if (unreached.length === 1)
+    return `Με hop limit ${hopLimit}, ο ${unreached[0]} δεν το έλαβε.`;
+  if (unreached.length > 1)
+    return `Με hop limit ${hopLimit}, οι ${joinGreek(unreached)} δεν το έλαβαν.`;
   if (wasted) {
     return 'Ο H επανέλαβε το μήνυμα χωρίς να το λάβει κανένας νέος κόμβος. Μεγαλύτερο hop limit από όσο χρειάζεται σπαταλά airtime.';
   }
@@ -78,10 +96,27 @@ export function simulateFlood(hopLimit: number): FloodStep[] {
   let acked = false;
   let transmissions = 0;
 
-  const push = (transmitter: NodeId | null, transmittedHop: number | null, duplicates: NodeId[], caption: string) =>
-    steps.push({transmitter, transmittedHop, nodes: {...nodes}, acked, duplicates, caption});
+  const push = (
+    transmitter: NodeId | null,
+    transmittedHop: number | null,
+    duplicates: NodeId[],
+    caption: string,
+  ) =>
+    steps.push({
+      transmitter,
+      transmittedHop,
+      nodes: {...nodes},
+      acked,
+      duplicates,
+      caption,
+    });
 
-  push(null, null, [], `Ο A θα στείλει μήνυμα στο κανάλι με hop limit ${hopLimit}.`);
+  push(
+    null,
+    null,
+    [],
+    `Ο A θα στείλει μήνυμα στο κανάλι με hop limit ${hopLimit}.`,
+  );
 
   let transmitter: NodeId | null = ORIGIN;
   let hop = hopLimit;
@@ -111,13 +146,15 @@ export function simulateFlood(hopLimit: number): FloodStep[] {
     }
 
     transmissions += 1;
-    const restingState: NodeState = transmitter === ORIGIN ? 'origin' : 'received';
+    const restingState: NodeState =
+      transmitter === ORIGIN ? 'origin' : 'received';
     nodes[transmitter] = {...nodes[transmitter], state: 'transmitting'};
     push(transmitter, hop, duplicates, transmitCaption(transmitter, hop));
     nodes[transmitter] = {...nodes[transmitter], state: restingState};
 
     const next = [...readyAt.entries()].sort(
-      ([a, ta], [b, tb]) => ta - tb || NODE_IDS.indexOf(a) - NODE_IDS.indexOf(b),
+      ([a, ta], [b, tb]) =>
+        ta - tb || NODE_IDS.indexOf(a) - NODE_IDS.indexOf(b),
     )[0];
     if (next) {
       transmitter = next[0];
@@ -130,16 +167,26 @@ export function simulateFlood(hopLimit: number): FloodStep[] {
 
   const unreached = NODE_IDS.filter((id) => nodes[id].state === 'idle');
   const wasted = floodOutcome(steps) === 'wasted';
-  push(null, null, [], finalCaption(hopLimit, unreached, wasted, transmissions));
+  push(
+    null,
+    null,
+    [],
+    finalCaption(hopLimit, unreached, wasted, transmissions),
+  );
   return steps;
 }
 
 // One entry per unordered pair in RANGE; weak when either end lists the other as far.
-export const FLOOD_LINKS: readonly {a: NodeId; b: NodeId; weak: boolean}[] = NODE_IDS.flatMap((a) =>
-  [...RANGE[a].far, ...RANGE[a].near]
-    .filter((b) => a < b)
-    .map((b) => ({a, b, weak: RANGE[a].far.includes(b) || RANGE[b].far.includes(a)})),
-);
+export const FLOOD_LINKS: readonly {a: NodeId; b: NodeId; weak: boolean}[] =
+  NODE_IDS.flatMap((a) =>
+    [...RANGE[a].far, ...RANGE[a].near]
+      .filter((b) => a < b)
+      .map((b) => ({
+        a,
+        b,
+        weak: RANGE[a].far.includes(b) || RANGE[b].far.includes(a),
+      })),
+  );
 
 export function transmissionsUpTo(steps: FloodStep[], index: number): number {
   return steps.slice(0, index + 1).filter((s) => s.transmitter !== null).length;
@@ -154,7 +201,8 @@ export type FloodOutcome = 'all' | 'unreached' | 'wasted';
 export function floodOutcome(steps: FloodStep[]): FloodOutcome {
   if (reachedCount(steps.at(-1)!) < NODE_IDS.length) return 'unreached';
   const wasted = steps.some(
-    (s, i) => s.transmitter !== null && reachedCount(s) === reachedCount(steps[i - 1]),
+    (s, i) =>
+      s.transmitter !== null && reachedCount(s) === reachedCount(steps[i - 1]),
   );
   return wasted ? 'wasted' : 'all';
 }

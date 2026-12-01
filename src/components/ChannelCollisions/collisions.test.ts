@@ -1,12 +1,21 @@
 import {describe, expect, it} from 'vitest';
 
-import {IDLE_CAPTION, SCENARIOS, captionAt, overlaps, receivedAtM} from './collisions';
+import {
+  IDLE_CAPTION,
+  SCENARIOS,
+  captionAt,
+  overlaps,
+  receivedAtM,
+} from './collisions';
 
 const [clear, hidden] = SCENARIOS;
 
 describe('collision scenarios', () => {
   it('has the two tabs from the brief', () => {
-    expect(SCENARIOS.map((s) => s.label)).toEqual(['Ακούν ο ένας τον άλλον', 'Κρυφός κόμβος']);
+    expect(SCENARIOS.map((s) => s.label)).toEqual([
+      'Ακούν ο ένας τον άλλον',
+      'Κρυφός κόμβος',
+    ]);
   });
 
   it('delivers both messages when nodes hear each other', () => {
@@ -21,11 +30,15 @@ describe('collision scenarios', () => {
 
   it('shows the latest caption at a given time', () => {
     expect(captionAt(hidden, 0)).toBe('Ο X εκπέμπει.');
-    expect(captionAt(hidden, 0.25)).toBe('Ο Y δεν ακούει τον X πίσω από τον λόφο και εκπέμπει κι αυτός.');
+    expect(captionAt(hidden, 0.25)).toBe(
+      'Ο Y δεν ακούει τον X πίσω από τον λόφο και εκπέμπει κι αυτός.',
+    );
     expect(captionAt(clear, 3)).toBe('Και τα δύο μηνύματα έφτασαν.');
   });
 
   it('has an idle caption before playback', () => {
-    expect(IDLE_CAPTION).toBe('Πάτησε «Παίξε» για να δεις τι συμβαίνει στη συχνότητα.');
+    expect(IDLE_CAPTION).toBe(
+      'Πάτησε «Παίξε» για να δεις τι συμβαίνει στη συχνότητα.',
+    );
   });
 });

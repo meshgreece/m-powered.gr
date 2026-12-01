@@ -60,7 +60,8 @@ function ChangelogEntry({children}: {children: ReactNode}): ReactNode {
               <Link
                 className={styles.tag}
                 key={tag.permalink}
-                to={tag.permalink}>
+                to={tag.permalink}
+              >
                 {tag.label}
               </Link>
             ))}
@@ -92,7 +93,8 @@ function BlogListPageContent({items, metadata}: Props): ReactNode {
             </div>
             <nav
               aria-label="Αρχείο και ροή ενημερώσεων"
-              className={styles.links}>
+              className={styles.links}
+            >
               <Link to="/blog/archive">Αρχείο</Link>
               <a href="/blog/rss.xml">RSS</a>
             </nav>
@@ -102,7 +104,8 @@ function BlogListPageContent({items, metadata}: Props): ReactNode {
             {items.map(({content: BlogPostContent}) => (
               <BlogPostProvider
                 content={BlogPostContent}
-                key={BlogPostContent.metadata.permalink}>
+                key={BlogPostContent.metadata.permalink}
+              >
                 <ChangelogEntry>
                   <BlogPostContent />
                 </ChangelogEntry>
@@ -123,7 +126,8 @@ export default function BlogListPage(props: Props): ReactNode {
       className={clsx(
         ThemeClassNames.wrapper.blogPages,
         ThemeClassNames.page.blogListPage,
-      )}>
+      )}
+    >
       <BlogListPageMetadata {...props} />
       <BlogListPageStructuredData {...props} />
       <BlogListPageContent {...props} />

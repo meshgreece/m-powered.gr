@@ -5,11 +5,9 @@
   "assets": {
     "directory": "./build",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
   },
   "workers_dev": false,
   "preview_urls": false,
-  "routes": [
-    {"pattern": "m-powered.gr", "custom_domain": true}
-  ]
+  "routes": [{"pattern": "m-powered.gr", "custom_domain": true}],
 }

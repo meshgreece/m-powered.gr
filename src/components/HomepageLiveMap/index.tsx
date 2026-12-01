@@ -166,7 +166,9 @@ export default function HomepageLiveMap({copyRef}: Props) {
           signal: abortController.signal,
         });
         if (!response.ok) {
-          throw new Error(`Topology request failed with status ${response.status}`);
+          throw new Error(
+            `Topology request failed with status ${response.status}`,
+          );
         }
 
         setTopology((await response.json()) as Topology);
@@ -268,7 +270,8 @@ export default function HomepageLiveMap({copyRef}: Props) {
       if (!document.hidden) setFocusRequest((request) => request + 1);
     }
     document.addEventListener('visibilitychange', onVisibilityChange);
-    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+    return () =>
+      document.removeEventListener('visibilitychange', onVisibilityChange);
   }, []);
 
   const hasMapData = nodes.length > 0;
@@ -319,7 +322,9 @@ export default function HomepageLiveMap({copyRef}: Props) {
       return;
 
     const focus =
-      focusX === undefined || focusY === undefined ? null : {x: focusX, y: focusY};
+      focusX === undefined || focusY === undefined
+        ? null
+        : {x: focusX, y: focusY};
 
     let copyRight: number | null = null;
     const copy = copyRef?.current;
@@ -387,40 +392,42 @@ export default function HomepageLiveMap({copyRef}: Props) {
   return (
     <div className={mapStyles.shell}>
       <div className={mapStyles.mapFrame} ref={mapFrameRef}>
-        {geometry !== null && (initialFocusReady || focusedNode !== undefined) && (
-          <svg
-            aria-hidden="true"
-            className={mapStyles.map}
-            focusable="false"
-            viewBox={`0 0 ${mapSize.width} ${mapSize.height}`}>
-            <g transform={viewportTransform}>
-              <path className={mapStyles.land} d={geometry.landPath} />
-              <path className={mapStyles.borders} d={geometry.borderPath} />
-              {nodes.map((node) => (
-                <circle
-                  className={`${mapStyles.node} ${channelClass(node.channel)} ${node.nodeId === focusedNodeId ? mapStyles.focusedNode : ''}`}
-                  cx={node.x}
-                  cy={node.y}
-                  key={node.nodeId}
-                  r={
-                    node.nodeId === focusedNodeId
-                      ? markerRadii.focusedNode
-                      : markerRadii.node
-                  }
-                />
-              ))}
-              {focusedNode !== undefined && !prefersReducedMotion && (
-                <circle
-                  className={`${mapStyles.pulse} ${channelClass(focusedNode.channel)}`}
-                  cx={focusedNode.x}
-                  cy={focusedNode.y}
-                  key={focusedNode.nodeId}
-                  r={markerRadii.focusedNode}
-                />
-              )}
-            </g>
-          </svg>
-        )}
+        {geometry !== null &&
+          (initialFocusReady || focusedNode !== undefined) && (
+            <svg
+              aria-hidden="true"
+              className={mapStyles.map}
+              focusable="false"
+              viewBox={`0 0 ${mapSize.width} ${mapSize.height}`}
+            >
+              <g transform={viewportTransform}>
+                <path className={mapStyles.land} d={geometry.landPath} />
+                <path className={mapStyles.borders} d={geometry.borderPath} />
+                {nodes.map((node) => (
+                  <circle
+                    className={`${mapStyles.node} ${channelClass(node.channel)} ${node.nodeId === focusedNodeId ? mapStyles.focusedNode : ''}`}
+                    cx={node.x}
+                    cy={node.y}
+                    key={node.nodeId}
+                    r={
+                      node.nodeId === focusedNodeId
+                        ? markerRadii.focusedNode
+                        : markerRadii.node
+                    }
+                  />
+                ))}
+                {focusedNode !== undefined && !prefersReducedMotion && (
+                  <circle
+                    className={`${mapStyles.pulse} ${channelClass(focusedNode.channel)}`}
+                    cx={focusedNode.x}
+                    cy={focusedNode.y}
+                    key={focusedNode.nodeId}
+                    r={markerRadii.focusedNode}
+                  />
+                )}
+              </g>
+            </svg>
+          )}
       </div>
       <div className={mapStyles.scrim} />
     </div>

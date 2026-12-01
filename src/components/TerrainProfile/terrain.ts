@@ -11,7 +11,12 @@ export interface TerrainInput {
   heightBM: number;
 }
 
-export const DEFAULT_TERRAIN: TerrainInput = {distanceKm: 10, hillM: 25, heightAM: 2, heightBM: 10};
+export const DEFAULT_TERRAIN: TerrainInput = {
+  distanceKm: 10,
+  hillM: 25,
+  heightAM: 2,
+  heightBM: 10,
+};
 
 export type PathStatus = 'clear' | 'partial' | 'blocked';
 
@@ -34,7 +39,8 @@ export function groundHeightM(xKm: number, input: TerrainInput): number {
   const d = input.distanceKm;
   const centre = 0.45 * d;
   const sigma = 0.13 * d;
-  const hill = input.hillM * Math.exp(-((xKm - centre) ** 2) / (2 * sigma ** 2));
+  const hill =
+    input.hillM * Math.exp(-((xKm - centre) ** 2) / (2 * sigma ** 2));
   return hill + (xKm * (d - xKm)) / 12.74;
 }
 
@@ -71,11 +77,13 @@ export function analyzeTerrain(input: TerrainInput): TerrainResult {
   let worst = Infinity;
   for (let i = 0; i <= SAMPLES; i++) {
     const xKm = (d * i) / SAMPLES;
-    const losM = input.heightAM + ((input.heightBM - input.heightAM) * i) / SAMPLES;
+    const losM =
+      input.heightAM + ((input.heightBM - input.heightAM) * i) / SAMPLES;
     const groundM = groundHeightM(xKm, input);
     const radiusM = fresnelRadiusM(xKm, d - xKm);
     profile.push({xKm, groundM, losM, radiusM});
-    if (i > 0 && i < SAMPLES) worst = Math.min(worst, (losM - groundM) / radiusM);
+    if (i > 0 && i < SAMPLES)
+      worst = Math.min(worst, (losM - groundM) / radiusM);
   }
   const obstacleLossDb = knifeEdgeLossDb(worst);
   return {
@@ -92,10 +100,19 @@ export function analyzeTerrain(input: TerrainInput): TerrainResult {
 export function profileHeightMaxM(input: TerrainInput): number {
   const d = input.distanceKm;
   const mid = fresnelRadiusM(d / 2, d / 2);
-  return Math.max(40, input.hillM + d ** 2 / 50.96, Math.max(input.heightAM, input.heightBM) + mid) * 1.12;
+  return (
+    Math.max(
+      40,
+      input.hillM + d ** 2 / 50.96,
+      Math.max(input.heightAM, input.heightBM) + mid,
+    ) * 1.12
+  );
 }
 
-export function terrainCaption(input: TerrainInput, result: TerrainResult): string {
+export function terrainCaption(
+  input: TerrainInput,
+  result: TerrainResult,
+): string {
   const lead = `Σε ${input.distanceKm} km μόνο η απόσταση προκαλεί απώλειες περίπου ${Math.round(result.freeSpaceLossDb)} dB.`;
   const j = Math.round(result.obstacleLossDb);
   if (result.status === 'clear') {
@@ -109,7 +126,10 @@ export function terrainCaption(input: TerrainInput, result: TerrainResult): stri
   return `${lead} ${cause} κόβει τη νοητή γραμμή ανάμεσα στις κεραίες. Το σήμα φτάνει μόνο με περίθλαση και χάνει περίπου ${j} dB επιπλέον.`;
 }
 
-export function obstacleCost(result: TerrainResult): {value: string; hint: string} {
+export function obstacleCost(result: TerrainResult): {
+  value: string;
+  hint: string;
+} {
   const j = Math.round(result.obstacleLossDb);
   if (j === 0) {
     return result.status === 'clear'
@@ -118,5 +138,8 @@ export function obstacleCost(result: TerrainResult): {value: string; hint: strin
   }
   const f = result.rangeFactor;
   const factor = formatNumber(f < 10 ? Math.round(f * 10) / 10 : Math.round(f));
-  return {value: `${j} dB`, hint: `Σαν να ήταν ο B ${factor} φορές πιο μακριά σε ανοιχτό χώρο.`};
+  return {
+    value: `${j} dB`,
+    hint: `Σαν να ήταν ο B ${factor} φορές πιο μακριά σε ανοιχτό χώρο.`,
+  };
 }

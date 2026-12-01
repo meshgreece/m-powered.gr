@@ -1,7 +1,13 @@
 import {useState} from 'react';
 import type {CSSProperties} from 'react';
 import clsx from 'clsx';
-import {MetricTile, SegmentedControl, StepCaption, WidgetFrame, formatNumber} from '@site/src/components/teaching';
+import {
+  MetricTile,
+  SegmentedControl,
+  StepCaption,
+  WidgetFrame,
+  formatNumber,
+} from '@site/src/components/teaching';
 
 import {
   BANDWIDTHS_KHZ,
@@ -19,16 +25,27 @@ import styles from './styles.module.css';
 const AIRTIME_SCALE_MS = 7000;
 const BUDGET_MIN_DB = 140;
 const BUDGET_MAX_DB = 162;
-const AIRTIME_TICKS_S = Array.from({length: AIRTIME_SCALE_MS / 1000 + 1}, (_, s) => s);
+const AIRTIME_TICKS_S = Array.from(
+  {length: AIRTIME_SCALE_MS / 1000 + 1},
+  (_, s) => s,
+);
 
-const SF_OPTIONS = SPREADING_FACTORS.map((sf) => ({value: sf, label: String(sf)}));
-const BW_OPTIONS = BANDWIDTHS_KHZ.map((bwKhz) => ({value: bwKhz, label: `${formatNumber(bwKhz)} kHz`}));
+const SF_OPTIONS = SPREADING_FACTORS.map((sf) => ({
+  value: sf,
+  label: String(sf),
+}));
+const BW_OPTIONS = BANDWIDTHS_KHZ.map((bwKhz) => ({
+  value: bwKhz,
+  label: `${formatNumber(bwKhz)} kHz`,
+}));
 
 const fill = (fraction: number) => ({'--fill': fraction}) as CSSProperties;
 
 export default function AirtimeExplorer() {
   const [setting, setSetting] = useState<LoraSetting>(COMMUNITY_SETTING);
-  const [caption, setCaption] = useState(changeCaption(COMMUNITY_SETTING, COMMUNITY_SETTING));
+  const [caption, setCaption] = useState(
+    changeCaption(COMMUNITY_SETTING, COMMUNITY_SETTING),
+  );
 
   const update = (next: LoraSetting) => {
     if (next.sf === setting.sf && next.bwKhz === setting.bwKhz) return;
@@ -40,8 +57,7 @@ export default function AirtimeExplorer() {
   const budget = linkBudgetDb(setting);
 
   return (
-    <WidgetFrame
-      note="Για να επικοινωνήσουν, όλοι οι κόμβοι πρέπει να έχουν τις ίδιες ρυθμίσεις. Οι συνδυασμοί εδώ είναι παραδείγματα. Μην τους εφαρμόσεις στη συσκευή σου.">
+    <WidgetFrame note="Για να επικοινωνήσουν, όλοι οι κόμβοι πρέπει να έχουν τις ίδιες ρυθμίσεις. Οι συνδυασμοί εδώ είναι παραδείγματα. Μην τους εφαρμόσεις στη συσκευή σου.">
       <div className={styles.settings}>
         <SegmentedControl
           legend="Spreading factor (SF)"
@@ -57,7 +73,11 @@ export default function AirtimeExplorer() {
         />
         <div className={styles.fixedRow}>
           <p className={styles.fixed}>Coding rate 4/6</p>
-          <button type="button" className={styles.communityButton} onClick={() => update(COMMUNITY_SETTING)}>
+          <button
+            type="button"
+            className={styles.communityButton}
+            onClick={() => update(COMMUNITY_SETTING)}
+          >
             Ρυθμίσεις NarrowSlow
           </button>
         </div>
@@ -67,7 +87,12 @@ export default function AirtimeExplorer() {
         <div className={styles.markerSlot}>
           {isCommunitySetting(setting) && (
             <p className={styles.marker}>
-              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
                 <circle cx="8" cy="8" r="7" className={styles.markerDisc} />
                 <path
                   d="M4.5 8.3l2.2 2.2L11.5 5.5"
@@ -83,25 +108,45 @@ export default function AirtimeExplorer() {
         </div>
 
         <div className={styles.outputs}>
-          <MetricTile label="Airtime" value={formatNumber(Math.round(airtime))} unit="ms">
+          <MetricTile
+            label="Airtime"
+            value={formatNumber(Math.round(airtime))}
+            unit="ms"
+          >
             <div className={styles.meter} aria-hidden="true">
               <div className={styles.track}>
-                <div className={clsx(styles.fill, styles.fillAirtime)} style={fill(airtime / AIRTIME_SCALE_MS)} />
+                <div
+                  className={clsx(styles.fill, styles.fillAirtime)}
+                  style={fill(airtime / AIRTIME_SCALE_MS)}
+                />
               </div>
               <div className={styles.ticks}>
                 {AIRTIME_TICKS_S.map((s) => (
-                  <span key={s} style={{left: `${((s * 1000) / AIRTIME_SCALE_MS) * 100}%`}}>{`${s} s`}</span>
+                  <span
+                    key={s}
+                    style={{left: `${((s * 1000) / AIRTIME_SCALE_MS) * 100}%`}}
+                  >{`${s} s`}</span>
                 ))}
               </div>
             </div>
           </MetricTile>
-          <MetricTile label="Ρυθμός δεδομένων" value={formatNumber(Math.round(dataRateBps(setting)))} unit="bit/s" />
-          <MetricTile label="Link budget" value={formatNumber(budget)} unit="dB">
+          <MetricTile
+            label="Ρυθμός δεδομένων"
+            value={formatNumber(Math.round(dataRateBps(setting)))}
+            unit="bit/s"
+          />
+          <MetricTile
+            label="Link budget"
+            value={formatNumber(budget)}
+            unit="dB"
+          >
             <div className={styles.meter} aria-hidden="true">
               <div className={styles.track}>
                 <div
                   className={clsx(styles.fill, styles.fillBudget)}
-                  style={fill((budget - BUDGET_MIN_DB) / (BUDGET_MAX_DB - BUDGET_MIN_DB))}
+                  style={fill(
+                    (budget - BUDGET_MIN_DB) / (BUDGET_MAX_DB - BUDGET_MIN_DB),
+                  )}
                 />
               </div>
               <div className={styles.scaleEnds}>

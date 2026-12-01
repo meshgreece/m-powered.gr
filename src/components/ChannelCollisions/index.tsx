@@ -13,7 +13,15 @@ import {
 } from '@site/src/components/teaching';
 import {useReducedMotion} from '@site/src/lib/useReducedMotion';
 
-import {DUTY_CYCLE_NOTE, IDLE_CAPTION, SCENARIOS, TIMELINE_S, captionAt, overlaps, receivedAtM} from './collisions';
+import {
+  DUTY_CYCLE_NOTE,
+  IDLE_CAPTION,
+  SCENARIOS,
+  TIMELINE_S,
+  captionAt,
+  overlaps,
+  receivedAtM,
+} from './collisions';
 import type {Interval, Scenario, Sender} from './collisions';
 import styles from './styles.module.css';
 
@@ -38,7 +46,11 @@ const scenarioOptions = SCENARIOS.map((s) => ({value: s.id, label: s.label}));
 const NODES: NodeId[] = ['X', 'M', 'Y'];
 const MAP_W = 360;
 const MAP_H = 150;
-const MAP_POS: Record<NodeId, [number, number]> = {X: [40, 100], M: [180, 52], Y: [320, 100]};
+const MAP_POS: Record<NodeId, [number, number]> = {
+  X: [40, 100],
+  M: [180, 52],
+  Y: [320, 100],
+};
 
 const MAP_LABELS: Record<Scenario['id'], string> = {
   clear: 'Οι X, M και Y. Οι X και Y ακούν ο ένας τον άλλον.',
@@ -56,9 +68,11 @@ const BAR_CLASS: Record<BarKind, string> = {
   clash: styles.barClash,
 };
 
-const within = (interval: Interval, t: number) => t >= interval.start && t < interval.end;
+const within = (interval: Interval, t: number) =>
+  t >= interval.start && t < interval.end;
 const pct = (s: number) => `${(s / TIMELINE_S) * 100}%`;
-const formatTime = (t: number) => `${formatOneDecimal(Math.floor(t * 10 + 1e-9) / 10)} s`;
+const formatTime = (t: number) =>
+  `${formatOneDecimal(Math.floor(t * 10 + 1e-9) / 10)} s`;
 
 interface Bar extends Interval {
   kind: BarKind;
@@ -80,15 +94,21 @@ function timelineAt(scenario: Scenario, t: number, started: boolean) {
 
   const senderState = (node: Sender): NodeState => {
     if (!started) return 'none';
-    if (scenario.transmissions.some((tx) => tx.from === node && within(tx, t))) return 'tx';
-    if (scenario.waits.some((w) => w.node === node && within(w, t))) return 'wait';
+    if (scenario.transmissions.some((tx) => tx.from === node && within(tx, t)))
+      return 'tx';
+    if (scenario.waits.some((w) => w.node === node && within(w, t)))
+      return 'wait';
     return 'none';
   };
   let mState: NodeState = 'none';
   if (started && collided.some((o) => t >= o.start)) mState = 'clash';
   else if (started && delivered.some((tx) => t >= tx.end)) mState = 'rx';
 
-  const states: Record<NodeId, NodeState> = {X: senderState('X'), M: mState, Y: senderState('Y')};
+  const states: Record<NodeId, NodeState> = {
+    X: senderState('X'),
+    M: mState,
+    Y: senderState('Y'),
+  };
 
   const mSub = started
     ? scenario.transmissions
@@ -103,14 +123,26 @@ function timelineAt(scenario: Scenario, t: number, started: boolean) {
   const bars: Record<NodeId, Bar[]> = {
     X: [],
     M: [
-      ...delivered.map((tx): Bar => ({start: tx.start, end: tx.end, kind: 'rx', row: 'full'})),
-      ...lost.map((tx, i): Bar => ({start: tx.start, end: tx.end, kind: 'inc', row: i % 2 === 0 ? 'top' : 'bot'})),
+      ...delivered.map((tx): Bar => ({
+        start: tx.start,
+        end: tx.end,
+        kind: 'rx',
+        row: 'full',
+      })),
+      ...lost.map((tx, i): Bar => ({
+        start: tx.start,
+        end: tx.end,
+        kind: 'inc',
+        row: i % 2 === 0 ? 'top' : 'bot',
+      })),
       ...collided.map((o): Bar => ({...o, kind: 'clash', row: 'full'})),
     ],
     Y: [],
   };
-  for (const w of scenario.waits) bars[w.node].push({start: w.start, end: w.end, kind: 'wait', row: 'full'});
-  for (const tx of scenario.transmissions) bars[tx.from].push({start: tx.start, end: tx.end, kind: 'tx', row: 'full'});
+  for (const w of scenario.waits)
+    bars[w.node].push({start: w.start, end: w.end, kind: 'wait', row: 'full'});
+  for (const tx of scenario.transmissions)
+    bars[tx.from].push({start: tx.start, end: tx.end, kind: 'tx', row: 'full'});
 
   const marks: Mark[] = delivered.map((tx) => ({at: tx.end, kind: 'ok'}));
   if (lost.length > 0) marks.push({at: lostEnd, kind: 'x'});
@@ -121,7 +153,13 @@ function timelineAt(scenario: Scenario, t: number, started: boolean) {
 function CheckIcon({className}: {className: string}) {
   return (
     <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-      <path d="M2 6.5l2.5 2.5L10 3" className={className} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M2 6.5l2.5 2.5L10 3"
+        className={className}
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -129,7 +167,12 @@ function CheckIcon({className}: {className: string}) {
 function CrossIcon({className}: {className: string}) {
   return (
     <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-      <path d="M2.5 2.5l7 7M9.5 2.5l-7 7" className={className} strokeWidth="2.2" strokeLinecap="round" />
+      <path
+        d="M2.5 2.5l7 7M9.5 2.5l-7 7"
+        className={className}
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -182,7 +225,10 @@ export default function ChannelCollisions() {
     let t0: number | null = null;
     const tick = (now: number) => {
       t0 ??= now;
-      const next = Math.min(TIMELINE_S, from + (now - t0) / 1000 / REAL_S_PER_TIMELINE_S);
+      const next = Math.min(
+        TIMELINE_S,
+        from + (now - t0) / 1000 / REAL_S_PER_TIMELINE_S,
+      );
       setT(next);
       if (next < TIMELINE_S) {
         frame.current = requestAnimationFrame(tick);
@@ -211,11 +257,23 @@ export default function ChannelCollisions() {
 
   return (
     <WidgetFrame note={SUMMARY}>
-      <SegmentedControl legend="Σενάριο" options={scenarioOptions} value={scenario.id} onChange={selectScenario} />
+      <SegmentedControl
+        legend="Σενάριο"
+        options={scenarioOptions}
+        value={scenario.id}
+        onChange={selectScenario}
+      />
 
-      <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} role="img" aria-label={MAP_LABELS[scenario.id]} className={styles.mapSvg}>
+      <svg
+        viewBox={`0 0 ${MAP_W} ${MAP_H}`}
+        role="img"
+        aria-label={MAP_LABELS[scenario.id]}
+        className={styles.mapSvg}
+      >
         <line x1="8" y1="132" x2="352" y2="132" className={styles.ground} />
-        {scenario.hidden && <path d="M95 132 Q180 12 265 132 Z" className={styles.hill} />}
+        {scenario.hidden && (
+          <path d="M95 132 Q180 12 265 132 Z" className={styles.hill} />
+        )}
         {!scenario.hidden && <LinkLine from={xPos} to={yPos} kind="strong" />}
         <LinkLine from={xPos} to={mPos} kind={linkKind('X')} />
         <LinkLine from={yPos} to={mPos} kind={linkKind('Y')} />
@@ -244,8 +302,15 @@ export default function ChannelCollisions() {
                   .map((b) => (
                     <div
                       key={`${b.kind}-${b.start}`}
-                      className={clsx(styles.bar, BAR_CLASS[b.kind], styles[b.row])}
-                      style={{left: pct(b.start), width: pct(Math.min(b.end, t) - b.start)}}
+                      className={clsx(
+                        styles.bar,
+                        BAR_CLASS[b.kind],
+                        styles[b.row],
+                      )}
+                      style={{
+                        left: pct(b.start),
+                        width: pct(Math.min(b.end, t) - b.start),
+                      }}
                     />
                   ))}
               {started &&
@@ -255,9 +320,17 @@ export default function ChannelCollisions() {
                   .map((m) => (
                     <span
                       key={`${m.kind}-${m.at}`}
-                      className={clsx(styles.mark, m.kind === 'ok' ? styles.markOk : styles.markX)}
-                      style={{left: pct(m.at)}}>
-                      {m.kind === 'ok' ? <CheckIcon className={styles.markIcon} /> : <CrossIcon className={styles.markIcon} />}
+                      className={clsx(
+                        styles.mark,
+                        m.kind === 'ok' ? styles.markOk : styles.markX,
+                      )}
+                      style={{left: pct(m.at)}}
+                    >
+                      {m.kind === 'ok' ? (
+                        <CheckIcon className={styles.markIcon} />
+                      ) : (
+                        <CrossIcon className={styles.markIcon} />
+                      )}
                     </span>
                   ))}
               <div className={styles.playhead} style={{left: pct(t)}} />
@@ -295,7 +368,13 @@ export default function ChannelCollisions() {
         </li>
       </ul>
 
-      <PlayControls playing={playing} done={t >= TIMELINE_S} onPlay={play} onPause={stop} onReset={reset}>
+      <PlayControls
+        playing={playing}
+        done={t >= TIMELINE_S}
+        onPlay={play}
+        onPause={stop}
+        onReset={reset}
+      >
         <div className={styles.scrubber}>
           <span aria-hidden="true">Χρόνος</span>
           <input
@@ -308,14 +387,22 @@ export default function ChannelCollisions() {
             aria-valuetext={formatTime(t)}
             onChange={(event) => scrub(Number(event.target.value))}
           />
-          <span className={styles.scrubValue} aria-hidden="true">{formatTime(t)}</span>
+          <span className={styles.scrubValue} aria-hidden="true">
+            {formatTime(t)}
+          </span>
         </div>
       </PlayControls>
 
-      <StepCaption>{started ? captionAt(scenario, t) : IDLE_CAPTION}</StepCaption>
+      <StepCaption>
+        {started ? captionAt(scenario, t) : IDLE_CAPTION}
+      </StepCaption>
 
       <MetricTile label="Όριο ανά κόμβο" value="6 λεπτά την ώρα (10%)">
-        <div role="img" aria-label="Μία ώρα, 10% γεμάτη" className={styles.dutyBar}>
+        <div
+          role="img"
+          aria-label="Μία ώρα, 10% γεμάτη"
+          className={styles.dutyBar}
+        >
           <div className={styles.dutyFill} />
         </div>
         {DUTY_CYCLE_NOTE}

@@ -70,7 +70,8 @@ const networkTools = [
   },
   {
     title: 'Meshview',
-    description: 'Δες πακέτα και telemetry στο Meshview του m-powered.gr μέσω MQTT.',
+    description:
+      'Δες πακέτα και telemetry στο Meshview του m-powered.gr μέσω MQTT.',
     to: 'https://meshview.m-powered.gr/',
     label: 'Άνοιξε το Meshview',
   },
@@ -143,8 +144,10 @@ function SectionIntro({title, children}: {title: string; children: ReactNode}) {
 export default function HomepageFeatures(): ReactNode {
   return (
     <div className={styles.sections}>
-      <section className={clsx(styles.band, styles.hub, styles.quickStart)}
-        id="quick-start">
+      <section
+        className={clsx(styles.band, styles.hub, styles.quickStart)}
+        id="quick-start"
+      >
         <div className={styles.inner}>
           <SectionIntro title="Από το κουτί στο πρώτο «γεια»">
             Πέντε βήματα για να στήσεις τον κόμβο σου και να στείλεις το πρώτο
@@ -182,7 +185,8 @@ export default function HomepageFeatures(): ReactNode {
           </SectionIntro>
           <Link
             className={clsx(styles.card, styles.starter, styles.accentGreen)}
-            to="/docs/get-started">
+            to="/docs/get-started"
+          >
             <div className={styles.starterCopy}>
               <Heading as="h3" className={styles.starterTitle}>
                 Πρώτη φορά στο Meshtastic; Ξεκίνα από εδώ
@@ -199,7 +203,8 @@ export default function HomepageFeatures(): ReactNode {
               <Link
                 className={clsx(styles.card, styles.guideCard, guide.accent)}
                 key={guide.title}
-                to={guide.to}>
+                to={guide.to}
+              >
                 <Heading as="h3" className={styles.guideTitle}>
                   {guide.title}
                 </Heading>
@@ -214,7 +219,8 @@ export default function HomepageFeatures(): ReactNode {
       <section className={styles.band}>
         <div className={styles.inner}>
           <SectionIntro title="Δες το δίκτυο από κοντά">
-            Χάρτης κόμβων, πρόσφατα πακέτα και ιστορικό από την κοινοτική ροή MQTT.
+            Χάρτης κόμβων, πρόσφατα πακέτα και ιστορικό από την κοινοτική ροή
+            MQTT.
           </SectionIntro>
           <ul className={styles.toolList}>
             {networkTools.map((tool) => (

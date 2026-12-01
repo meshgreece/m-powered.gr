@@ -24,7 +24,9 @@ describe('status label', () => {
   it('describes loading, waiting and error states', () => {
     expect(getStatusLabel({kind: 'loading'})).toBe('Φορτώνει το live feed…');
     expect(getStatusLabel({kind: 'waiting'})).toBe('Περιμένουμε πακέτα');
-    expect(getStatusLabel({kind: 'error'})).toBe('Το live feed δεν είναι διαθέσιμο');
+    expect(getStatusLabel({kind: 'error'})).toBe(
+      'Το live feed δεν είναι διαθέσιμο',
+    );
   });
 
   it('abbreviates minutes the same way whether one or many', () => {

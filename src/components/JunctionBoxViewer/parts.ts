@@ -1,4 +1,5 @@
-export const STL_HEADER = 'Meshtastic Greece Community junction-box node - CC BY-NC-SA 4.0';
+export const STL_HEADER =
+  'Meshtastic Greece Community junction-box node - CC BY-NC-SA 4.0';
 export const FILES_BASE = '/files/junction-box-node/';
 
 export type PartId = 'tray' | 'cap' | 'bar';
@@ -12,9 +13,27 @@ export interface PrintPart {
 }
 
 export const PRINT_PARTS: readonly PrintPart[] = [
-  {id: 'tray', label: 'Βάση στήριξης', file: 'base-plate.stl', triangles: 16106, sizeMm: [99, 99, 32]},
-  {id: 'cap', label: 'Καπάκι USB-C', file: 'usb-c-cap.stl', triangles: 596, sizeMm: [19, 10, 2]},
-  {id: 'bar', label: 'Μπάρα φορτιστή', file: 'charger-bar.stl', triangles: 596, sizeMm: [30, 4.5, 2]},
+  {
+    id: 'tray',
+    label: 'Βάση στήριξης',
+    file: 'base-plate.stl',
+    triangles: 16106,
+    sizeMm: [99, 99, 32],
+  },
+  {
+    id: 'cap',
+    label: 'Καπάκι USB-C',
+    file: 'usb-c-cap.stl',
+    triangles: 596,
+    sizeMm: [19, 10, 2],
+  },
+  {
+    id: 'bar',
+    label: 'Μπάρα φορτιστή',
+    file: 'charger-bar.stl',
+    triangles: 596,
+    sizeMm: [30, 4.5, 2],
+  },
 ];
 
 /** What the viewer shows: every part fitted on the base plate, or one part on its own. */
@@ -29,7 +48,9 @@ export const VIEWS: readonly {id: ViewId; label: string}[] = [
 export const LABELLED_VIEWS: readonly ViewId[] = ['all'];
 
 /** Each part keeps its colour in every view, so the fitted parts read as the separate prints they are. */
-export const PART_COLORS: Readonly<Record<PartId, {light: string; dark: string}>> = {
+export const PART_COLORS: Readonly<
+  Record<PartId, {light: string; dark: string}>
+> = {
   tray: {light: '#d8d4cc', dark: '#a9a59c'},
   cap: {light: '#3d7bc4', dark: '#58a6ff'},
   bar: {light: '#c97a1e', dark: '#e8a75a'},
@@ -81,9 +102,21 @@ export const LABELS: readonly PartLabel[] = [
     anchor: [-40, -17, -4.5],
     text: 'Το καπάκι USB-C βιδώνεται στις δύο κολόνες πάνω από την υποδοχή USB-C και τη συγκρατεί στην εσοχή της.',
   },
-  {n: 3, anchor: [-40.5, 8.5, -9], text: 'Υποδοχή για το XIAO nRF52840 και τη μονάδα LoRa Wio-SX1262 σε στοίβα.'},
-  {n: 4, anchor: [-40, 28.5, -10.5], text: 'Σχισμή για τον διακόπτη τροφοδοσίας SS12D00.'},
-  {n: 5, anchor: [-20, 35.5, 1], text: 'Ο φορτιστής CN3791 μπαίνει στη σχισμή στην εξωτερική πλευρά του ψηλού τοίχου.'},
+  {
+    n: 3,
+    anchor: [-40.5, 8.5, -9],
+    text: 'Υποδοχή για το XIAO nRF52840 και τη μονάδα LoRa Wio-SX1262 σε στοίβα.',
+  },
+  {
+    n: 4,
+    anchor: [-40, 28.5, -10.5],
+    text: 'Σχισμή για τον διακόπτη τροφοδοσίας SS12D00.',
+  },
+  {
+    n: 5,
+    anchor: [-20, 35.5, 1],
+    text: 'Ο φορτιστής CN3791 μπαίνει στη σχισμή στην εξωτερική πλευρά του ψηλού τοίχου.',
+  },
   {
     n: 6,
     anchor: [-5.59, 40.5, 1],

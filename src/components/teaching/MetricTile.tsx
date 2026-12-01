@@ -27,7 +27,10 @@ export function MetricTile({
       {bar && (
         <div className={styles.bar} aria-hidden="true">
           <div
-            className={clsx(styles.barFill, bar.tone === 'orange' ? styles.toneOrange : styles.toneBlue)}
+            className={clsx(
+              styles.barFill,
+              bar.tone === 'orange' ? styles.toneOrange : styles.toneBlue,
+            )}
             style={{'--fraction': fraction} as CSSProperties}
           />
         </div>

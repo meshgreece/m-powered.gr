@@ -3,10 +3,16 @@ import {insetSegment} from './geometry';
 
 describe('insetSegment', () => {
   it('shortens a horizontal segment at both ends', () => {
-    expect(insetSegment([0, 0], [10, 0], 2)).toEqual([[2, 0], [8, 0]]);
+    expect(insetSegment([0, 0], [10, 0], 2)).toEqual([
+      [2, 0],
+      [8, 0],
+    ]);
   });
   it('shortens a vertical segment at both ends', () => {
-    expect(insetSegment([0, 0], [0, 10], 3)).toEqual([[0, 3], [0, 7]]);
+    expect(insetSegment([0, 0], [0, 10], 3)).toEqual([
+      [0, 3],
+      [0, 7],
+    ]);
   });
   it('shortens a diagonal segment', () => {
     const [a, b] = insetSegment([0, 0], [3, 4], 1);

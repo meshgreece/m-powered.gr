@@ -19,7 +19,12 @@ import {
   budgetTiles,
   minuteBlocks,
 } from './budget';
-import type {BudgetInput, PacketType, PositionOption, TelemetryOption} from './budget';
+import type {
+  BudgetInput,
+  PacketType,
+  PositionOption,
+  TelemetryOption,
+} from './budget';
 import styles from './styles.module.css';
 
 const NOTE =
@@ -41,7 +46,10 @@ const TELEMETRY_OPTIONS: {value: TelemetryOption; label: string}[] = [
   {value: '30', label: 'Κάθε 30 λεπτά'},
 ];
 const NODE_OPTIONS = NODE_COUNTS.map((n) => ({value: n, label: String(n)}));
-const MESSAGE_OPTIONS = MESSAGE_RATES.map((n) => ({value: n, label: String(n)}));
+const MESSAGE_OPTIONS = MESSAGE_RATES.map((n) => ({
+  value: n,
+  label: String(n),
+}));
 
 const LEGEND: {type: PacketType; label: string; cls: string}[] = [
   {type: 'position', label: 'Θέση', cls: styles.position},
@@ -54,7 +62,8 @@ const ROWS = [0, 1, 2, 3, 4, 5];
 
 export default function AirtimeBudget() {
   const [input, setInput] = useState<BudgetInput>(DEFAULT_BUDGET_INPUT);
-  const set = (patch: Partial<BudgetInput>) => setInput((prev) => ({...prev, ...patch}));
+  const set = (patch: Partial<BudgetInput>) =>
+    setInput((prev) => ({...prev, ...patch}));
 
   const budget = airtimeBudget(input);
   const blocks = minuteBlocks(input);
@@ -69,9 +78,24 @@ export default function AirtimeBudget() {
   return (
     <WidgetFrame title="Ένα λεπτό στο κανάλι" note={NOTE}>
       <div className={styles.controls}>
-        <SegmentedControl legend="Θέση" options={POSITION_OPTIONS} value={input.position} onChange={(position) => set({position})} />
-        <SegmentedControl legend="Telemetry" options={TELEMETRY_OPTIONS} value={input.telemetry} onChange={(telemetry) => set({telemetry})} />
-        <SegmentedControl legend="Κόμβοι που ακούς" options={NODE_OPTIONS} value={input.nodes} onChange={(nodes) => set({nodes})} />
+        <SegmentedControl
+          legend="Θέση"
+          options={POSITION_OPTIONS}
+          value={input.position}
+          onChange={(position) => set({position})}
+        />
+        <SegmentedControl
+          legend="Telemetry"
+          options={TELEMETRY_OPTIONS}
+          value={input.telemetry}
+          onChange={(telemetry) => set({telemetry})}
+        />
+        <SegmentedControl
+          legend="Κόμβοι που ακούς"
+          options={NODE_OPTIONS}
+          value={input.nodes}
+          onChange={(nodes) => set({nodes})}
+        />
         <SegmentedControl
           legend="Μηνύματα στο κανάλι ανά ώρα"
           options={MESSAGE_OPTIONS}
@@ -83,7 +107,8 @@ export default function AirtimeBudget() {
         <div
           className={styles.strip}
           role="img"
-          aria-label={`Εξήντα δευτερόλεπτα στο κανάλι: ${blocks.length} πακέτα, ${blocks.filter((b) => b.overlaps).length} σε επικάλυψη`}>
+          aria-label={`Εξήντα δευτερόλεπτα στο κανάλι: ${blocks.length} πακέτα, ${blocks.filter((b) => b.overlaps).length} σε επικάλυψη`}
+        >
           {ROWS.map((row) => (
             <div key={row} className={styles.row}>
               <span className={styles.rowLabel}>{row * 10}s</span>
@@ -93,8 +118,14 @@ export default function AirtimeBudget() {
                   .map((b, i) => (
                     <span
                       key={i}
-                      className={clsx(styles.block, b.overlaps ? styles.overlap : blockCls[b.type])}
-                      style={{left: `${Math.min((b.t - row * 10) / 10, 1 - PACKET_S / 10) * 100}%`, width: `${(PACKET_S / 10) * 100}%`}}
+                      className={clsx(
+                        styles.block,
+                        b.overlaps ? styles.overlap : blockCls[b.type],
+                      )}
+                      style={{
+                        left: `${Math.min((b.t - row * 10) / 10, 1 - PACKET_S / 10) * 100}%`,
+                        width: `${(PACKET_S / 10) * 100}%`,
+                      }}
                     />
                   ))}
               </div>
@@ -109,7 +140,10 @@ export default function AirtimeBudget() {
             </li>
           ))}
           <li>
-            <span className={clsx(styles.swatch, styles.overlap)} aria-hidden="true" />
+            <span
+              className={clsx(styles.swatch, styles.overlap)}
+              aria-hidden="true"
+            />
             Επικάλυψη
           </li>
         </ul>
@@ -120,7 +154,15 @@ export default function AirtimeBudget() {
             key={tile.label}
             label={tile.label}
             value={tile.value}
-            bar={i === 0 ? {fraction: budget.channelPercent / 100, tone: tile.tone === 'orange' ? 'orange' : 'blue'} : undefined}>
+            bar={
+              i === 0
+                ? {
+                    fraction: budget.channelPercent / 100,
+                    tone: tile.tone === 'orange' ? 'orange' : 'blue',
+                  }
+                : undefined
+            }
+          >
             {tile.hint}
           </MetricTile>
         ))}

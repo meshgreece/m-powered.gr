@@ -8,9 +8,7 @@ import {
 
 describe('configuration generator URL selection', () => {
   it('uses the configured defaults when optional parameters are absent', () => {
-    expect(
-      parseGeneratorSelection(new URLSearchParams()),
-    ).toEqual({
+    expect(parseGeneratorSelection(new URLSearchParams())).toEqual({
       profileId: 'LongFast',
       hopLimit: 4,
       positionPrecision: 14,
@@ -22,7 +20,8 @@ describe('configuration generator URL selection', () => {
     'preserves an explicit %s selection',
     (profileId) => {
       expect(
-        parseGeneratorSelection(new URLSearchParams(`preset=${profileId}`)).profileId,
+        parseGeneratorSelection(new URLSearchParams(`preset=${profileId}`))
+          .profileId,
       ).toBe(profileId);
     },
   );
@@ -66,8 +65,11 @@ describe('configuration generator URL selection', () => {
   it.each(['constructor', '__proto__', 'toString', 'hasOwnProperty'])(
     'rejects inherited profile name %s without losing valid overrides',
     (profileId) => {
-      expect(parseGeneratorSelection(new URLSearchParams(`preset=${profileId}&hop=5`)))
-        .toEqual({...DEFAULT_SELECTION, hopLimit: 5});
+      expect(
+        parseGeneratorSelection(
+          new URLSearchParams(`preset=${profileId}&hop=5`),
+        ),
+      ).toEqual({...DEFAULT_SELECTION, hopLimit: 5});
     },
   );
 
@@ -111,7 +113,9 @@ describe('configuration generator URL selection', () => {
       );
 
       expect(selection.positionPrecision).toBe(15);
-      expect(createGeneratorSearchParams(selection).get('precision')).toBe('15');
+      expect(createGeneratorSearchParams(selection).get('precision')).toBe(
+        '15',
+      );
     },
   );
 

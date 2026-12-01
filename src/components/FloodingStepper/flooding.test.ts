@@ -57,7 +57,15 @@ describe('managed flooding simulation', () => {
 
   it('lets H repeat to nobody new with hop limit above 3', () => {
     const steps = simulateFlood(5);
-    expect(steps.map((s) => s.transmitter)).toEqual([null, 'A', 'C', 'D', 'F', 'H', null]);
+    expect(steps.map((s) => s.transmitter)).toEqual([
+      null,
+      'A',
+      'C',
+      'D',
+      'F',
+      'H',
+      null,
+    ]);
     expect(steps[5].transmittedHop).toBe(1);
     expect(steps[5].duplicates).toEqual(['F']);
   });
@@ -75,11 +83,19 @@ describe('managed flooding simulation', () => {
   });
 
   it('explains unreached nodes and wasted repeats', () => {
-    expect(simulateFlood(1).at(-1)!.caption).toBe('Με hop limit 1, οι F, G και H δεν το έλαβαν.');
-    expect(simulateFlood(2).at(-1)!.caption).toBe('Με hop limit 2, ο H δεν το έλαβε.');
+    expect(simulateFlood(1).at(-1)!.caption).toBe(
+      'Με hop limit 1, οι F, G και H δεν το έλαβαν.',
+    );
+    expect(simulateFlood(2).at(-1)!.caption).toBe(
+      'Με hop limit 2, ο H δεν το έλαβε.',
+    );
     const four = simulateFlood(4).map((s) => s.caption);
-    expect(four[4]).toBe('Ο F επαναλαμβάνει. Ο G τον ακούει και σωπαίνει. Ο H το λαμβάνει και περιμένει.');
-    expect(four[5]).toBe('Ο H επαναλαμβάνει, αλλά μόνο ο F τον ακούει και το έχει ήδη.');
+    expect(four[4]).toBe(
+      'Ο F επαναλαμβάνει. Ο G τον ακούει και σωπαίνει. Ο H το λαμβάνει και περιμένει.',
+    );
+    expect(four[5]).toBe(
+      'Ο H επαναλαμβάνει, αλλά μόνο ο F τον ακούει και το έχει ήδη.',
+    );
     expect(four[6]).toBe(
       'Ο H επανέλαβε το μήνυμα χωρίς να το λάβει κανένας νέος κόμβος. Μεγαλύτερο hop limit από όσο χρειάζεται σπαταλά airtime.',
     );
@@ -89,7 +105,9 @@ describe('managed flooding simulation', () => {
 describe('flooding helpers', () => {
   it('lists every link once and marks the weak ones', () => {
     expect(FLOOD_LINKS).toHaveLength(10);
-    const weak = FLOOD_LINKS.filter((l) => l.weak).map((l) => `${l.a}–${l.b}`).sort();
+    const weak = FLOOD_LINKS.filter((l) => l.weak)
+      .map((l) => `${l.a}–${l.b}`)
+      .sort();
     expect(weak).toEqual(['A–C', 'C–D', 'D–F', 'F–H']);
   });
 
@@ -106,13 +124,23 @@ describe('flooding helpers', () => {
 
   it('classifies the outcome', () => {
     expect([1, 2, 3, 4, 7].map((n) => floodOutcome(simulateFlood(n)))).toEqual([
-      'unreached', 'unreached', 'all', 'wasted', 'wasted',
+      'unreached',
+      'unreached',
+      'all',
+      'wasted',
+      'wasted',
     ]);
   });
 
   it('writes the takeaway', () => {
-    expect(floodTakeaway('all', 3)).toMatch(/^με hop limit 3 το μήνυμα έφτασε σε όλους\./);
-    expect(floodTakeaway('unreached', 2)).toMatch(/^με hop limit 2 το μήνυμα σταμάτησε/);
-    expect(floodTakeaway('wasted', 7)).toMatch(/^με hop limit 7 το μήνυμα έφτασε σε όλους, αλλά με περισσότερες εκπομπές/);
+    expect(floodTakeaway('all', 3)).toMatch(
+      /^με hop limit 3 το μήνυμα έφτασε σε όλους\./,
+    );
+    expect(floodTakeaway('unreached', 2)).toMatch(
+      /^με hop limit 2 το μήνυμα σταμάτησε/,
+    );
+    expect(floodTakeaway('wasted', 7)).toMatch(
+      /^με hop limit 7 το μήνυμα έφτασε σε όλους, αλλά με περισσότερες εκπομπές/,
+    );
   });
 });

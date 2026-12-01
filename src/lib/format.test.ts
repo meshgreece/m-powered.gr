@@ -24,7 +24,9 @@ describe('relative time', () => {
   });
 
   it('counts in minutes, hours and days', () => {
-    expect(formatRelativeTime(minutesAgoUs(5), NOW_MS)).toBe('πριν από 5 λεπτά');
+    expect(formatRelativeTime(minutesAgoUs(5), NOW_MS)).toBe(
+      'πριν από 5 λεπτά',
+    );
     expect(formatRelativeTime(minutesAgoUs(3 * 60), NOW_MS)).toBe(
       'πριν από 3 ώρες',
     );
@@ -36,7 +38,9 @@ describe('relative time', () => {
   it('switches unit exactly at the boundaries', () => {
     expect(formatRelativeTime(minutesAgoUs(59), NOW_MS)).toContain('λεπτά');
     expect(formatRelativeTime(minutesAgoUs(60), NOW_MS)).toContain('ώρα');
-    expect(formatRelativeTime(minutesAgoUs(24 * 60), NOW_MS)).toContain('ημέρα');
+    expect(formatRelativeTime(minutesAgoUs(24 * 60), NOW_MS)).toContain(
+      'ημέρα',
+    );
   });
 
   // A clock skewed ahead of the server must not produce a negative interval.

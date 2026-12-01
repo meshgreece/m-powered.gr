@@ -21,8 +21,8 @@ function HomepageHeader() {
           </Heading>
           <p className={styles.heroLead}>
             Το m-powered.gr είναι ο ανεξάρτητος ιστότοπος του Meshtastic Greece
-            Community για χρήστες Meshtastic στην Ελλάδα. Βρες οδηγίες,
-            προφίλ ρυθμίσεων και εργαλεία monitoring.
+            Community για χρήστες Meshtastic στην Ελλάδα. Βρες οδηγίες, προφίλ
+            ρυθμίσεων και εργαλεία monitoring.
           </p>
           <div className={styles.heroActions}>
             <a className={styles.primaryButton} href="#quick-start">
@@ -30,7 +30,8 @@ function HomepageHeader() {
             </a>
             <Link
               className={styles.secondaryButton}
-              to="/docs/recommended-hardware">
+              to="/docs/recommended-hardware"
+            >
               Βρες τη σωστή συσκευή
             </Link>
           </div>
@@ -39,7 +40,8 @@ function HomepageHeader() {
               className={styles.tertiaryLink}
               href="https://meshview.m-powered.gr/"
               target="_blank"
-              rel="noopener noreferrer">
+              rel="noopener noreferrer"
+            >
               Δες πρόσφατα πακέτα στο Meshview
               <span aria-hidden="true">↗</span>
               <span className={styles.visuallyHidden}>
@@ -57,7 +59,8 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title="Meshtastic Greece Community"
-      description="Το Meshtastic Greece Community είναι μια ανεξάρτητη κοινότητα χρηστών Meshtastic στην Ελλάδα. Οδηγοί και εργαλεία monitoring στο m-powered.gr, με προφίλ LongFast και NarrowSlow.">
+      description="Το Meshtastic Greece Community είναι μια ανεξάρτητη κοινότητα χρηστών Meshtastic στην Ελλάδα. Οδηγοί και εργαλεία monitoring στο m-powered.gr, με προφίλ LongFast και NarrowSlow."
+    >
       <HomepageHeader />
       <main>
         <HomepageFeatures />

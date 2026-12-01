@@ -21,7 +21,10 @@ export function airtimeMs({sf, bwKhz}: LoraSetting): number {
   const payloadSymbols =
     8 +
     Math.max(
-      Math.ceil((8 * PAYLOAD_BYTES - 4 * sf + 28 + 16) / (4 * (sf - 2 * lowDataRateOptimize))) *
+      Math.ceil(
+        (8 * PAYLOAD_BYTES - 4 * sf + 28 + 16) /
+          (4 * (sf - 2 * lowDataRateOptimize)),
+      ) *
         (CODING_RATE_OFFSET + 4),
       0,
     );
@@ -33,17 +36,24 @@ export function dataRateBps({sf, bwKhz}: LoraSetting): number {
 }
 
 export function linkBudgetDb({sf, bwKhz}: LoraSetting): number {
-  return COMMUNITY_LINK_BUDGET_DB + 2.5 * (sf - COMMUNITY_SETTING.sf) - 3 * Math.log2(bwKhz / COMMUNITY_SETTING.bwKhz);
+  return (
+    COMMUNITY_LINK_BUDGET_DB +
+    2.5 * (sf - COMMUNITY_SETTING.sf) -
+    3 * Math.log2(bwKhz / COMMUNITY_SETTING.bwKhz)
+  );
 }
 
 export function isCommunitySetting({sf, bwKhz}: LoraSetting): boolean {
   return sf === COMMUNITY_SETTING.sf && bwKhz === COMMUNITY_SETTING.bwKhz;
 }
 
-export function changeCaption(previous: LoraSetting, next: LoraSetting): string {
-  if (isCommunitySetting(next)) return 'SF 8 και 62,5 kHz: το preset NarrowSlow.';
+export function changeCaption(
+  previous: LoraSetting,
+  next: LoraSetting,
+): string {
+  if (isCommunitySetting(next))
+    return 'SF 8 και 62,5 kHz: το preset NarrowSlow.';
   return airtimeMs(next) > airtimeMs(previous)
     ? 'Μεγαλύτερο SF ή στενότερο BW: πιο μακριά, αλλά η συχνότητα μένει κατειλημμένη περισσότερο.'
     : 'Μικρότερο SF ή φαρδύτερο BW: πιο γρήγορα, αλλά με μικρότερη εμβέλεια.';
 }
-

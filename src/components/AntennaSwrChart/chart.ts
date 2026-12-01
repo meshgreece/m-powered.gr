@@ -25,7 +25,11 @@ const NARROW = 500;
 
 /** SWR at `mhz`, linearly interpolated between the neighbouring samples. */
 export function swrAt(points: readonly CurvePoint[], mhz: number): number {
-  if (points.length === 0 || mhz < points[0][0] || mhz > points[points.length - 1][0]) {
+  if (
+    points.length === 0 ||
+    mhz < points[0][0] ||
+    mhz > points[points.length - 1][0]
+  ) {
     throw new RangeError(`${mhz} MHz is outside the recorded sweep`);
   }
   const i = points.findIndex(([f]) => f >= mhz);
@@ -56,19 +60,32 @@ export function chartLayout(width: number): ChartLayout {
     width: w,
     height,
     xTicks,
-    x: (mhz) => MARGIN.left + ((mhz - X_DOMAIN[0]) / (X_DOMAIN[1] - X_DOMAIN[0])) * plotW,
-    y: (swr) => MARGIN.top + (1 - (swr - Y_DOMAIN[0]) / (Y_DOMAIN[1] - Y_DOMAIN[0])) * plotH,
+    x: (mhz) =>
+      MARGIN.left + ((mhz - X_DOMAIN[0]) / (X_DOMAIN[1] - X_DOMAIN[0])) * plotW,
+    y: (swr) =>
+      MARGIN.top +
+      (1 - (swr - Y_DOMAIN[0]) / (Y_DOMAIN[1] - Y_DOMAIN[0])) * plotH,
   };
 }
 
 /** SVG path from 850 to 890 MHz: interpolated end points, the samples in between, SWR clamped to the plot. */
-export function curvePath(points: readonly CurvePoint[], layout: ChartLayout): string {
+export function curvePath(
+  points: readonly CurvePoint[],
+  layout: ChartLayout,
+): string {
   const [lo, hi] = X_DOMAIN;
   const inner = points.filter(([f]) => f > lo && f < hi);
-  const all: CurvePoint[] = [[lo, swrAt(points, lo)], ...inner, [hi, swrAt(points, hi)]];
+  const all: CurvePoint[] = [
+    [lo, swrAt(points, lo)],
+    ...inner,
+    [hi, swrAt(points, hi)],
+  ];
   const clamp = (s: number) => Math.min(Y_DOMAIN[1], Math.max(Y_DOMAIN[0], s));
   return all
-    .map(([f, s], i) => `${i ? 'L' : 'M'}${layout.x(f).toFixed(1)} ${layout.y(clamp(s)).toFixed(1)}`)
+    .map(
+      ([f, s], i) =>
+        `${i ? 'L' : 'M'}${layout.x(f).toFixed(1)} ${layout.y(clamp(s)).toFixed(1)}`,
+    )
     .join(' ');
 }
 

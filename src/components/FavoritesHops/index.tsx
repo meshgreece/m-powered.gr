@@ -31,7 +31,10 @@ const NOTE =
 const TAKEAWAY =
   'σε κάθε backbone router, βάλε στα Favorites τους γειτονικούς router της διαδρομής. Έτσι το backbone δεν μειώνει το hop limit των μηνυμάτων.';
 
-const LANE_TITLES = ['Χωρίς Favorites', 'Κάθε router έχει τον προηγούμενο στα Favorites'] as const;
+const LANE_TITLES = [
+  'Χωρίς Favorites',
+  'Κάθε router έχει τον προηγούμενο στα Favorites',
+] as const;
 
 type Layout = {w: number; h: number; pos: (i: number) => [number, number]};
 
@@ -40,16 +43,35 @@ const NARROW: Layout = {w: 130, h: 515, pos: (i) => [34, 30 + i * 82]};
 
 const LANES: Lane[] = [simulateLane(false), simulateLane(true)];
 
-function nodeState(lane: Lane, i: number, step: number, final: boolean): NodeTokenState {
+function nodeState(
+  lane: Lane,
+  i: number,
+  step: number,
+  final: boolean,
+): NodeTokenState {
   if (i === 0) return 'origin';
   if (i > lane.links.length || i > step) return 'idle';
   if (final && lane.stoppedAt === CHAIN[i]) return 'silenced';
   return 'received';
 }
 
-function EndLabel({bad, x, y, lines}: {bad: boolean; x: number; y: number; lines: string[]}) {
+function EndLabel({
+  bad,
+  x,
+  y,
+  lines,
+}: {
+  bad: boolean;
+  x: number;
+  y: number;
+  lines: string[];
+}) {
   return (
-    <text x={x} y={y} className={clsx(styles.end, bad ? styles.endBad : styles.endGood)}>
+    <text
+      x={x}
+      y={y}
+      className={clsx(styles.end, bad ? styles.endBad : styles.endGood)}
+    >
       {lines.map((line, k) => (
         <tspan key={line} x={x} dy={k === 0 ? 0 : 14}>
           {line}
@@ -73,7 +95,9 @@ function LaneBoard({
   label: string;
 }) {
   const final = step >= CHAIN_STEP_COUNT - 1;
-  const endIndex = lane.stoppedAt ? CHAIN.indexOf(lane.stoppedAt) : CHAIN.length - 1;
+  const endIndex = lane.stoppedAt
+    ? CHAIN.indexOf(lane.stoppedAt)
+    : CHAIN.length - 1;
   const endText = lane.reached ? 'έφτασε με 2' : 'έφτασε με 0, σταματά';
 
   return (
@@ -81,7 +105,8 @@ function LaneBoard({
       className={clsx(styles.board, narrow ? styles.narrow : styles.wide)}
       viewBox={`0 0 ${layout.w} ${layout.h}`}
       role="img"
-      aria-label={label}>
+      aria-label={label}
+    >
       {CHAIN.slice(0, -1).map((id, i) => {
         const from = layout.pos(i);
         const to = layout.pos(i + 1);
@@ -97,8 +122,12 @@ function LaneBoard({
             <LinkLine from={from} to={to} kind={kind} />
             {shown && (
               <g
-                className={clsx(styles.pill, keptHop(lane, i) ? styles.pillKept : styles.pillLowered)}
-                transform={`translate(${px} ${py})`}>
+                className={clsx(
+                  styles.pill,
+                  keptHop(lane, i) ? styles.pillKept : styles.pillLowered,
+                )}
+                transform={`translate(${px} ${py})`}
+              >
                 <rect x={-14} y={-11} width={28} height={22} rx={11} />
                 <text dominantBaseline="central">{lane.links[i]}</text>
               </g>
@@ -121,7 +150,12 @@ function LaneBoard({
               title={showEnd ? `${id}: ${endText}` : undefined}
             />
             {narrow && (
-              <text x={x + 32} y={y} className={styles.role} dominantBaseline="central">
+              <text
+                x={x + 32}
+                y={y}
+                className={styles.role}
+                dominantBaseline="central"
+              >
                 {CHAIN_ROLE[id]}
               </text>
             )}
@@ -131,10 +165,19 @@ function LaneBoard({
                   bad={!lane.reached}
                   x={x + 32}
                   y={y + 30}
-                  lines={lane.reached ? ['έφτασε', 'με 2'] : ['έφτασε', 'με 0,', 'σταματά']}
+                  lines={
+                    lane.reached
+                      ? ['έφτασε', 'με 2']
+                      : ['έφτασε', 'με 0,', 'σταματά']
+                  }
                 />
               ) : (
-                <EndLabel bad={!lane.reached} x={x} y={y + 56} lines={[endText]} />
+                <EndLabel
+                  bad={!lane.reached}
+                  x={x}
+                  y={y + 56}
+                  lines={[endText]}
+                />
               ))}
           </g>
         );
@@ -145,7 +188,11 @@ function LaneBoard({
 
 export default function FavoritesHops() {
   const reducedMotion = useReducedMotion();
-  const {step, done, playing, play, pause, next, reset} = useStepPlayer(CHAIN_STEP_COUNT, STEP_MS, reducedMotion);
+  const {step, done, playing, play, pause, next, reset} = useStepPlayer(
+    CHAIN_STEP_COUNT,
+    STEP_MS,
+    reducedMotion,
+  );
 
   return (
     <WidgetFrame title="Favorites ανάμεσα σε router" note={NOTE}>
@@ -153,12 +200,31 @@ export default function FavoritesHops() {
         {LANES.map((lane, k) => (
           <div key={LANE_TITLES[k]} className={styles.lane}>
             <h4 className={styles.laneTitle}>{LANE_TITLES[k]}</h4>
-            <LaneBoard lane={lane} step={step} layout={WIDE} narrow={false} label={`${LANE_TITLES[k]}: διαδρομή A προς B`} />
-            <LaneBoard lane={lane} step={step} layout={NARROW} narrow label={`${LANE_TITLES[k]}: διαδρομή A προς B`} />
+            <LaneBoard
+              lane={lane}
+              step={step}
+              layout={WIDE}
+              narrow={false}
+              label={`${LANE_TITLES[k]}: διαδρομή A προς B`}
+            />
+            <LaneBoard
+              lane={lane}
+              step={step}
+              layout={NARROW}
+              narrow
+              label={`${LANE_TITLES[k]}: διαδρομή A προς B`}
+            />
           </div>
         ))}
       </div>
-      <PlayControls playing={playing} done={done} onPlay={play} onPause={pause} onNext={next} onReset={reset}>
+      <PlayControls
+        playing={playing}
+        done={done}
+        onPlay={play}
+        onPause={pause}
+        onNext={next}
+        onReset={reset}
+      >
         <StepDots step={step} count={CHAIN_STEP_COUNT} />
       </PlayControls>
       <StepCaption number={step + 1}>{chainCaption(step)}</StepCaption>

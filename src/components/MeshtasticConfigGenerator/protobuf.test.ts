@@ -9,12 +9,12 @@ import {
   isAdvancedCustomized,
   PROFILES,
 } from './config';
+import {createChannelSet, createConfigJson, createConfigUrl} from './protobuf';
 import {
-  createChannelSet,
-  createConfigJson,
-  createConfigUrl,
-} from './protobuf';
-import {FIRMWARE_VERSIONS, HOP_LIMITS, POSITION_PRECISION_VALUES} from './types';
+  FIRMWARE_VERSIONS,
+  HOP_LIMITS,
+  POSITION_PRECISION_VALUES,
+} from './types';
 import type {AdvancedSettings, ExportSettings} from './types';
 
 function decodeConfigPayload(payload: string) {
@@ -55,11 +55,13 @@ const DOWNLINK_OFF_27 = {
 // Captured before firmware 2.8 support, when downlink was off; with downlink off, 2.7 output must never change.
 const FROZEN_27_URLS = {
   LongFast: {
-    default: 'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggOEg0IATgDQARIAWgByAYB',
+    default:
+      'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggOEg0IATgDQARIAWgByAYB',
     full: 'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggPCgsSAQIaBFRlc3QoAQoLEgECGgRCb3RzKAESDQgBOANABUgBaAHIBgE',
   },
   NarrowSlow: {
-    default: 'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA4SFhg-IAgoBjgDQARIAWgBdUpcWUTIBgE',
+    default:
+      'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA4SFhg-IAgoBjgDQARIAWgBdUpcWUTIBgE',
     full: 'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA8KCxIBAhoEVGVzdCgBCgsSAQIaBEJvdHMoARIWGD4gCCgGOANABUgBaAF1SlxZRMgGAQ',
   },
 } as const;
@@ -85,7 +87,9 @@ describe('firmware versions', () => {
 
   it('exports native EU_N_868 / NARROW_SLOW for 2.8 NarrowSlow', () => {
     const decoded = decodeConfigPayload(
-      createConfigUrl(PROFILES.NarrowSlow, undefined, FIRMWARE_28).split('#')[1],
+      createConfigUrl(PROFILES.NarrowSlow, undefined, FIRMWARE_28).split(
+        '#',
+      )[1],
     );
 
     expect(decoded.loraConfig).toMatchObject({
@@ -247,7 +251,11 @@ describe('advanced settings', () => {
     (profileId) => {
       for (const options of [undefined, FULL_OPTIONS]) {
         expect(
-          createConfigUrl(PROFILES[profileId], options, withAdvanced({}, '2.8')),
+          createConfigUrl(
+            PROFILES[profileId],
+            options,
+            withAdvanced({}, '2.8'),
+          ),
         ).toBe(createConfigUrl(PROFILES[profileId], options));
       }
     },
@@ -276,14 +284,17 @@ describe('advanced settings', () => {
 
 describe('isAdvancedCustomized', () => {
   it('is false for the defaults', () => {
-    expect(isAdvancedCustomized(DEFAULT_ADVANCED_SETTINGS, ['Test', 'Bots'])).toBe(
-      false,
-    );
+    expect(
+      isAdvancedCustomized(DEFAULT_ADVANCED_SETTINGS, ['Test', 'Bots']),
+    ).toBe(false);
   });
 
   it('detects a changed MQTT flag', () => {
     expect(
-      isAdvancedCustomized({...DEFAULT_ADVANCED_SETTINGS, ignoreMqtt: true}, []),
+      isAdvancedCustomized(
+        {...DEFAULT_ADVANCED_SETTINGS, ignoreMqtt: true},
+        [],
+      ),
     ).toBe(true);
   });
 
@@ -380,7 +391,9 @@ describe('Meshtastic configuration profiles', () => {
       const channelSet = createChannelSet(PROFILES[profileId]);
 
       expect(channelSet.loraConfig?.hopLimit).toBe(4);
-      expect(channelSet.settings[0]?.moduleSettings?.positionPrecision).toBe(14);
+      expect(channelSet.settings[0]?.moduleSettings?.positionPrecision).toBe(
+        14,
+      );
     },
   );
 

@@ -5,7 +5,12 @@ export const PACKET_S = airtimeMs(COMMUNITY_SETTING) / 1000;
 /** Every packet is heard about three times: the original plus relays. */
 export const COPIES = 3;
 
-export type PositionOption = 'off' | 'fixed' | 'moving60' | 'moving15' | 'moving5';
+export type PositionOption =
+  | 'off'
+  | 'fixed'
+  | 'moving60'
+  | 'moving15'
+  | 'moving5';
 export type TelemetryOption = 'off' | '60' | '30';
 export const NODE_COUNTS = [10, 30, 60] as const;
 export const MESSAGE_RATES = [0, 10, 40] as const;
@@ -25,7 +30,12 @@ export const DEFAULT_BUDGET_INPUT: BudgetInput = {
 };
 
 export type PacketType = 'position' | 'telemetry' | 'nodeinfo' | 'messages';
-const TYPE_ORDER: PacketType[] = ['position', 'telemetry', 'nodeinfo', 'messages'];
+const TYPE_ORDER: PacketType[] = [
+  'position',
+  'telemetry',
+  'nodeinfo',
+  'messages',
+];
 
 export interface Budget {
   /** Share of the channel actually used, after the 25% polite limit. */
@@ -53,7 +63,9 @@ export function congestionCoefficient(nodes: number): number {
  * Only the 1 h periodic position and telemetry are stretched by congestion;
  * NodeInfo, fixed positions and Smart Broadcast (15 and 5 min) are not.
  */
-function perNodeRates(input: BudgetInput): Record<'position' | 'telemetry' | 'nodeinfo', number> {
+function perNodeRates(
+  input: BudgetInput,
+): Record<'position' | 'telemetry' | 'nodeinfo', number> {
   const coef = congestionCoefficient(input.nodes);
   const positionPerHour: Record<PositionOption, number> = {
     off: 0,
@@ -62,13 +74,19 @@ function perNodeRates(input: BudgetInput): Record<'position' | 'telemetry' | 'no
     moving15: 60 / 15,
     moving5: 60 / 5,
   };
-  const telemetry = input.telemetry === 'off' ? 0 : 60 / (Number(input.telemetry) * coef);
-  return {position: positionPerHour[input.position], telemetry, nodeinfo: 60 / NODEINFO_INTERVAL_MIN};
+  const telemetry =
+    input.telemetry === 'off' ? 0 : 60 / (Number(input.telemetry) * coef);
+  return {
+    position: positionPerHour[input.position],
+    telemetry,
+    nodeinfo: 60 / NODEINFO_INTERVAL_MIN,
+  };
 }
 
 export function airtimeBudget(input: BudgetInput): Budget {
   const rates = perNodeRates(input);
-  const toShare = (packetsPerHour: number) => (packetsPerHour * COPIES * PACKET_S) / 36;
+  const toShare = (packetsPerHour: number) =>
+    (packetsPerHour * COPIES * PACKET_S) / 36;
   const shares: Record<PacketType, number> = {
     position: toShare(input.nodes * rates.position),
     telemetry: toShare(input.nodes * rates.telemetry),
@@ -79,7 +97,8 @@ export function airtimeBudget(input: BudgetInput): Budget {
   // Above 25% the firmware skips position and telemetry broadcasts.
   const fixedShare = shares.nodeinfo + shares.messages;
   const optional = shares.position + shares.telemetry;
-  const capped = demandPercent > POLITE_LIMIT_PERCENT && fixedShare < POLITE_LIMIT_PERCENT;
+  const capped =
+    demandPercent > POLITE_LIMIT_PERCENT && fixedShare < POLITE_LIMIT_PERCENT;
   if (capped) {
     const f = (POLITE_LIMIT_PERCENT - fixedShare) / optional;
     shares.position *= f;
@@ -117,7 +136,8 @@ export function minuteBlocks(input: BudgetInput): Block[] {
   const order = exact
     .map((x, i) => ({i, rem: x - Math.floor(x)}))
     .sort((a, b) => b.rem - a.rem || a.i - b.i);
-  for (let k = 0; counts.reduce((a, c) => a + c, 0) < total; k++) counts[order[k % order.length].i]++;
+  for (let k = 0; counts.reduce((a, c) => a + c, 0) < total; k++)
+    counts[order[k % order.length].i]++;
   const blocks: {t: number; type: PacketType}[] = [];
   TYPE_ORDER.forEach((type, ti) => {
     for (let i = 0; i < counts[ti]; i++) blocks.push({t: rnd() * 60, type});
@@ -129,7 +149,10 @@ export function minuteBlocks(input: BudgetInput): Block[] {
   }));
 }
 
-const twoDecimals = new Intl.NumberFormat('el-GR', {maximumFractionDigits: 2, useGrouping: false});
+const twoDecimals = new Intl.NumberFormat('el-GR', {
+  maximumFractionDigits: 2,
+  useGrouping: false,
+});
 
 export function budgetCaption(_input: BudgetInput, budget: Budget): string {
   const perNode = twoDecimals.format(budget.perNodePercent);
@@ -151,7 +174,9 @@ export function budgetTiles(
       label: 'Χρήση καναλιού',
       value: `${formatNumber(budget.channelPercent)}%`,
       ...(budget.channelPercent >= 15 ? {tone: 'orange' as const} : {}),
-      ...(budget.capped ? {hint: `χωρίς το όριο θα ήταν ${formatNumber(budget.demandPercent)}%`} : {}),
+      ...(budget.capped
+        ? {hint: `χωρίς το όριο θα ήταν ${formatNumber(budget.demandPercent)}%`}
+        : {}),
     },
     {
       label: 'Κάθε κόμβος σαν τον δικό σου προσθέτει',

@@ -13,10 +13,20 @@ import {
   terrainCaption,
 } from './terrain';
 
-const run = (distanceKm: number, hillM: number, heightAM: number, heightBM: number) => {
+const run = (
+  distanceKm: number,
+  hillM: number,
+  heightAM: number,
+  heightBM: number,
+) => {
   const input = {distanceKm, hillM, heightAM, heightBM};
   const result = analyzeTerrain(input);
-  return {input, result, caption: terrainCaption(input, result), cost: obstacleCost(result)};
+  return {
+    input,
+    result,
+    caption: terrainCaption(input, result),
+    cost: obstacleCost(result),
+  };
 };
 
 describe('terrain primitives', () => {
@@ -48,7 +58,10 @@ describe('analyzeTerrain', () => {
     const {result, cost} = run(20, 80, 2, 10);
     expect(result.status).toBe('blocked');
     expect(result.obstacleLossDb).toBeCloseTo(21.9, 1);
-    expect(cost).toEqual({value: '22 dB', hint: 'Σαν να ήταν ο B 12 φορές πιο μακριά σε ανοιχτό χώρο.'});
+    expect(cost).toEqual({
+      value: '22 dB',
+      hint: 'Σαν να ήταν ο B 12 φορές πιο μακριά σε ανοιχτό χώρο.',
+    });
   });
   it('default range factor uses a decimal comma', () => {
     expect(run(10, 25, 2, 10).cost.hint).toContain('5,1 φορές');
@@ -67,18 +80,27 @@ describe('analyzeTerrain', () => {
   it('partial with J rounding to 0', () => {
     const {result, cost, caption} = run(2, 0, 2, 30);
     expect(result.status).toBe('partial');
-    expect(cost).toEqual({value: '< 1 dB', hint: 'Σχεδόν σαν σε ανοιχτό χώρο.'});
+    expect(cost).toEqual({
+      value: '< 1 dB',
+      hint: 'Σχεδόν σαν σε ανοιχτό χώρο.',
+    });
     expect(caption).toContain('λιγότερο από 1 dB');
   });
   it('clear', () => {
     const {result, cost, caption} = run(2, 0, 30, 30);
     expect(result.status).toBe('clear');
     expect(cost.value).toBe('0 dB');
-    expect(caption).toContain('Το έδαφος μένει έξω από τη ζώνη Fresnel και δεν προσθέτει απώλειες.');
+    expect(caption).toContain(
+      'Το έδαφος μένει έξω από τη ζώνη Fresnel και δεν προσθέτει απώλειες.',
+    );
   });
   it('default caption', () => {
     const {caption} = run(10, 25, 2, 10);
-    expect(caption.startsWith('Σε 10 km μόνο η απόσταση προκαλεί απώλειες περίπου 111 dB.')).toBe(true);
+    expect(
+      caption.startsWith(
+        'Σε 10 km μόνο η απόσταση προκαλεί απώλειες περίπου 111 dB.',
+      ),
+    ).toBe(true);
     expect(caption).toContain('Ο λόφος κόβει τη νοητή γραμμή');
   });
   it('all 108 combinations are sane', () => {
@@ -89,7 +111,13 @@ describe('analyzeTerrain', () => {
           for (const b of ANTENNA_HEIGHTS_M) {
             n++;
             const {result, caption, cost} = run(d, h, a, b);
-            for (const v of [result.clearanceRatio, result.obstacleLossDb, result.freeSpaceLossDb, result.midRadiusM, result.rangeFactor]) {
+            for (const v of [
+              result.clearanceRatio,
+              result.obstacleLossDb,
+              result.freeSpaceLossDb,
+              result.midRadiusM,
+              result.rangeFactor,
+            ]) {
               expect(Number.isFinite(v)).toBe(true);
             }
             expect(['clear', 'partial', 'blocked']).toContain(result.status);

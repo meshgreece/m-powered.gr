@@ -98,7 +98,10 @@
 
 .cardGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26.75rem), 26.75rem));
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 26.75rem), 26.75rem)
+  );
   gap: 1rem;
   justify-content: start;
 }
@@ -135,7 +138,12 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--status-battery), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--status-battery),
+    transparent
+  );
   animation: statusRefreshSweep 1.25s linear infinite;
 }
 
@@ -187,7 +195,10 @@
     linear-gradient(rgba(32, 36, 49, 0.08), rgba(32, 36, 49, 0.08)),
     linear-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
-  background-size: auto, 2rem 2rem, 2rem 2rem;
+  background-size:
+    auto,
+    2rem 2rem,
+    2rem 2rem;
   pointer-events: none;
 }
 
@@ -391,8 +402,8 @@
   display: grid;
   grid-template-columns: 0.5rem minmax(0, 1fr);
   grid-template-areas:
-    "icon label"
-    "icon value";
+    'icon label'
+    'icon value';
   column-gap: 0.36rem;
   row-gap: 0.08rem;
   align-items: center;
@@ -407,19 +418,19 @@
   background: var(--status-battery);
 }
 
-.chartLegendIcon[data-series=battery] {
+.chartLegendIcon[data-series='battery'] {
   background: var(--status-battery);
 }
 
-.chartLegendIcon[data-series=voltage] {
+.chartLegendIcon[data-series='voltage'] {
   background: var(--status-voltage);
 }
 
-.chartLegendIcon[data-series=air-util-tx] {
+.chartLegendIcon[data-series='air-util-tx'] {
   background: var(--status-air-util-tx);
 }
 
-.chartLegendIcon[data-series=channel-utilization] {
+.chartLegendIcon[data-series='channel-utilization'] {
   background: var(--status-channel-utilization);
 }
 
@@ -676,7 +687,10 @@
     linear-gradient(rgba(32, 36, 49, 0.32), rgba(32, 36, 49, 0.32)),
     linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: auto, 2rem 2rem, 2rem 2rem;
+  background-size:
+    auto,
+    2rem 2rem,
+    2rem 2rem;
 }
 
 [data-theme='dark'] .mapGhostMarker {

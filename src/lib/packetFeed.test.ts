@@ -130,9 +130,7 @@ describe('shared packet feed', () => {
   it('does not replay the current batch to a later subscriber', async () => {
     const fetcher = vi
       .fn()
-      .mockResolvedValueOnce(
-        response({packets: [{import_time_us: 100}]}),
-      )
+      .mockResolvedValueOnce(response({packets: [{import_time_us: 100}]}))
       .mockResolvedValueOnce(
         response({
           packets: [{import_time_us: 101, from_node_id: 10}],
@@ -168,16 +166,12 @@ describe('shared packet feed', () => {
       .fn()
       .mockResolvedValueOnce(
         response({
-          packets: [
-            {import_time_us: 100, from_node_id: 10},
-          ],
+          packets: [{import_time_us: 100, from_node_id: 10}],
         }),
       )
       .mockResolvedValueOnce(
         response({
-          packets: [
-            {import_time_us: 200, from_node_id: 20},
-          ],
+          packets: [{import_time_us: 200, from_node_id: 20}],
         }),
       );
     vi.stubGlobal('fetch', fetcher);
@@ -312,9 +306,7 @@ describe('shared packet feed', () => {
       .fn()
       .mockResolvedValueOnce(
         response({
-          packets: [
-            {import_time_us: 100, from_node_id: 10},
-          ],
+          packets: [{import_time_us: 100, from_node_id: 10}],
         }),
       )
       .mockResolvedValueOnce({
@@ -349,10 +341,16 @@ describe('feed status', () => {
 
   it('reports loading and error before any timing', () => {
     expect(
-      getFeedStatus({latestImportTimeUs: null, isLoading: true, hasError: false}, nowMs),
+      getFeedStatus(
+        {latestImportTimeUs: null, isLoading: true, hasError: false},
+        nowMs,
+      ),
     ).toEqual({kind: 'loading'});
     expect(
-      getFeedStatus({latestImportTimeUs: ago(1), isLoading: false, hasError: true}, nowMs),
+      getFeedStatus(
+        {latestImportTimeUs: ago(1), isLoading: false, hasError: true},
+        nowMs,
+      ),
     ).toEqual({kind: 'error'});
   });
 
@@ -373,6 +371,9 @@ describe('feed status', () => {
   });
 
   it('treats future timestamps from clock skew as live now', () => {
-    expect(getFeedStatus(snapshot(ago(-30)), nowMs)).toEqual({kind: 'live', seconds: 0});
+    expect(getFeedStatus(snapshot(ago(-30)), nowMs)).toEqual({
+      kind: 'live',
+      seconds: 0,
+    });
   });
 });

@@ -27,12 +27,22 @@ function readStl(buf: Buffer) {
   return {header, count, min, max, attrsZero};
 }
 
-const PNG_CHUNKS = ['IHDR', 'PLTE', 'tRNS', 'IDAT', 'IEND', 'sRGB', 'gAMA', 'pHYs', 'cHRM'];
+const PNG_CHUNKS = [
+  'IHDR',
+  'PLTE',
+  'tRNS',
+  'IDAT',
+  'IEND',
+  'sRGB',
+  'gAMA',
+  'pHYs',
+  'cHRM',
+];
 
 function readPng(buf: Buffer) {
   expect(buf.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
   const chunks: string[] = [];
-  for (let o = 8; o < buf.length; ) {
+  for (let o = 8; o < buf.length;) {
     const length = buf.readUInt32BE(o);
     chunks.push(buf.subarray(o + 4, o + 8).toString('latin1'));
     o += 12 + length;
@@ -69,12 +79,16 @@ describe('published files', () => {
       });
       it('has the expected bounding box', () => {
         for (let i = 0; i < 3; i++) {
-          expect(Math.abs(stl.max[i] - stl.min[i] - part.sizeMm[i])).toBeLessThan(0.05);
+          expect(
+            Math.abs(stl.max[i] - stl.min[i] - part.sizeMm[i]),
+          ).toBeLessThan(0.05);
         }
       });
       if (part.id === 'tray') {
         it('is centred on XY with the floor at -16', () => {
-          [-49.5, -49.5, -16].forEach((v, i) => expect(Math.abs(stl.min[i] - v)).toBeLessThan(0.05));
+          [-49.5, -49.5, -16].forEach((v, i) =>
+            expect(Math.abs(stl.min[i] - v)).toBeLessThan(0.05),
+          );
         });
       }
     });
@@ -89,7 +103,11 @@ function stlVertices(file: string): Vec3[] {
   for (let f = 0; f < buf.readUInt32LE(80); f++) {
     for (let v = 0; v < 3; v++) {
       const o = 84 + 50 * f + 12 + 12 * v;
-      out.push([buf.readFloatLE(o), buf.readFloatLE(o + 4), buf.readFloatLE(o + 8)]);
+      out.push([
+        buf.readFloatLE(o),
+        buf.readFloatLE(o + 4),
+        buf.readFloatLE(o + 8),
+      ]);
     }
   }
   return out;
@@ -99,21 +117,38 @@ function stlVertices(file: string): Vec3[] {
  * Centre of the round hole along `axis` near `guess` (the other two axes), from the vertices on its wall,
  * optionally only those between `along[0]` and `along[1]` on `axis`.
  */
-function holeCentre(vertices: Vec3[], axis: 0 | 1 | 2, guess: [number, number], along?: [number, number]) {
+function holeCentre(
+  vertices: Vec3[],
+  axis: 0 | 1 | 2,
+  guess: [number, number],
+  along?: [number, number],
+) {
   const [a, b] = [0, 1, 2].filter((i) => i !== axis);
-  const unique = new Map(vertices.map((p) => [p.map((c) => c.toFixed(3)).join(), p]));
+  const unique = new Map(
+    vertices.map((p) => [p.map((c) => c.toFixed(3)).join(), p]),
+  );
   const wall = [...unique.values()].filter((p) => {
     const r = Math.hypot(p[a] - guess[0], p[b] - guess[1]);
-    return r > 1.2 && r < 1.8 && (!along || (p[axis] >= along[0] && p[axis] <= along[1]));
+    return (
+      r > 1.2 &&
+      r < 1.8 &&
+      (!along || (p[axis] >= along[0] && p[axis] <= along[1]))
+    );
   });
   expect(wall.length).toBeGreaterThan(20);
   const mean = (i: number) => wall.reduce((s, p) => s + p[i], 0) / wall.length;
-  return {centre: [mean(a), mean(b)], end: Math.max(...wall.map((p) => p[axis]))};
+  return {
+    centre: [mean(a), mean(b)],
+    end: Math.max(...wall.map((p) => p[axis])),
+  };
 }
 
 function place(p: Vec3, id: 'cap' | 'bar'): Vec3 {
   const m = rotationMatrix(FITS[id].rotation);
-  return m.map((row, i) => row[0] * p[0] + row[1] * p[1] + row[2] * p[2] + FITS[id].position[i]) as Vec3;
+  return m.map(
+    (row, i) =>
+      row[0] * p[0] + row[1] * p[1] + row[2] * p[2] + FITS[id].position[i],
+  ) as Vec3;
 }
 
 describe('fitted parts (FITS) on the base plate', () => {
@@ -122,8 +157,14 @@ describe('fitted parts (FITS) on the base plate', () => {
   it('cap: both holes over the post holes, underside on the post tops', () => {
     const cap = stlVertices('usb-c-cap.stl');
     for (const [hole, post] of [
-      [[-7.45, 2.2], [-47.45, -14.8]],
-      [[7.45, 2.2], [-32.55, -14.8]],
+      [
+        [-7.45, 2.2],
+        [-47.45, -14.8],
+      ],
+      [
+        [7.45, 2.2],
+        [-32.55, -14.8],
+      ],
     ] as const) {
       const local = holeCentre(cap, 2, [hole[0], hole[1]]).centre;
       const p = holeCentre(tray, 2, [post[0], post[1]]);
@@ -138,8 +179,14 @@ describe('fitted parts (FITS) on the base plate', () => {
   it('bar: both holes over the post holes, back face on the post tips', () => {
     const bar = stlVertices('charger-bar.stl');
     for (const [hole, post] of [
-      [[-12.76, 0], [-5.59, -11.76]],
-      [[12.76, 0], [-5.59, 13.76]],
+      [
+        [-12.76, 0],
+        [-5.59, -11.76],
+      ],
+      [
+        [12.76, 0],
+        [-5.59, 13.76],
+      ],
     ] as const) {
       const local = holeCentre(bar, 2, [hole[0], hole[1]]).centre;
       const p = holeCentre(tray, 1, [post[0], post[1]], [32.5, 38.5]); // the posts, not features further along Y

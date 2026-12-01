@@ -1,7 +1,11 @@
 export type Point = readonly [number, number];
 
 /** The segment from `from` to `to`, shortened by `inset` at both ends. */
-export function insetSegment(from: Point, to: Point, inset: number): [Point, Point] {
+export function insetSegment(
+  from: Point,
+  to: Point,
+  inset: number,
+): [Point, Point] {
   const dx = to[0] - from[0];
   const dy = to[1] - from[1];
   const len = Math.hypot(dx, dy);

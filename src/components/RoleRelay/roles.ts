@@ -1,4 +1,9 @@
-export type Role = 'CLIENT' | 'CLIENT_MUTE' | 'CLIENT_BASE' | 'ROUTER' | 'ROUTER_LATE';
+export type Role =
+  | 'CLIENT'
+  | 'CLIENT_MUTE'
+  | 'CLIENT_BASE'
+  | 'ROUTER'
+  | 'ROUTER_LATE';
 export const ROLES: readonly Role[] = [
   'CLIENT',
   'CLIENT_MUTE',
@@ -97,7 +102,10 @@ const WINDOW_NAME: Record<RelayWindow, string> = {
 
 export function roleSteps(role: Role, sIsFavorite: boolean): RoleStep[] {
   const full = relayOutcome(role, sIsFavorite);
-  const outcomeAt = (txCount: number, cancelledSoFar: RoleNodeId[]): RelayOutcome => {
+  const outcomeAt = (
+    txCount: number,
+    cancelledSoFar: RoleNodeId[],
+  ): RelayOutcome => {
     const order = full.order.slice(0, txCount);
     return {
       ...full,

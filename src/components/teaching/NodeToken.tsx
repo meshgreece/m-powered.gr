@@ -44,7 +44,9 @@ function BadgeIcon({state}: {state: NodeTokenState}) {
   if (state === 'received') {
     return <path d="M-4 0.5l2.6 2.6L4 -3" className={styles.badgeStroke} />;
   }
-  return <path d="M-3.5 -3.5l7 7M3.5 -3.5l-7 7" className={styles.badgeStroke} />;
+  return (
+    <path d="M-3.5 -3.5l7 7M3.5 -3.5l-7 7" className={styles.badgeStroke} />
+  );
 }
 
 export function NodeToken({
@@ -86,7 +88,14 @@ export function NodeToken({
       )}
       {ring && <circle r={r + 6} className={styles.tokenRing} />}
       <circle r={r} className={clsx(styles.token, styles[`token_${state}`])} />
-      <text className={clsx(styles.tokenLetter, state === 'origin' && styles.tokenLetterOn, state === 'transmitting' && styles.tokenLetterAccent)} dominantBaseline="central">
+      <text
+        className={clsx(
+          styles.tokenLetter,
+          state === 'origin' && styles.tokenLetterOn,
+          state === 'transmitting' && styles.tokenLetterAccent,
+        )}
+        dominantBaseline="central"
+      >
         {id}
       </text>
       {badge && (
@@ -96,16 +105,40 @@ export function NodeToken({
         </g>
       )}
       {above && (
-        <text y={-r - 12} className={clsx(styles.tokenAbove, aboveTone === 'green' && styles.tokenAboveGreen, aboveTone === 'muted' && styles.tokenAboveMuted)} dominantBaseline="central">
+        <text
+          y={-r - 12}
+          className={clsx(
+            styles.tokenAbove,
+            aboveTone === 'green' && styles.tokenAboveGreen,
+            aboveTone === 'muted' && styles.tokenAboveMuted,
+          )}
+          dominantBaseline="central"
+        >
           {above}
         </text>
       )}
       {below && (
-        <text y={r + 12} className={clsx(styles.tokenBelow, belowTone === 'green' && styles.tokenBelowGreen)} dominantBaseline="central">
+        <text
+          y={r + 12}
+          className={clsx(
+            styles.tokenBelow,
+            belowTone === 'green' && styles.tokenBelowGreen,
+          )}
+          dominantBaseline="central"
+        >
           {below}
         </text>
       )}
-      {waitBar && <rect x={-barWidth / 2} y={r + 22} width={barWidth} height="4" rx="2" className={styles.tokenWaitBar} />}
+      {waitBar && (
+        <rect
+          x={-barWidth / 2}
+          y={r + 22}
+          width={barWidth}
+          height="4"
+          rx="2"
+          className={styles.tokenWaitBar}
+        />
+      )}
     </g>
   );
 }

@@ -82,7 +82,11 @@
 
 .barClash {
   border: 2px solid var(--tw-red);
-  background: repeating-linear-gradient(135deg, var(--tw-red) 0 2.5px, transparent 2.5px 6px);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--tw-red) 0 2.5px,
+    transparent 2.5px 6px
+  );
 }
 
 .mark {

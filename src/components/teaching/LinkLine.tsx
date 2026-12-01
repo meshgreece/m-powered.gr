@@ -16,5 +16,13 @@ export function LinkLine({
   inset?: number;
 }) {
   const [a, b] = insetSegment(from, to, inset);
-  return <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} className={clsx(styles.link, styles[`link_${kind}`])} />;
+  return (
+    <line
+      x1={a[0]}
+      y1={a[1]}
+      x2={b[0]}
+      y2={b[1]}
+      className={clsx(styles.link, styles[`link_${kind}`])}
+    />
+  );
 }

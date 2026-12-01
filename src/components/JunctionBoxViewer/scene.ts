@@ -59,7 +59,11 @@ export async function createViewerScene({
   const materials = Object.fromEntries(
     PRINT_PARTS.map((p) => [
       p.id,
-      new THREE.MeshStandardMaterial({color: colors[p.id], roughness: 0.85, metalness: 0}),
+      new THREE.MeshStandardMaterial({
+        color: colors[p.id],
+        roughness: 0.85,
+        metalness: 0,
+      }),
     ]),
   ) as Record<PartId, MeshStandardMaterial>;
 
@@ -129,7 +133,9 @@ export async function createViewerScene({
   }
 
   resize(host.clientWidth, host.clientHeight);
-  const observer = new ResizeObserver(([entry]) => resize(entry.contentRect.width, entry.contentRect.height));
+  const observer = new ResizeObserver(([entry]) =>
+    resize(entry.contentRect.width, entry.contentRect.height),
+  );
   observer.observe(host);
   controls.addEventListener('change', render);
 
@@ -186,8 +192,14 @@ export async function createViewerScene({
     shown = {id, object};
 
     const sizeOf = id === 'all' ? 'tray' : id;
-    const fit = fitDistance(PRINT_PARTS.find((p) => p.id === sizeOf)!.sizeMm, FOV);
-    camera.position.set(...VIEW_DIRECTION).normalize().multiplyScalar(fit * FRAMING);
+    const fit = fitDistance(
+      PRINT_PARTS.find((p) => p.id === sizeOf)!.sizeMm,
+      FOV,
+    );
+    camera.position
+      .set(...VIEW_DIRECTION)
+      .normalize()
+      .multiplyScalar(fit * FRAMING);
     camera.near = fit / 100;
     camera.far = fit * 10;
     camera.updateProjectionMatrix();

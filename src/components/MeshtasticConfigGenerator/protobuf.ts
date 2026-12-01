@@ -1,8 +1,4 @@
-import {
-  create,
-  toBinary,
-  toJsonString,
-} from '@bufbuild/protobuf';
+import {create, toBinary, toJsonString} from '@bufbuild/protobuf';
 import {base64Encode} from '@bufbuild/protobuf/wire';
 import {AppOnly} from '@meshtastic/protobufs';
 

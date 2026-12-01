@@ -14,12 +14,27 @@ import {
   formatOneDecimal,
   type NodeTokenState,
 } from '@site/src/components/teaching';
-import {airtimeMs, COMMUNITY_SETTING} from '@site/src/components/AirtimeExplorer/airtime';
+import {
+  airtimeMs,
+  COMMUNITY_SETTING,
+} from '@site/src/components/AirtimeExplorer/airtime';
 import {useReducedMotion} from '@site/src/lib/useReducedMotion';
 import {useStepPlayer} from '@site/src/lib/useStepPlayer';
 
-import {ROLES, ROLE_LINKS, relayOutcome, roleSteps, roleTakeaway} from './roles';
-import type {RelayOutcome, RelayWindow, Role, RoleNodeId, RoleStep} from './roles';
+import {
+  ROLES,
+  ROLE_LINKS,
+  relayOutcome,
+  roleSteps,
+  roleTakeaway,
+} from './roles';
+import type {
+  RelayOutcome,
+  RelayWindow,
+  Role,
+  RoleNodeId,
+  RoleStep,
+} from './roles';
 import styles from './styles.module.css';
 
 const STEP_MS = 1600;
@@ -27,14 +42,35 @@ const STEP_MS = 1600;
 const NOTE =
   'Ο S στέλνει τη θέση του. Εσύ είσαι σε ταράτσα κοντά στον S, ο N πιο μακριά. Ο T ακούει μόνο τον N και ο M μόνο εσένα. Σύμφωνα με το firmware 2.8.2.';
 
-const LEGEND: NodeTokenState[] = ['idle', 'waiting', 'transmitting', 'received', 'silenced', 'ignored'];
+const LEGEND: NodeTokenState[] = [
+  'idle',
+  'waiting',
+  'transmitting',
+  'received',
+  'silenced',
+  'ignored',
+];
 
 const NODES: RoleNodeId[] = ['S', 'Y', 'N', 'T', 'M'];
 
 type Layout = {w: number; h: number; pos: Record<RoleNodeId, [number, number]>};
 
-const WIDE: Layout = {w: 690, h: 270, pos: {S: [70, 120], Y: [250, 70], N: [420, 130], T: [620, 130], M: [150, 215]}};
-const NARROW: Layout = {w: 300, h: 440, pos: {S: [70, 60], Y: [220, 140], N: [80, 240], T: [80, 390], M: [220, 300]}};
+const WIDE: Layout = {
+  w: 690,
+  h: 270,
+  pos: {
+    S: [70, 120],
+    Y: [250, 70],
+    N: [420, 130],
+    T: [620, 130],
+    M: [150, 215],
+  },
+};
+const NARROW: Layout = {
+  w: 300,
+  h: 440,
+  pos: {S: [70, 60], Y: [220, 140], N: [80, 240], T: [80, 390], M: [220, 300]},
+};
 
 const roleOptions = ROLES.map((value) => ({value, label: value}));
 const favoriteOptions = [
@@ -48,7 +84,12 @@ const BANDS: {id: RelayWindow; label: string; flex: number}[] = [
   {id: 'late', label: 'late', flex: 2},
 ];
 
-function nodeState(id: RoleNodeId, step: number, current: RoleStep, full: RelayOutcome): NodeTokenState {
+function nodeState(
+  id: RoleNodeId,
+  step: number,
+  current: RoleStep,
+  full: RelayOutcome,
+): NodeTokenState {
   const {outcomeSoFar: sofar, transmitter} = current;
   if (transmitter === id) return 'transmitting';
   if (id === 'S') return 'origin';
@@ -84,11 +125,19 @@ function Board({
       className={clsx(styles.board, className)}
       viewBox={`0 0 ${layout.w} ${layout.h}`}
       role="img"
-      aria-label="Χάρτης: ο S στέλνει. Εσύ και ο N μπορείτε να το επαναλάβετε. Ο T ακούει μόνο τον N και ο M μόνο εσένα.">
+      aria-label="Χάρτης: ο S στέλνει. Εσύ και ο N μπορείτε να το επαναλάβετε. Ο T ακούει μόνο τον N και ο M μόνο εσένα."
+    >
       {ROLE_LINKS.map(([a, b]) => {
         const active = current.transmitter === a || current.transmitter === b;
         const weak = a === 'S' && b === 'N';
-        return <LinkLine key={`${a}${b}`} from={pos[a]} to={pos[b]} kind={active ? 'active' : weak ? 'weak' : 'strong'} />;
+        return (
+          <LinkLine
+            key={`${a}${b}`}
+            from={pos[a]}
+            to={pos[b]}
+            kind={active ? 'active' : weak ? 'weak' : 'strong'}
+          />
+        );
       })}
       {NODES.map((id) => {
         const [x, y] = pos[id];
@@ -112,7 +161,10 @@ function Board({
               title={id === 'Y' ? `Εσύ: ${role}` : undefined}
             />
             {n > 0 && (
-              <g className={styles.order} transform={`translate(${x - 17} ${y - 17})`}>
+              <g
+                className={styles.order}
+                transform={`translate(${x - 17} ${y - 17})`}
+              >
                 <circle r="9" />
                 <text dominantBaseline="central">{n}</text>
               </g>
@@ -124,19 +176,35 @@ function Board({
   );
 }
 
-function TimingStrip({step, current, full}: {step: number; current: RoleStep; full: RelayOutcome}) {
+function TimingStrip({
+  step,
+  current,
+  full,
+}: {
+  step: number;
+  current: RoleStep;
+  full: RelayOutcome;
+}) {
   const sofar = current.outcomeSoFar;
   const rows: {id: 'Y' | 'N'; label: string}[] = [
     {id: 'Y', label: 'Εσύ'},
     {id: 'N', label: 'N'},
   ];
   return (
-    <div className={styles.strip} role="group" aria-label="Χρονισμός αναμετάδοσης">
+    <div
+      className={styles.strip}
+      role="group"
+      aria-label="Χρονισμός αναμετάδοσης"
+    >
       <div className={styles.stripRow}>
         <span />
         <div className={styles.bands}>
           {BANDS.map((b) => (
-            <span key={b.id} className={clsx(styles.band, styles.bandHead)} style={{flex: b.flex}}>
+            <span
+              key={b.id}
+              className={clsx(styles.band, styles.bandHead)}
+              style={{flex: b.flex}}
+            >
               {b.label}
             </span>
           ))}
@@ -152,14 +220,25 @@ function TimingStrip({step, current, full}: {step: number; current: RoleStep; fu
             <span className={styles.stripLabel}>{label}</span>
             <div className={styles.bands}>
               {BANDS.map((b) => {
-                let pill: {text: string; cls?: string; short?: string} | null = null;
-                if (idx > 0 && win === b.id) pill = {text: `${idx + 1}. εκπέμπει`, short: `${idx + 1}.`};
-                else if (cancelled && win === b.id) pill = {text: 'ακυρώθηκε', cls: styles.pillCancelled};
-                else if (mutes && b.id === 'client') pill = {text: 'δεν αναμεταδίδει', cls: styles.pillMuted};
+                let pill: {text: string; cls?: string; short?: string} | null =
+                  null;
+                if (idx > 0 && win === b.id)
+                  pill = {text: `${idx + 1}. εκπέμπει`, short: `${idx + 1}.`};
+                else if (cancelled && win === b.id)
+                  pill = {text: 'ακυρώθηκε', cls: styles.pillCancelled};
+                else if (mutes && b.id === 'client')
+                  pill = {text: 'δεν αναμεταδίδει', cls: styles.pillMuted};
                 return (
-                  <span key={b.id} className={styles.band} style={{flex: b.flex}}>
+                  <span
+                    key={b.id}
+                    className={styles.band}
+                    style={{flex: b.flex}}
+                  >
                     {pill && (
-                      <span className={clsx(styles.pill, pill.cls)} title={pill.text}>
+                      <span
+                        className={clsx(styles.pill, pill.cls)}
+                        title={pill.text}
+                      >
                         {pill.short ? (
                           <>
                             {pill.short}
@@ -187,7 +266,11 @@ export default function RoleRelay() {
   const reducedMotion = useReducedMotion();
   const steps = useMemo(() => roleSteps(role, favorite), [role, favorite]);
   const full = useMemo(() => relayOutcome(role, favorite), [role, favorite]);
-  const {step, done, playing, play, pause, next, reset} = useStepPlayer(steps.length, STEP_MS, reducedMotion);
+  const {step, done, playing, play, pause, next, reset} = useStepPlayer(
+    steps.length,
+    STEP_MS,
+    reducedMotion,
+  );
   const index = Math.min(step, steps.length - 1);
   const current = steps[index];
   const sofar = current.outcomeSoFar;
@@ -220,18 +303,46 @@ export default function RoleRelay() {
           />
         </fieldset>
       </div>
-      <Board layout={WIDE} className={styles.wide} role={role} step={index} last={last} current={current} full={full} />
-      <Board layout={NARROW} className={styles.narrow} role={role} step={index} last={last} current={current} full={full} />
+      <Board
+        layout={WIDE}
+        className={styles.wide}
+        role={role}
+        step={index}
+        last={last}
+        current={current}
+        full={full}
+      />
+      <Board
+        layout={NARROW}
+        className={styles.narrow}
+        role={role}
+        step={index}
+        last={last}
+        current={current}
+        full={full}
+      />
       <TimingStrip step={index} current={current} full={full} />
       <StateLegend states={LEGEND} />
-      <PlayControls playing={playing} done={done} onPlay={play} onPause={pause} onNext={next} onReset={reset}>
+      <PlayControls
+        playing={playing}
+        done={done}
+        onPlay={play}
+        onPause={pause}
+        onNext={next}
+        onReset={reset}
+      >
         <StepDots step={step} count={steps.length} />
       </PlayControls>
       <StepCaption number={index + 1}>{current.caption}</StepCaption>
       <div className={styles.metrics}>
         <MetricTile label="Εκπομπές" value={transmissions} />
         <MetricTile label="Το έλαβαν" value={`${reached} / 4`} />
-        <MetricTile label="Airtime" value={formatOneDecimal(seconds)} unit="s" bar={{fraction: transmissions / 4}} />
+        <MetricTile
+          label="Airtime"
+          value={formatOneDecimal(seconds)}
+          unit="s"
+          bar={{fraction: transmissions / 4}}
+        />
       </div>
       {done && <Takeaway>{roleTakeaway()}</Takeaway>}
     </WidgetFrame>

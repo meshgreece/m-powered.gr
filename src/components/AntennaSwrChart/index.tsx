@@ -1,7 +1,14 @@
 import {useEffect, useRef, useState} from 'react';
 import {WidgetFrame} from '@site/src/components/teaching';
 
-import {COMMUNITY_BAND, COMMUNITY_PRESETS, Y_TICKS, chartLayout, curvePath, formatSwr} from './chart';
+import {
+  COMMUNITY_BAND,
+  COMMUNITY_PRESETS,
+  Y_TICKS,
+  chartLayout,
+  curvePath,
+  formatSwr,
+} from './chart';
 import type {AntennaId} from './chart';
 import {ANTENNA_CURVES} from './curves';
 import styles from './styles.module.css';
@@ -31,14 +38,19 @@ export default function AntennaSwrChart() {
   useEffect(() => {
     const box = boxRef.current;
     if (!box) return undefined;
-    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+    const observer = new ResizeObserver(([entry]) =>
+      setWidth(entry.contentRect.width),
+    );
     observer.observe(box);
     return () => observer.disconnect();
   }, []);
 
   const layout = chartLayout(width);
   const {x, y} = layout;
-  const [xMin, xMax] = [layout.xTicks[0], layout.xTicks[layout.xTicks.length - 1]];
+  const [xMin, xMax] = [
+    layout.xTicks[0],
+    layout.xTicks[layout.xTicks.length - 1],
+  ];
   const bandX = x(COMMUNITY_BAND.startMHz);
   const bandW = Math.max(3, x(COMMUNITY_BAND.endMHz) - bandX);
   const plotTop = y(2.05);
@@ -53,11 +65,23 @@ export default function AntennaSwrChart() {
           aria-label={LABEL}
           viewBox={`0 0 ${layout.width} ${layout.height}`}
           width={layout.width}
-          height={layout.height}>
+          height={layout.height}
+        >
           {Y_TICKS.map((s) => (
             <g key={s}>
-              <line className={styles.grid} x1={x(xMin)} x2={x(xMax)} y1={y(s)} y2={y(s)} />
-              <text className={styles.tick} x={x(xMin) - 6} y={y(s) + 4} textAnchor="end">
+              <line
+                className={styles.grid}
+                x1={x(xMin)}
+                x2={x(xMax)}
+                y1={y(s)}
+                y2={y(s)}
+              />
+              <text
+                className={styles.tick}
+                x={x(xMin) - 6}
+                y={y(s) + 4}
+                textAnchor="end"
+              >
                 {formatSwr(s)}
               </text>
             </g>
@@ -68,12 +92,24 @@ export default function AntennaSwrChart() {
               className={styles.tick}
               x={x(f)}
               y={layout.height - 6}
-              textAnchor={f === xMin ? 'start' : f === xMax ? 'end' : 'middle'}>
+              textAnchor={f === xMin ? 'start' : f === xMax ? 'end' : 'middle'}
+            >
               {f === xMax ? `${f} MHz` : f}
             </text>
           ))}
-          <rect className={styles.band} x={bandX} y={plotTop} width={bandW} height={plotBottom - plotTop} />
-          <text className={styles.bandLabel} x={bandX + bandW / 2} y={plotTop - 8} textAnchor="middle">
+          <rect
+            className={styles.band}
+            x={bandX}
+            y={plotTop}
+            width={bandW}
+            height={plotBottom - plotTop}
+          />
+          <text
+            className={styles.bandLabel}
+            x={bandX + bandW / 2}
+            y={plotTop - 8}
+            textAnchor="middle"
+          >
             {BAND_LABEL}
           </text>
           {ANTENNA_CURVES.map((c) => (

@@ -45,7 +45,8 @@ export function keptHop(lane: Lane, i: number): boolean {
 }
 
 export const CHAIN_STEP_COUNT =
-  Math.max(simulateLane(false).links.length, simulateLane(true).links.length) + 1;
+  Math.max(simulateLane(false).links.length, simulateLane(true).links.length) +
+  1;
 
 const STEP_CAPTIONS: readonly string[] = [
   'Ο A στέλνει με hop limit 3.',

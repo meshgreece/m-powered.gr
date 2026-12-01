@@ -63,21 +63,22 @@ type CoreNodeReference = {
   temporary?: boolean;
 };
 
-type NodeCardData = CoreNodeReference & TelemetryData & {
-  name: string;
-  shortName: string;
-  role: string;
-  preset: string;
-  hexId: string;
-  latitude: number | null;
-  longitude: number | null;
-  lastSeen: string;
-  /** No packets in the last 24h, i.e. the node is down. */
-  isStale: boolean;
-  packets24h: number;
-  activity24h: number[];
-  isLoading: boolean;
-};
+type NodeCardData = CoreNodeReference &
+  TelemetryData & {
+    name: string;
+    shortName: string;
+    role: string;
+    preset: string;
+    hexId: string;
+    latitude: number | null;
+    longitude: number | null;
+    lastSeen: string;
+    /** No packets in the last 24h, i.e. the node is down. */
+    isStale: boolean;
+    packets24h: number;
+    activity24h: number[];
+    isLoading: boolean;
+  };
 
 type NodeSeries = {
   activity24h: number[];
@@ -259,7 +260,12 @@ function mergeNodeCard(
 }
 
 function LoadingLine({className}: {className?: string}) {
-  return <span className={`${styles.loadingLine} ${className ?? ''}`} aria-hidden="true" />;
+  return (
+    <span
+      className={`${styles.loadingLine} ${className ?? ''}`}
+      aria-hidden="true"
+    />
+  );
 }
 
 function VitalsCell({
@@ -278,10 +284,9 @@ function VitalsCell({
       className={styles.vitalCell}
       data-state={isStale && !isLoading ? 'stale' : undefined}
       title={
-        isStale && !isLoading
-          ? 'Χωρίς πακέτα το τελευταίο 24ωρο.'
-          : undefined
-      }>
+        isStale && !isLoading ? 'Χωρίς πακέτα το τελευταίο 24ωρο.' : undefined
+      }
+    >
       <p className={styles.vitalLabel}>{label}</p>
       {isLoading ? (
         <LoadingLine className={styles.loadingVitalValue} />
@@ -326,7 +331,9 @@ function MiniMap({
     mapLayout.originY,
   );
   const visibleGhostNodes = allNodes
-    .filter((otherNode) => otherNode.nodeId !== node.nodeId && hasPosition(otherNode))
+    .filter(
+      (otherNode) => otherNode.nodeId !== node.nodeId && hasPosition(otherNode),
+    )
     .map((otherNode) => ({
       nodeId: otherNode.nodeId,
       point: getMapPoint(
@@ -376,7 +383,8 @@ function MiniMap({
       <svg
         className={styles.mapSvg}
         viewBox={`0 0 ${MAP_VIEWPORT_WIDTH} ${MAP_VIEWPORT_HEIGHT}`}
-        aria-hidden="true">
+        aria-hidden="true"
+      >
         {visibleGhostNodes.map(({nodeId, point}) => (
           <circle
             key={nodeId}
@@ -483,7 +491,11 @@ function Combined24hPlot({
   ].filter(({points}) => points.length > 0);
 
   return (
-    <svg className={styles.combinedPlot} viewBox={"0 0 " + width + " " + height} aria-hidden="true">
+    <svg
+      className={styles.combinedPlot}
+      viewBox={'0 0 ' + width + ' ' + height}
+      aria-hidden="true"
+    >
       <rect
         className={styles.plotBandFill}
         x="0"
@@ -520,9 +532,27 @@ function Combined24hPlot({
           Πακέτα
         </text>
       ) : null}
-      <line className={styles.plotDivider} x1={plotLeft} y1={powerSeparatorY} x2={plotRight} y2={powerSeparatorY} />
-      <line className={styles.plotDivider} x1={plotLeft} y1={rfSeparatorY} x2={plotRight} y2={rfSeparatorY} />
-      <line className={styles.plotTimeline} x1={plotLeft} y1={xAxisY} x2={plotRight} y2={xAxisY} />
+      <line
+        className={styles.plotDivider}
+        x1={plotLeft}
+        y1={powerSeparatorY}
+        x2={plotRight}
+        y2={powerSeparatorY}
+      />
+      <line
+        className={styles.plotDivider}
+        x1={plotLeft}
+        y1={rfSeparatorY}
+        x2={plotRight}
+        y2={rfSeparatorY}
+      />
+      <line
+        className={styles.plotTimeline}
+        x1={plotLeft}
+        y1={xAxisY}
+        x2={plotRight}
+        y2={xAxisY}
+      />
       {activity.map((value, index) => {
         if (value <= 0) {
           return null;
@@ -536,7 +566,7 @@ function Combined24hPlot({
 
         return (
           <rect
-            key={index + "-" + value}
+            key={index + '-' + value}
             className={styles.activityBar}
             x={x}
             y={activityBottom - barHeight}
@@ -574,7 +604,8 @@ function Combined24hPlot({
         className={styles.plotXAxisLabel}
         x={plotRight}
         y={xAxisLabelY}
-        textAnchor="end">
+        textAnchor="end"
+      >
         Τώρα
       </text>
       {!hasPower && !hasRfUtilization && !hasActivity ? (
@@ -630,29 +661,29 @@ function ChartTelemetryLegend({node}: {node: NodeCardData}) {
   const telemetryItems = [
     node.batterySeries.length > 0
       ? {
-          series: "battery",
-          label: "Μπαταρία",
+          series: 'battery',
+          label: 'Μπαταρία',
           value: formatTelemetryPercent(node.battery),
         }
       : null,
     node.voltageSeries.length > 0
       ? {
-          series: "voltage",
-          label: "Τάση",
+          series: 'voltage',
+          label: 'Τάση',
           value: formatTelemetryVoltage(node.voltage),
         }
       : null,
     node.airUtilTxSeries.length > 0
       ? {
-          series: "air-util-tx",
-          label: "Airtime",
+          series: 'air-util-tx',
+          label: 'Airtime',
           value: formatTelemetryPercent(latestAirUtilTx),
         }
       : null,
     node.channelUtilizationSeries.length > 0
       ? {
-          series: "channel-utilization",
-          label: "Χρήση καναλιού",
+          series: 'channel-utilization',
+          label: 'Χρήση καναλιού',
           value: formatTelemetryPercent(latestChannelUtilization),
         }
       : null,
@@ -704,7 +735,8 @@ function NodeCard({
     <article
       className={`${styles.nodeCard} ${
         node.isLoading ? styles.nodeCardLoading : ''
-      } ${isRefreshing && !node.isLoading ? styles.nodeCardRefreshing : ''}`}>
+      } ${isRefreshing && !node.isLoading ? styles.nodeCardRefreshing : ''}`}
+    >
       <MiniMap node={node} allNodes={allNodes} />
 
       <div className={styles.cardBody}>
@@ -715,7 +747,8 @@ function NodeCard({
                 className={styles.cardTitleLink}
                 href={`${MESHVIEW_BASE_URL}/node/${node.nodeId}`}
                 target="_blank"
-                rel="noopener noreferrer">
+                rel="noopener noreferrer"
+              >
                 {node.name}
               </a>
               {node.temporary && (
@@ -751,8 +784,10 @@ function NodeCard({
         <section className={styles.plotPanel}>
           <div className={styles.plotHeader}>
             <p className={styles.plotTitle}>
-              {node.batterySeries.length > 0 || node.voltageSeries.length > 0 ||
-              node.airUtilTxSeries.length > 0 || node.channelUtilizationSeries.length > 0
+              {node.batterySeries.length > 0 ||
+              node.voltageSeries.length > 0 ||
+              node.airUtilTxSeries.length > 0 ||
+              node.channelUtilizationSeries.length > 0
                 ? 'Telemetry 24ώρου'
                 : 'Δραστηριότητα 24ώρου'}
             </p>
@@ -822,26 +857,30 @@ function StatusHeader({
             className={styles.pageSubtitleLink}
             href={MESHVIEW_BASE_URL}
             target="_blank"
-            rel="noopener noreferrer">
+            rel="noopener noreferrer"
+          >
             Meshview
           </a>
-          {isLoading ? '…' : '.'}{' '}
-          Τα στοιχεία δραστηριότητας για τους backbone κόμβους της κοινοτικής λίστας
-          προέρχονται από πακέτα που έφτασαν μέσω MQTT. Η καταχώριση ενός πακέτου
-          δεν επιβεβαιώνει παράδοση σε άλλον κόμβο.
-          Για να ερμηνεύσεις τα δεδομένα, δες τα{' '}
+          {isLoading ? '…' : '.'} Τα στοιχεία δραστηριότητας για τους backbone
+          κόμβους της κοινοτικής λίστας προέρχονται από πακέτα που έφτασαν μέσω
+          MQTT. Η καταχώριση ενός πακέτου δεν επιβεβαιώνει παράδοση σε άλλον
+          κόμβο. Για να ερμηνεύσεις τα δεδομένα, δες τα{' '}
           <a className={styles.pageSubtitleLink} href="/docs/community-tools">
             εργαλεία κοινότητας
           </a>{' '}
-          και τον οδηγό για <a className={styles.pageSubtitleLink} href="/docs/fixed-nodes">
+          και τον οδηγό για{' '}
+          <a className={styles.pageSubtitleLink} href="/docs/fixed-nodes">
             σταθερούς κόμβους
-          </a>. Η ένδειξη preset βασίζεται στο καταγεγραμμένο όνομα καναλιού.
+          </a>
+          . Η ένδειξη preset βασίζεται στο καταγεγραμμένο όνομα καναλιού.
         </p>
       </div>
       <div className={styles.refreshCard}>
         <div className={styles.refreshRow}>
           <span className={styles.refreshLabel}>Τελευταία ανανέωση</span>
-          <span className={styles.refreshValue}>{getRefreshTimestamp(lastUpdated)}</span>
+          <span className={styles.refreshValue}>
+            {getRefreshTimestamp(lastUpdated)}
+          </span>
         </div>
         <div className={styles.refreshRow}>
           <span className={styles.refreshLabel}>Αυτόματη ανανέωση</span>
@@ -858,8 +897,8 @@ function StatusHeader({
           </span>
         </div>
         <p className={styles.refreshHint}>
-          Το Live αφορά την αυτόματη ανανέωση της σελίδας. Δεν επιβεβαιώνει
-          ότι η τελευταία λήψη πέτυχε ή ότι κάθε κόμβος είναι online.
+          Το Live αφορά την αυτόματη ανανέωση της σελίδας. Δεν επιβεβαιώνει ότι
+          η τελευταία λήψη πέτυχε ή ότι κάθε κόμβος είναι online.
         </p>
       </div>
     </header>
@@ -976,7 +1015,11 @@ function useCoreNodeStatus() {
       const [recordsResult, ...seriesResults] = await Promise.allSettled([
         loadNodeRecords(nowMs),
         ...CORE_NODE_REFERENCES.map((reference) =>
-          fetchNodeSeries(reference.nodeId, anchorHourMs, abortController.signal),
+          fetchNodeSeries(
+            reference.nodeId,
+            anchorHourMs,
+            abortController.signal,
+          ),
         ),
       ]);
 
@@ -1034,13 +1077,15 @@ function useCoreNodeStatus() {
 }
 
 export default function StatusPage() {
-  const {nodes, isLoading, isRefreshing, lastUpdated, nextRefreshAt} = useCoreNodeStatus();
+  const {nodes, isLoading, isRefreshing, lastUpdated, nextRefreshAt} =
+    useCoreNodeStatus();
   const prefectureSections = getPrefectureSections(nodes);
 
   return (
     <Layout
       title="Κατάσταση backbone κόμβων της κοινότητας"
-      description="Πρόσφατη δραστηριότητα MQTT και telemetry 24ώρου από το Meshview του m-powered.gr για τους backbone κόμβους της λίστας της κοινότητας, χωρίς επιβεβαίωση παράδοσης.">
+      description="Πρόσφατη δραστηριότητα MQTT και telemetry 24ώρου από το Meshview του m-powered.gr για τους backbone κόμβους της λίστας της κοινότητας, χωρίς επιβεβαίωση παράδοσης."
+    >
       <PageMetadata image={STATUS_CARD.url} />
       <main className={styles.page}>
         <div className={`container ${styles.shell}`}>

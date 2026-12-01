@@ -267,7 +267,10 @@ export function getFeedStatus(
   if (snapshot.isLoading) return {kind: 'loading'};
   if (snapshot.latestImportTimeUs === null) return {kind: 'waiting'};
 
-  const ageS = Math.max(0, (nowMs * 1_000 - snapshot.latestImportTimeUs) / 1_000_000);
+  const ageS = Math.max(
+    0,
+    (nowMs * 1_000 - snapshot.latestImportTimeUs) / 1_000_000,
+  );
   if (ageS < LIVE_STATUS_MAX_AGE_S) {
     return {kind: 'live', seconds: Math.floor(ageS)};
   }

@@ -64,9 +64,9 @@ describe('import timestamps', () => {
         packets: [{import_time_us: 12}],
       }),
     ).toBe(90);
-    expect(
-      getLatestImportTimeUs({latest_import_time: 90, packets: []}),
-    ).toBe(90);
+    expect(getLatestImportTimeUs({latest_import_time: 90, packets: []})).toBe(
+      90,
+    );
   });
 
   it('reports nothing when neither side has a timestamp', () => {
@@ -76,7 +76,9 @@ describe('import timestamps', () => {
 
 describe('24h activity from packets', () => {
   it('counts the captured packets in their exact hourly buckets', () => {
-    expect(buildActivitySeriesFromPackets(packets)).toEqual(EXPECTED_ACTIVITY_SERIES);
+    expect(buildActivitySeriesFromPackets(packets)).toEqual(
+      EXPECTED_ACTIVITY_SERIES,
+    );
   });
 
   it('drops anything outside the 24 hour window', () => {
@@ -88,7 +90,10 @@ describe('24h activity from packets', () => {
       import_time_us: (anchorHourMs - 24 * HOUR_MS) * 1000,
     };
 
-    const series = buildActivitySeriesFromPackets([inside, outside], anchorHourMs);
+    const series = buildActivitySeriesFromPackets(
+      [inside, outside],
+      anchorHourMs,
+    );
 
     expect(series[0]).toBe(1);
     expect(series.reduce((total, value) => total + value, 0)).toBe(1);
@@ -100,7 +105,10 @@ describe('24h activity from packets', () => {
       import_time_us: (anchorHourMs - 3 * HOUR_MS) * 1000,
     };
 
-    const series = buildActivitySeriesFromPackets([threeHoursAgo], anchorHourMs);
+    const series = buildActivitySeriesFromPackets(
+      [threeHoursAgo],
+      anchorHourMs,
+    );
 
     expect(series.slice(-3)).toEqual([0, 0, 0]);
     expect(series.at(-4)).toBe(1);

@@ -83,7 +83,8 @@ export default function StatusWidget() {
       target="_blank"
       rel="noopener noreferrer"
       title={accessibleName}
-      aria-label={accessibleName}>
+      aria-label={accessibleName}
+    >
       <span className={styles.indicator} aria-hidden="true">
         {status.kind === 'live' && <span className={styles.ping} />}
         {statusIcons[status.kind]}

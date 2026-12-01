@@ -61,7 +61,10 @@ export type TelemetryData = {
   channelUtilizationSeries: number[];
 };
 
-export async function fetchJson<T>(url: string, signal?: AbortSignal): Promise<T> {
+export async function fetchJson<T>(
+  url: string,
+  signal?: AbortSignal,
+): Promise<T> {
   const response = await fetch(url, {
     cache: 'no-store',
     headers: {accept: 'application/json'},
@@ -190,7 +193,8 @@ export function buildActivitySeriesFromPackets(
 
   return Array.from(
     {length: HOURS_24},
-    (_, index) => countsByHour.get(anchor - (HOURS_24 - 1 - index) * HOUR_MS) ?? 0,
+    (_, index) =>
+      countsByHour.get(anchor - (HOURS_24 - 1 - index) * HOUR_MS) ?? 0,
   );
 }
 
@@ -211,7 +215,9 @@ function parseMetric(
   return Number.isFinite(parsed) ? parsed : null;
 }
 
-export function parseTelemetry(packets: MeshviewPacket[] | undefined): TelemetryData {
+export function parseTelemetry(
+  packets: MeshviewPacket[] | undefined,
+): TelemetryData {
   const orderedPackets = (packets ?? [])
     .map((packet) => ({
       importTimeUs: parseImportTimeUs(packet.import_time_us),
@@ -232,7 +238,10 @@ export function parseTelemetry(packets: MeshviewPacket[] | undefined): Telemetry
     const battery = parseMetric(packet.payload, 'battery_level');
     const voltage = parseMetric(packet.payload, 'voltage');
     const airUtilTx = parseMetric(packet.payload, 'air_util_tx');
-    const channelUtilization = parseMetric(packet.payload, 'channel_utilization');
+    const channelUtilization = parseMetric(
+      packet.payload,
+      'channel_utilization',
+    );
 
     if (battery !== null) {
       batterySeries.push(battery);

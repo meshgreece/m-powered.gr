@@ -273,12 +273,10 @@ export default function MeshtasticConfigGenerator() {
                 <span>
                   {' '}
                   Διάβασε τις{' '}
-                  <Link to="/docs/network-settings">
-                    ρυθμίσεις δικτύου
-                  </Link>
-                  . Στις περισσότερες περιπτώσεις, επίλεξε <code>CLIENT</code> ή <code>CLIENT_MUTE</code>.
-                  Για <code>ROUTER</code> ή <code>ROUTER_LATE</code>, συνεννοήσου
-                  πρώτα με την κοινότητα.
+                  <Link to="/docs/network-settings">ρυθμίσεις δικτύου</Link>.
+                  Στις περισσότερες περιπτώσεις, επίλεξε <code>CLIENT</code> ή{' '}
+                  <code>CLIENT_MUTE</code>. Για <code>ROUTER</code> ή{' '}
+                  <code>ROUTER_LATE</code>, συνεννοήσου πρώτα με την κοινότητα.
                 </span>
               </div>
             )}
@@ -318,8 +316,8 @@ export default function MeshtasticConfigGenerator() {
                 </>
               ) : (
                 <>
-                  Για 2.7: ισοδύναμες custom ρυθμίσεις στο <code>EU_868</code>, γιατί
-                  το 2.7 δεν υποστηρίζει το <code>EU_N_868</code>.
+                  Για 2.7: ισοδύναμες custom ρυθμίσεις στο <code>EU_868</code>,
+                  γιατί το 2.7 δεν υποστηρίζει το <code>EU_N_868</code>.
                 </>
               )}
             </p>
@@ -450,8 +448,9 @@ export default function MeshtasticConfigGenerator() {
             <details className={styles.advanced}>
               <summary>Ρυθμίσεις για προχωρημένους</summary>
               <p className={styles.hint}>
-                Οι προεπιλογές είναι οι προτεινόμενες τιμές για το κοινοτικό δίκτυο
-                και δεν αποθηκεύονται στον σύνδεσμο αυτής της σελίδας. Δες{' '}
+                Οι προεπιλογές είναι οι προτεινόμενες τιμές για το κοινοτικό
+                δίκτυο και δεν αποθηκεύονται στον σύνδεσμο αυτής της σελίδας.
+                Δες{' '}
                 <Link to={MQTT_RECOMMENDATIONS_URL}>
                   γιατί προτείνουμε αυτές τις τιμές
                 </Link>
@@ -505,7 +504,11 @@ export default function MeshtasticConfigGenerator() {
                       checked={advanced.additional[channelId].uplinkEnabled}
                       name="Uplink"
                       onChange={(checked) =>
-                        updateAdditionalFlag(channelId, 'uplinkEnabled', checked)
+                        updateAdditionalFlag(
+                          channelId,
+                          'uplinkEnabled',
+                          checked,
+                        )
                       }
                     />
                     <Checkbox

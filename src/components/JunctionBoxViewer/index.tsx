@@ -5,7 +5,14 @@ import {useColorMode} from '@docusaurus/theme-common';
 import ThemedImage from '@theme/ThemedImage';
 import {SegmentedControl, WidgetFrame} from '@site/src/components/teaching';
 
-import {FILES_BASE, LABELS, PART_COLORS, PRINT_PARTS, STILLS, VIEWS} from './parts';
+import {
+  FILES_BASE,
+  LABELS,
+  PART_COLORS,
+  PRINT_PARTS,
+  STILLS,
+  VIEWS,
+} from './parts';
 import type {PartId, PrintPart, ViewId} from './parts';
 import {createViewerScene} from './scene';
 import type {ViewerScene} from './scene';
@@ -13,14 +20,19 @@ import styles from './styles.module.css';
 
 const STILL_ALT =
   'Τρισδιάστατη απεικόνιση της βάσης στήριξης με θήκη για τέσσερις μπαταρίες 18650. Το μπλε καπάκι USB-C βρίσκεται οριζόντια στη στενή πλαϊνή λωρίδα. Η πορτοκαλί μπάρα φορτιστή είναι όρθια στην εξωτερική πλευρά του ψηλού τοίχου της θήκης.';
-const FAILED = 'Η τρισδιάστατη προβολή δεν φορτώθηκε. Μπορείς να κατεβάσεις τα STL από την ενότητα «Αρχεία εκτύπωσης».';
+const FAILED =
+  'Η τρισδιάστατη προβολή δεν φορτώθηκε. Μπορείς να κατεβάσεις τα STL από την ενότητα «Αρχεία εκτύπωσης».';
 const HINT_COARSE = 'Με δύο δάχτυλα περιστρέφεις και μεγεθύνεις.';
 const HINT_FINE = 'Σύρε για περιστροφή, Ctrl (ή ⌘) + ροδέλα για μεγέθυνση.';
 
 const VIEW_OPTIONS = VIEWS.map((v) => ({value: v.id, label: v.label}));
 
 function colorsFor(mode: 'light' | 'dark'): Record<PartId, string> {
-  return {tray: PART_COLORS.tray[mode], cap: PART_COLORS.cap[mode], bar: PART_COLORS.bar[mode]};
+  return {
+    tray: PART_COLORS.tray[mode],
+    cap: PART_COLORS.cap[mode],
+    bar: PART_COLORS.bar[mode],
+  };
 }
 
 function canvasLabel(id: ViewId): string {
@@ -79,7 +91,12 @@ export default function JunctionBoxViewer() {
     const host = hostRef.current;
     if (!host) return undefined;
     let cancelled = false;
-    createViewerScene({host, pins: () => pinRefs.current, stlBase, colors: colorsFor(modeRef.current)}).then(
+    createViewerScene({
+      host,
+      pins: () => pinRefs.current,
+      stlBase,
+      colors: colorsFor(modeRef.current),
+    }).then(
       (scene) => {
         if (cancelled) {
           scene.dispose();
@@ -125,9 +142,18 @@ export default function JunctionBoxViewer() {
       />
       <div className={styles.box}>
         {status !== 'ready' && (
-          <ThemedImage className={styles.still} alt={STILL_ALT} sources={{light: stillLight, dark: stillDark}} />
+          <ThemedImage
+            className={styles.still}
+            alt={STILL_ALT}
+            sources={{light: stillLight, dark: stillDark}}
+          />
         )}
-        <div className={clsx(styles.stage, status === 'ready' && styles.stageReady)}>
+        <div
+          className={clsx(
+            styles.stage,
+            status === 'ready' && styles.stageReady,
+          )}
+        >
           <div ref={hostRef} className={styles.host} />
           {LABELS.map((label, i) => (
             <span
@@ -136,7 +162,8 @@ export default function JunctionBoxViewer() {
                 pinRefs.current[i] = el;
               }}
               className={styles.pin}
-              aria-hidden="true">
+              aria-hidden="true"
+            >
               {label.n}
             </span>
           ))}
@@ -145,7 +172,12 @@ export default function JunctionBoxViewer() {
       {status === 'failed' ? (
         <p className={styles.hint}>{FAILED}</p>
       ) : (
-        <p className={clsx(styles.hint, status !== 'ready' && styles.hintPending)}>
+        <p
+          className={clsx(
+            styles.hint,
+            status !== 'ready' && styles.hintPending,
+          )}
+        >
           <span className={styles.hintCoarse}>{HINT_COARSE}</span>
           <span className={styles.hintFine}>{HINT_FINE}</span>
         </p>

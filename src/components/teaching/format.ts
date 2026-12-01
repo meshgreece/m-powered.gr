@@ -1,4 +1,7 @@
-const upToOneDecimal = new Intl.NumberFormat('el-GR', {maximumFractionDigits: 1, useGrouping: false});
+const upToOneDecimal = new Intl.NumberFormat('el-GR', {
+  maximumFractionDigits: 1,
+  useGrouping: false,
+});
 const oneDecimal = new Intl.NumberFormat('el-GR', {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,

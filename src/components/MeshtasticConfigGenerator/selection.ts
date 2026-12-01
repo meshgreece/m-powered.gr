@@ -42,8 +42,7 @@ export function parseGeneratorSelection(
         ? positionPrecision
         : DEFAULT_SELECTION.positionPrecision,
     additionalChannels: ADDITIONAL_CHANNEL_IDS.filter(
-      (channelId) =>
-        params.get(getChannelQueryParameter(channelId)) === 'true',
+      (channelId) => params.get(getChannelQueryParameter(channelId)) === 'true',
     ),
   };
 }

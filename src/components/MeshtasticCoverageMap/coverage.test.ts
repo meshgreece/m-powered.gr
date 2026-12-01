@@ -91,11 +91,13 @@ describe('Meshview coordinate validation', () => {
   };
 
   it('places numeric-string coordinates', () => {
-    const coverage = buildCoverage(index, [{
-      ...node,
-      last_lat: '379682816',
-      last_long: '236224512',
-    }]);
+    const coverage = buildCoverage(index, [
+      {
+        ...node,
+        last_lat: '379682816',
+        last_long: '236224512',
+      },
+    ]);
     expect(coverage.placedByPreset.NarrowSlow).toBe(1);
     expect(coverage.positionlessTotal).toBe(0);
   });
@@ -106,18 +108,23 @@ describe('Meshview coordinate validation', () => {
     {last_lat: 910000000},
     {last_long: 1810000000},
     {last_lat: 'invalid'},
-  ])('counts missing or invalid coordinates %j as positionless', (coordinates) => {
-    const coverage = buildCoverage(index, [{...node, ...coordinates}]);
-    expect(coverage.placedTotal).toBe(0);
-    expect(coverage.positionlessByPreset.NarrowSlow).toBe(1);
-  });
+  ])(
+    'counts missing or invalid coordinates %j as positionless',
+    (coordinates) => {
+      const coverage = buildCoverage(index, [{...node, ...coordinates}]);
+      expect(coverage.placedTotal).toBe(0);
+      expect(coverage.positionlessByPreset.NarrowSlow).toBe(1);
+    },
+  );
 
   it('leaves valid outside-Greece coordinates out of both totals', () => {
-    const coverage = buildCoverage(index, [{
-      ...node,
-      last_lat: 384000000,
-      last_long: 272000000,
-    }]);
+    const coverage = buildCoverage(index, [
+      {
+        ...node,
+        last_lat: 384000000,
+        last_long: 272000000,
+      },
+    ]);
     expect(coverage.placedTotal).toBe(0);
     expect(coverage.positionlessTotal).toBe(0);
   });

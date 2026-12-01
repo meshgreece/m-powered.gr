@@ -42,9 +42,9 @@ export function createUnitIndex(features: NutsUnitFeature[]): UnitIndex {
   return features.map((feature) => ({
     feature,
     // A ring is [[lng, lat], …]; a MultiPolygon nests one level deeper.
-    boundaryPoints: (
-      feature.geometry.coordinates as unknown[]
-    ).flat(feature.geometry.type === 'Polygon' ? 1 : 2) as Point[],
+    boundaryPoints: (feature.geometry.coordinates as unknown[]).flat(
+      feature.geometry.type === 'Polygon' ? 1 : 2,
+    ) as Point[],
   }));
 }
 

@@ -5,7 +5,11 @@ import {geoMercator, geoPath} from 'd3-geo';
 import * as topojson from 'topojson-client';
 import type {GeometryCollection, Topology} from 'topojson-specification';
 
-import {MESHVIEW_BASE_URL, fetchJson, getMeshviewApiUrl} from '@site/src/lib/meshview';
+import {
+  MESHVIEW_BASE_URL,
+  fetchJson,
+  getMeshviewApiUrl,
+} from '@site/src/lib/meshview';
 import type {MeshviewNode, NodesResponse} from '@site/src/lib/meshview';
 
 import {buildCoverage, createUnitIndex} from './coverage';
@@ -151,15 +155,19 @@ export default function MeshtasticCoverageMap() {
     };
   }, [topologyUrl]);
 
-  const selectedUnit = selectedUnitId === null
-    ? null
-    : data?.coverage.unitsById[selectedUnitId] ?? null;
-  const activeUnit = activeUnitId === null
-    ? null
-    : data?.coverage.unitsById[activeUnitId] ?? null;
-  const activeCentroid = activeUnitId === null
-    ? null
-    : data?.geometry.units.find((unit) => unit.id === activeUnitId)?.centroid ?? null;
+  const selectedUnit =
+    selectedUnitId === null
+      ? null
+      : (data?.coverage.unitsById[selectedUnitId] ?? null);
+  const activeUnit =
+    activeUnitId === null
+      ? null
+      : (data?.coverage.unitsById[activeUnitId] ?? null);
+  const activeCentroid =
+    activeUnitId === null
+      ? null
+      : (data?.geometry.units.find((unit) => unit.id === activeUnitId)
+          ?.centroid ?? null);
 
   function toggleState(state: CoverageState) {
     setHiddenStates((current) =>
@@ -371,13 +379,13 @@ export default function MeshtasticCoverageMap() {
 
       <p className={styles.footnote}>
         Το χρώμα δείχνει ποιο preset επικρατεί στους κόμβους με θέση που
-        καταγράφηκαν μέσω MQTT τις τελευταίες 14 ημέρες. Η ένδειξη βασίζεται
-        στα ονόματα καναλιών LongFast και NarrowSlow. Δεν επαληθεύει όλες τις
+        καταγράφηκαν μέσω MQTT τις τελευταίες 14 ημέρες. Η ένδειξη βασίζεται στα
+        ονόματα καναλιών LongFast και NarrowSlow. Δεν επαληθεύει όλες τις
         ρυθμίσεις LoRa ή ένα πλήρες προφίλ ρυθμίσεων. Μπορεί να περιλαμβάνει
         παλιές ή άσχετες με την κοινότητα ρυθμίσεις. Κόμβοι χωρίς θέση δεν
         τοποθετούνται στον χάρτη. Μπορεί επίσης να λείπουν κόμβοι χωρίς πρόσφατο
-        uplink. Λίγοι κόμβοι μπορούν να αλλάξουν το αποτέλεσμα.
-        Οι καταχωρίσεις δεν αποδεικνύουν κάλυψη RF ή παράδοση μηνυμάτων.
+        uplink. Λίγοι κόμβοι μπορούν να αλλάξουν το αποτέλεσμα. Οι καταχωρίσεις
+        δεν αποδεικνύουν κάλυψη RF ή παράδοση μηνυμάτων.
       </p>
 
       <p className={styles.attribution}>

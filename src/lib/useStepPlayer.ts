@@ -15,7 +15,10 @@ export function useStepPlayer(
       setPlaying(false);
       return;
     }
-    const id = window.setTimeout(() => setStep((s) => Math.min(s + 1, last)), intervalMs);
+    const id = window.setTimeout(
+      () => setStep((s) => Math.min(s + 1, last)),
+      intervalMs,
+    );
     return () => window.clearTimeout(id);
   }, [playing, step, last, intervalMs]);
 
