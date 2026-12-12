@@ -31,10 +31,6 @@
     "message": "Malla",
     "description": "The label of footer link with label=Malla linking to https://malla.m-powered.gr/"
   },
-  "copyright": {
-    "message": "Το m-powered.gr είναι ανεξάρτητος ιστότοπος κοινότητας. Δεν ανήκει στο έργο Meshtastic και δεν έχει επίσημη έγκριση ή χορηγία από αυτό.<br />© 2026 m-powered.gr. Δημιουργήθηκε με Docusaurus.",
-    "description": "The footer copyright"
-  },
   "link.item.label.Σταθεροί κόμβοι": {
     "message": "Σταθεροί κόμβοι",
     "description": "The label of footer link with label=Σταθεροί κόμβοι linking to /docs/fixed-nodes"
