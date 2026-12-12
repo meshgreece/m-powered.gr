@@ -710,7 +710,7 @@ function ChartTelemetryLegend({node}: {node: NodeCardData}) {
   }
 
   return (
-    <div className={styles.chartLegend} aria-label="Τρέχον telemetry">
+    <div className={styles.chartLegend} aria-label="Τελευταίες τιμές telemetry">
       {telemetryItems.map((item) => (
         <ChartTelemetryItem
           key={item.series}
@@ -881,7 +881,7 @@ function StatusHeader({
           </span>
         </div>
         <div className={styles.refreshRow}>
-          <span className={styles.refreshLabel}>Αυτόματη ανανέωση</span>
+          <span className={styles.refreshLabel}>Επόμενη ανανέωση</span>
           <RefreshCountdown
             nextRefreshAt={nextRefreshAt}
             isLoading={isLoading}
@@ -889,14 +889,15 @@ function StatusHeader({
           />
         </div>
         <div className={styles.refreshRow}>
-          <span className={styles.refreshLabel}>Κατάσταση</span>
+          <span className={styles.refreshLabel}>Κατάσταση ανανέωσης</span>
           <span className={styles.refreshStatus}>
             {isLoading ? 'Φόρτωση…' : isRefreshing ? 'Ανανέωση…' : 'Live'}
           </span>
         </div>
         <p className={styles.refreshHint}>
-          Το Live αφορά την αυτόματη ανανέωση της σελίδας. Δεν επιβεβαιώνει ότι
-          η τελευταία λήψη πέτυχε ή ότι κάθε κόμβος είναι online.
+          Η ένδειξη «Live» αφορά την αυτόματη ανανέωση της σελίδας. Δεν
+          επιβεβαιώνει ότι η τελευταία λήψη πέτυχε ή ότι κάθε κόμβος είναι
+          online.
         </p>
       </div>
     </header>

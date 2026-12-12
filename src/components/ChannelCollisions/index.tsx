@@ -53,8 +53,8 @@ const MAP_POS: Record<NodeId, [number, number]> = {
 };
 
 const MAP_LABELS: Record<Scenario['id'], string> = {
-  clear: 'Οι X, M και Y. Οι X και Y ακούν ο ένας τον άλλον.',
-  hidden: 'Οι X, M και Y. Ένας λόφος ανάμεσα στους X και Y.',
+  clear: 'Κόμβοι X, M και Y. Οι X και Y ακούν ο ένας τον άλλον.',
+  hidden: 'Κόμβοι X, M και Y. Ένας λόφος ανάμεσα στους X και Y.',
 };
 
 const BAR_CLASS: Record<BarKind, string> = {
@@ -397,7 +397,7 @@ export default function ChannelCollisions() {
       <MetricTile label="Όριο ανά κόμβο" value="6 λεπτά την ώρα (10%)">
         <div
           role="img"
-          aria-label="Μία ώρα, 10% γεμάτη"
+          aria-label="10% μιας ώρας για εκπομπή"
           className={styles.dutyBar}
         >
           <div className={styles.dutyFill} />

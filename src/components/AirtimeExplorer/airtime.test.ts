@@ -42,13 +42,13 @@ describe('LoRa airtime model', () => {
 
   it('describes the direction of a change', () => {
     expect(changeCaption({sf: 9, bwKhz: 62.5}, {sf: 10, bwKhz: 62.5})).toBe(
-      'Μεγαλύτερο SF ή στενότερο BW: πιο μακριά, αλλά η συχνότητα μένει κατειλημμένη περισσότερο.',
+      'Μεγαλύτερο SF ή στενότερο BW: μεγαλύτερη εμβέλεια, αλλά η συχνότητα μένει κατειλημμένη για περισσότερη ώρα.',
     );
     expect(changeCaption({sf: 10, bwKhz: 62.5}, {sf: 10, bwKhz: 250})).toBe(
-      'Μικρότερο SF ή φαρδύτερο BW: πιο γρήγορα, αλλά με μικρότερη εμβέλεια.',
+      'Μικρότερο SF ή φαρδύτερο BW: υψηλότερος ρυθμός δεδομένων, αλλά μικρότερη εμβέλεια.',
     );
     expect(changeCaption({sf: 9, bwKhz: 62.5}, {sf: 8, bwKhz: 62.5})).toBe(
-      'SF 8 και 62,5 kHz: το preset NarrowSlow.',
+      'SF 8 και BW 62,5 kHz: το preset NarrowSlow.',
     );
   });
 });

@@ -91,7 +91,7 @@ function LaneBoard({
   const endIndex = lane.stoppedAt
     ? CHAIN.indexOf(lane.stoppedAt)
     : CHAIN.length - 1;
-  const endText = lane.reached ? 'έφτασε με 2' : 'έφτασε με 0, σταματά';
+  const endText = lane.reached ? 'φτάνει με 2' : 'φτάνει με 0, σταματά';
 
   return (
     <svg
@@ -160,8 +160,8 @@ function LaneBoard({
                   y={y + 30}
                   lines={
                     lane.reached
-                      ? ['έφτασε', 'με 2']
-                      : ['έφτασε', 'με 0,', 'σταματά']
+                      ? ['φτάνει', 'με 2']
+                      : ['φτάνει', 'με 0,', 'σταματά']
                   }
                 />
               ) : (

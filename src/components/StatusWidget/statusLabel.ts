@@ -47,7 +47,7 @@ export function getStatusAccessibleName(label: string): string {
   const name = translate(
     {
       id: 'statusWidget.accessibleName',
-      message: 'Κατάσταση δικτύου: {status}',
+      message: 'Κατάσταση του live feed: {status}',
     },
     {status: label},
   );

@@ -45,7 +45,7 @@ function HomepageHeader() {
               Δες πρόσφατα πακέτα στο Meshview
               <span aria-hidden="true">↗</span>
               <span className={styles.visuallyHidden}>
-                (εξωτερικός σύνδεσμος, ανοίγει σε νέα καρτέλα)
+                (εξωτερικός σύνδεσμος που ανοίγει σε νέα καρτέλα)
               </span>
             </Link>
           </p>

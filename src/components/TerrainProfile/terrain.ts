@@ -113,7 +113,7 @@ export function terrainCaption(
   input: TerrainInput,
   result: TerrainResult,
 ): string {
-  const lead = `Σε ${input.distanceKm} km μόνο η απόσταση προκαλεί απώλειες περίπου ${Math.round(result.freeSpaceLossDb)} dB.`;
+  const lead = `Στα ${input.distanceKm} km, η απόσταση από μόνη της προκαλεί απώλειες περίπου ${Math.round(result.freeSpaceLossDb)} dB.`;
   const j = Math.round(result.obstacleLossDb);
   if (result.status === 'clear') {
     return `${lead} Το έδαφος μένει έξω από τη ζώνη Fresnel και δεν προσθέτει απώλειες.`;
@@ -123,7 +123,7 @@ export function terrainCaption(
     return `${lead} Οι κεραίες έχουν οπτική επαφή, αλλά το έδαφος μπαίνει στη ζώνη Fresnel και προσθέτει ${tail}.`;
   }
   const cause = input.hillM === 0 ? 'Η καμπυλότητα της Γης' : 'Ο λόφος';
-  return `${lead} ${cause} κόβει τη νοητή γραμμή ανάμεσα στις κεραίες. Το σήμα φτάνει μόνο με περίθλαση και χάνει περίπου ${j} dB επιπλέον.`;
+  return `${lead} ${cause} κόβει τη νοητή γραμμή ανάμεσα στις κεραίες. Το σήμα φτάνει μόνο με περίθλαση, με επιπλέον απώλειες περίπου ${j} dB.`;
 }
 
 export function obstacleCost(result: TerrainResult): {
@@ -140,6 +140,6 @@ export function obstacleCost(result: TerrainResult): {
   const factor = formatNumber(f < 10 ? Math.round(f * 10) / 10 : Math.round(f));
   return {
     value: `${j} dB`,
-    hint: `Σαν να ήταν ο B ${factor} φορές πιο μακριά σε ανοιχτό χώρο.`,
+    hint: `Σαν να ήταν η κεραία B ${factor} φορές πιο μακριά σε ανοιχτό χώρο.`,
   };
 }

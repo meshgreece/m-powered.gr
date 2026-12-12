@@ -100,11 +100,11 @@ export default function AirtimeBudget() {
         <div
           className={styles.strip}
           role="img"
-          aria-label={`Εξήντα δευτερόλεπτα στο κανάλι: ${blocks.length} πακέτα, ${blocks.filter((b) => b.overlaps).length} σε επικάλυψη`}
+          aria-label={`Εξήντα δευτερόλεπτα στο κανάλι (σύνολο πακέτων ${blocks.length}, με επικάλυψη ${blocks.filter((b) => b.overlaps).length})`}
         >
           {ROWS.map((row) => (
             <div key={row} className={styles.row}>
-              <span className={styles.rowLabel}>{row * 10}s</span>
+              <span className={styles.rowLabel}>{row * 10} s</span>
               <div className={styles.track}>
                 {blocks
                   .filter((b) => Math.floor(b.t / 10) === row)

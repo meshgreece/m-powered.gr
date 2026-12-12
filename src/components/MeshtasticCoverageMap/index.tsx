@@ -309,8 +309,8 @@ export default function MeshtasticCoverageMap() {
             {data !== null && selectedUnit === null && (
               <>
                 <p className={styles.detailLead}>
-                  <strong>{data.coverage.placedTotal}</strong> κόμβοι με θέση,
-                  σε <strong>{data.coverage.unitsWithNodes}</strong> από{' '}
+                  <strong>{data.coverage.placedTotal}</strong> κόμβοι με θέση σε{' '}
+                  <strong>{data.coverage.unitsWithNodes}</strong> από{' '}
                   {data.coverage.unitCount} περιφερειακές ενότητες
                 </p>
                 <CountList
@@ -323,8 +323,8 @@ export default function MeshtasticCoverageMap() {
                 <div className={styles.positionless}>
                   <p className={styles.detailTitle}>Χωρίς συντεταγμένες</p>
                   <p className={styles.footnote}>
-                    Οι καταχωρίσεις δεν έχουν συντεταγμένες. Αυτό δεν σημαίνει
-                    ότι ο χρήστης απενεργοποίησε την κοινοποίηση.
+                    Αυτές οι καταχωρίσεις δεν έχουν συντεταγμένες. Αυτό δεν
+                    σημαίνει ότι ο χρήστης απενεργοποίησε την κοινοποίηση θέσης.
                   </p>
                   <CountList
                     rows={[

@@ -33,7 +33,7 @@ import styles from './styles.module.css';
 const STEP_MS = 1600;
 
 const NOTE =
-  'Ο S στέλνει τη θέση του. Εσύ είσαι σε ταράτσα κοντά στον S, ο N πιο μακριά. Ο T ακούει μόνο τον N και ο M μόνο εσένα. Σύμφωνα με το firmware 2.8.2.';
+  'Ο S στέλνει τη θέση του. Εσύ είσαι σε ταράτσα κοντά στον S, ο N πιο μακριά. Ο T ακούει μόνο τον N και ο M μόνο εσένα. Το παράδειγμα ακολουθεί το firmware 2.8.2.';
 
 const LEGEND: NodeTokenState[] = [
   'idle',
@@ -118,7 +118,7 @@ function Board({
       className={clsx(styles.board, className)}
       viewBox={`0 0 ${layout.w} ${layout.h}`}
       role="img"
-      aria-label="Χάρτης: ο S στέλνει. Εσύ και ο N μπορείτε να το επαναλάβετε. Ο T ακούει μόνο τον N και ο M μόνο εσένα."
+      aria-label="Χάρτης: ο S εκπέμπει. Εσύ και ο N μπορείτε να αναμεταδώσετε το πακέτο. Ο T ακούει μόνο τον N και ο M μόνο εσένα."
     >
       {ROLE_LINKS.map(([a, b]) => {
         const active = current.transmitter === a || current.transmitter === b;

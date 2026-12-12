@@ -273,7 +273,7 @@ export default function MeshtasticConfigGenerator() {
                 <span>
                   {' '}
                   Διάβασε τους <Link to="/docs/roles">ρόλους κόμβων</Link>. Για
-                  καθημερινή χρήση, επίλεξε <code>CLIENT</code> και{' '}
+                  καθημερινή χρήση, επίλεξε <code>CLIENT</code> και κράτησε το{' '}
                   <code>CLIENT_MUTE</code> μόνο για πρόσθετη προσωπική συσκευή.
                   Για <code>ROUTER</code> ή <code>ROUTER_LATE</code>,
                   συνεννοήσου πρώτα με την κοινότητα.
@@ -350,8 +350,8 @@ export default function MeshtasticConfigGenerator() {
               {selection.hopLimit === 3
                 ? 'Η προεπιλογή του Meshtastic.'
                 : selection.hopLimit === 4
-                  ? 'Η αρχική επιλογή της γεννήτριας, γιατί κάποιες διαδρομές του δικτύου χρειάζονται 4 hops.'
-                  : 'Χρησιμοποίησέ το μόνο όπου η διαδρομή το χρειάζεται. Δεν φτάνει πιο μακριά από μια ζεύξη που δεν λειτουργεί και αυξάνει τον φόρτο του mesh.'}
+                  ? 'Η προεπιλογή της γεννήτριας, γιατί κάποιες διαδρομές του δικτύου χρειάζονται 4 hops.'
+                  : 'Χρησιμοποίησέ το μόνο όπου η διαδρομή το χρειάζεται. Δεν κάνει πιο δυνατή καμία ζεύξη και αυξάνει τον φόρτο του mesh.'}
             </p>
           </div>
 
@@ -443,8 +443,8 @@ export default function MeshtasticConfigGenerator() {
               <summary>Ρυθμίσεις για προχωρημένους</summary>
               <p className={styles.hint}>
                 Οι προεπιλογές είναι οι προτεινόμενες τιμές για το κοινοτικό
-                δίκτυο και δεν αποθηκεύονται στον σύνδεσμο αυτής της σελίδας.
-                Δες{' '}
+                δίκτυο και τυχόν αλλαγές τους δεν αποθηκεύονται στον σύνδεσμο
+                αυτής της σελίδας. Δες{' '}
                 <Link to={MQTT_RECOMMENDATIONS_URL}>
                   γιατί προτείνουμε αυτές τις τιμές
                 </Link>
@@ -518,7 +518,7 @@ export default function MeshtasticConfigGenerator() {
                     />
                     <Checkbox
                       checked={advanced.additional[channelId].isMuted}
-                      description="χωρίς ειδοποιήσεις. Το κανάλι συνεχίζει να λειτουργεί"
+                      description="χωρίς ειδοποιήσεις. Το κανάλι συνεχίζει να λειτουργεί."
                       name="Σίγαση"
                       onChange={(checked) =>
                         updateAdditionalFlag(channelId, 'isMuted', checked)
@@ -544,7 +544,7 @@ export default function MeshtasticConfigGenerator() {
           >
             <strong>
               {selection.profileId === 'LongFast'
-                ? 'Για firmware 2.7 και 2.8.1 ή νεότερο'
+                ? 'Για firmware 2.7 και για 2.8.1 ή νεότερο'
                 : firmware === '2.8'
                   ? 'Για firmware 2.8.1 ή νεότερο'
                   : 'Για firmware 2.7'}
@@ -552,8 +552,8 @@ export default function MeshtasticConfigGenerator() {
             {selection.profileId === 'LongFast'
               ? 'Όχι για το 2.8.0, που ανακλήθηκε.'
               : firmware === '2.8'
-                ? 'Όχι για το 2.8.0, που ανακλήθηκε. Για κόμβο με 2.7, επίλεξε 2.7.'
-                : 'Όχι για κόμβο με 2.8.1. Εκεί επίλεξε 2.8. Μετά την αναβάθμιση σε 2.8.1, εφάρμοσε ξανά το προφίλ για 2.8.'}
+                ? 'Όχι για το 2.8.0, που ανακλήθηκε. Για κόμβο με 2.7, επίλεξε «2.7».'
+                : 'Όχι για κόμβο με 2.8.1 ή νεότερο. Επίλεξε «2.8». Μετά την αναβάθμιση σε 2.8.1 ή νεότερο, εφάρμοσε ξανά το προφίλ με την επιλογή «2.8».'}
           </p>
 
           <div className={styles.qrPanel} key={configUrl}>
@@ -622,7 +622,7 @@ export default function MeshtasticConfigGenerator() {
 
       <p className={styles.note}>
         Ο σύνδεσμος αυτής της σελίδας μπορεί να κοινοποιηθεί για να ανοίξει η
-        ίδια επιλογή: <code>{shareableUrl}</code>
+        σελίδα με τις ίδιες βασικές επιλογές: <code>{shareableUrl}</code>
       </p>
     </section>
   );

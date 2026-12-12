@@ -60,7 +60,7 @@ describe('analyzeTerrain', () => {
     expect(result.obstacleLossDb).toBeCloseTo(21.9, 1);
     expect(cost).toEqual({
       value: '22 dB',
-      hint: 'Σαν να ήταν ο B 12 φορές πιο μακριά σε ανοιχτό χώρο.',
+      hint: 'Σαν να ήταν η κεραία B 12 φορές πιο μακριά σε ανοιχτό χώρο.',
     });
   });
   it('default range factor uses a decimal comma', () => {
@@ -98,7 +98,7 @@ describe('analyzeTerrain', () => {
     const {caption} = run(10, 25, 2, 10);
     expect(
       caption.startsWith(
-        'Σε 10 km μόνο η απόσταση προκαλεί απώλειες περίπου 111 dB.',
+        'Στα 10 km, η απόσταση από μόνη της προκαλεί απώλειες περίπου 111 dB.',
       ),
     ).toBe(true);
     expect(caption).toContain('Ο λόφος κόβει τη νοητή γραμμή');

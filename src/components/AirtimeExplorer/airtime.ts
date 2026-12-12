@@ -52,8 +52,8 @@ export function changeCaption(
   next: LoraSetting,
 ): string {
   if (isCommunitySetting(next))
-    return 'SF 8 και 62,5 kHz: το preset NarrowSlow.';
+    return 'SF 8 και BW 62,5 kHz: το preset NarrowSlow.';
   return airtimeMs(next) > airtimeMs(previous)
-    ? 'Μεγαλύτερο SF ή στενότερο BW: πιο μακριά, αλλά η συχνότητα μένει κατειλημμένη περισσότερο.'
-    : 'Μικρότερο SF ή φαρδύτερο BW: πιο γρήγορα, αλλά με μικρότερη εμβέλεια.';
+    ? 'Μεγαλύτερο SF ή στενότερο BW: μεγαλύτερη εμβέλεια, αλλά η συχνότητα μένει κατειλημμένη για περισσότερη ώρα.'
+    : 'Μικρότερο SF ή φαρδύτερο BW: υψηλότερος ρυθμός δεδομένων, αλλά μικρότερη εμβέλεια.';
 }

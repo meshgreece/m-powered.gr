@@ -1,7 +1,7 @@
 ---
 slug: nea-ergaleia-gia-preset-kai-rythmiseis
 title: Νέα εργαλεία για preset και ρυθμίσεις
-description: Χάρτης κατανομής preset και περισσότερες επιλογές στη γεννήτρια ρυθμίσεων.
+description: Χάρτης κατανομής preset και περισσότερες επιλογές στη γεννήτρια προφίλ.
 authors: [admin]
 tags: [εργαλεία, οδηγοί]
 ---

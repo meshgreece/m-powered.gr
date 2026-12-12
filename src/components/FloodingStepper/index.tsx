@@ -45,8 +45,7 @@ const LEGEND: NodeTokenState[] = [
   'silenced',
 ];
 
-const DIAGRAM_LABEL =
-  'Δίκτυο οκτώ κόμβων, A έως H, που επαναλαμβάνουν ένα μήνυμα';
+const DIAGRAM_LABEL = 'Αναμετάδοση μηνύματος σε δίκτυο οκτώ κόμβων, A έως H';
 
 // Positions on the wide board; every "far" listener sits farther than the "near" ones.
 const WIDE_POS: Record<NodeId, [number, number]> = {
@@ -207,7 +206,7 @@ export default function FloodingStepper() {
       <StepCaption number={step + 1}>{current.caption}</StepCaption>
       <div className={styles.metrics}>
         <MetricTile
-          label="Το έλαβαν"
+          label="Έχουν το μήνυμα"
           value={`${reachedCount(current)} / ${NODE_IDS.length}`}
         />
         <MetricTile label="Εκπομπές" value={transmissions} />

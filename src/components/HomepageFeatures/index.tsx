@@ -64,7 +64,7 @@ const nodeGuides = [
 const networkTools = [
   {
     title: 'Χάρτης κόμβων στο m-powered.gr',
-    description: 'Δες καταγραφές κόμβων Meshtastic με θέση στην Ελλάδα.',
+    description: 'Δες καταχωρίσεις κόμβων Meshtastic με θέση στην Ελλάδα.',
     to: 'https://map.m-powered.gr/',
     label: 'Άνοιξε τον χάρτη',
   },
@@ -180,7 +180,7 @@ export default function HomepageFeatures(): ReactNode {
       <section className={styles.band} id="node-guides">
         <div className={clsx(styles.inner, styles.guidesInner)}>
           <SectionIntro title="Οδηγοί για κόμβους">
-            Ξεκίνα από τον βασικό οδηγό και μετά διάλεξε τον κόμβο που σου
+            Ξεκίνα από τον βασικό οδηγό και μετά διάλεξε τον τύπο κόμβου που σου
             ταιριάζει.
           </SectionIntro>
           <Link
@@ -246,7 +246,7 @@ export default function HomepageFeatures(): ReactNode {
             </Heading>
             <p className={styles.sectionDescription}>
               Έλα στο Telegram, γνώρισε άλλους χρήστες και ρώτησε ό,τι
-              χρειάζεσαι. Αν δεις κάτι λάθος ή κάτι που λείπει στους οδηγούς,
+              χρειάζεσαι. Αν δεις κάτι λάθος ή κάτι που λείπει από τους οδηγούς,
               στείλε διόρθωση ή πρόταση.
             </p>
           </div>

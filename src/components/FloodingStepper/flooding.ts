@@ -49,9 +49,9 @@ export interface FloodStep {
 
 const TRANSMIT_CAPTIONS: Partial<Record<NodeId, string>> = {
   A: 'Ο A εκπέμπει. Οι B και C το ακούν και περιμένουν λίγο πριν το επαναλάβουν.',
-  C: 'Ο C είναι πιο μακριά, οπότε επαναλαμβάνει πρώτος. Ο B τον ακούει και δεν εκπέμπει. Ο A ξέρει ότι το μήνυμα προχώρησε.',
+  C: 'Ο C είναι πιο μακριά, οπότε επαναλαμβάνει πρώτος. Ο B τον ακούει και δεν εκπέμπει. Ο A θεωρεί ότι το μήνυμα προχώρησε.',
   D: 'Ο D επαναλαμβάνει. Ο E τον ακούει και σωπαίνει. Ο C το έχει ήδη και το αγνοεί.',
-  H: 'Ο H επαναλαμβάνει, αλλά μόνο ο F τον ακούει και το έχει ήδη.',
+  H: 'Ο H επαναλαμβάνει, αλλά τον ακούει μόνο ο F, που έχει ήδη το μήνυμα.',
 };
 
 function transmitCaption(id: NodeId, hop: number): string {
@@ -80,9 +80,9 @@ function finalCaption(
   if (unreached.length > 1)
     return `Με hop limit ${hopLimit}, οι ${joinGreek(unreached)} δεν το έλαβαν.`;
   if (wasted) {
-    return 'Ο H επανέλαβε το μήνυμα χωρίς να το λάβει κανένας νέος κόμβος. Μεγαλύτερο hop limit από όσο χρειάζεται σπαταλά airtime.';
+    return 'Ο H επανέλαβε το μήνυμα χωρίς να το λάβει κανένας νέος κόμβος. Αν το hop limit είναι μεγαλύτερο από όσο χρειάζεται, σπαταλάς airtime.';
   }
-  return `Όλοι οι κόμβοι έλαβαν το μήνυμα με ${transmissions} εκπομπές αντί για ${NODE_IDS.length}.`;
+  return `Όλοι οι κόμβοι έχουν το μήνυμα με ${transmissions} εκπομπές αντί για ${NODE_IDS.length}.`;
 }
 
 export function simulateFlood(hopLimit: number): FloodStep[] {

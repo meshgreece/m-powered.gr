@@ -196,7 +196,7 @@ function linkStroke(kind: string) {
 type DiagramProps = {activeLink: number | null; delivered: boolean};
 
 const DIAGRAM_LABEL =
-  'Διαδρομή ενός μηνύματος από το κινητό σου στο κινητό του παραλήπτη, μέσω κόμβων LoRa';
+  'Διαδρομή ενός μηνύματος από το κινητό σου στο κινητό του παραλήπτη μέσω κόμβων LoRa';
 
 function WideDiagram({activeLink, delivered}: DiagramProps) {
   let x = 0;

@@ -80,7 +80,7 @@ export default function TerrainProfile() {
         width="100%"
         className={styles.svg}
         role="img"
-        aria-label={`Προφίλ εδάφους ${d} km. Κόμβος A στα ${input.heightAM} m, κόμβος B στα ${input.heightBM} m. ${PATH_STATUS_LABELS[status]}.`}
+        aria-label={`Προφίλ εδάφους για απόσταση ${d} km. Κεραία A στα ${input.heightAM} m, κεραία B στα ${input.heightBM} m. ${PATH_STATUS_LABELS[status]}.`}
       >
         <polygon
           points={pts([...upper, ...lower])}
@@ -151,7 +151,7 @@ export default function TerrainProfile() {
         ))}
       </svg>
       <p className={styles.scaleNote}>
-        {d} km · το ύψος είναι μεγεθυμένο για να φαίνεται
+        {d} km · τα ύψη μεγεθύνονται για να διακρίνονται
       </p>
       <div className={styles.controls}>
         <SegmentedControl
