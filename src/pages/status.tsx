@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
+import Link from '@docusaurus/Link';
 import {PageMetadata} from '@docusaurus/theme-common';
 import {STATUS_CARD} from '@site/src/lib/ogCards';
 import styles from './status.module.css';
@@ -865,13 +866,13 @@ function StatusHeader({
           κόμβους της κοινοτικής λίστας προέρχονται από πακέτα που έφτασαν μέσω
           MQTT. Η καταχώριση ενός πακέτου δεν επιβεβαιώνει παράδοση σε άλλον
           κόμβο. Για να ερμηνεύσεις τα δεδομένα, δες τα{' '}
-          <a className={styles.pageSubtitleLink} href="/docs/community-tools">
+          <Link className={styles.pageSubtitleLink} to="/docs/community-tools">
             εργαλεία κοινότητας
-          </a>{' '}
+          </Link>{' '}
           και τον οδηγό για{' '}
-          <a className={styles.pageSubtitleLink} href="/docs/fixed-nodes">
+          <Link className={styles.pageSubtitleLink} to="/docs/fixed-nodes">
             σταθερούς κόμβους
-          </a>
+          </Link>
           . Η ένδειξη preset βασίζεται στο καταγεγραμμένο όνομα καναλιού.
         </p>
       </div>
