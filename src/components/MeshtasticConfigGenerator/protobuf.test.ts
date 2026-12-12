@@ -40,10 +40,12 @@ const FIRMWARE_27 = {...DEFAULT_EXPORT_SETTINGS, firmware: '2.7'} as const;
 const FIRMWARE_28 = {...DEFAULT_EXPORT_SETTINGS, firmware: '2.8'} as const;
 
 const DOWNLINK_OFF = {uplinkEnabled: true, downlinkEnabled: false};
+// The frozen URLs below predate the Ignore MQTT default, so pin it off here.
 const DOWNLINK_OFF_27 = {
   firmware: '2.7',
   advanced: {
     ...DEFAULT_ADVANCED_SETTINGS,
+    ignoreMqtt: false,
     primary: DOWNLINK_OFF,
     additional: {
       Test: {...DOWNLINK_OFF, isMuted: false},
@@ -66,6 +68,34 @@ const FROZEN_27_URLS = {
   },
 } as const;
 
+// The community defaults since 2026-12: OK to MQTT and Ignore MQTT on, downlink off.
+const FROZEN_DEFAULT_URLS = {
+  '2.8': {
+    LongFast: {
+      default:
+        'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggOEhAIATgDQARIAWgBwAYByAYB',
+      full: 'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggPCgsSAQIaBFRlc3QoAQoLEgECGgRCb3RzKAESEAgBOANABUgBaAHABgHIBgE',
+    },
+    NarrowSlow: {
+      default:
+        'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA4SEggBEA04IEAESAFoAcAGAcgGAQ',
+      full: 'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA8KCxIBAhoEVGVzdCgBCgsSAQIaBEJvdHMoARISCAEQDTggQAVIAWgBwAYByAYB',
+    },
+  },
+  '2.7': {
+    LongFast: {
+      default:
+        'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggOEhAIATgDQARIAWgBwAYByAYB',
+      full: 'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggPCgsSAQIaBFRlc3QoAQoLEgECGgRCb3RzKAESEAgBOANABUgBaAHABgHIBgE',
+    },
+    NarrowSlow: {
+      default:
+        'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA4SGRg-IAgoBjgDQARIAWgBdUpcWUTABgHIBgE',
+      full: 'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA8KCxIBAhoEVGVzdCgBCgsSAQIaBEJvdHMoARIZGD4gCCgGOANABUgBaAF1SlxZRMAGAcgGAQ',
+    },
+  },
+} as const;
+
 const FULL_OPTIONS = {
   hopLimit: 5,
   positionPrecision: 15,
@@ -74,7 +104,7 @@ const FULL_OPTIONS = {
 
 describe('firmware versions', () => {
   it.each(['LongFast', 'NarrowSlow'] as const)(
-    'keeps the 2.7 %s payload byte-identical',
+    'keeps the 2.7 %s payload with Ignore MQTT off and downlink off byte-identical',
     (profileId) => {
       expect(
         createConfigUrl(PROFILES[profileId], undefined, DOWNLINK_OFF_27),
@@ -82,6 +112,21 @@ describe('firmware versions', () => {
       expect(
         createConfigUrl(PROFILES[profileId], FULL_OPTIONS, DOWNLINK_OFF_27),
       ).toBe(FROZEN_27_URLS[profileId].full);
+    },
+  );
+
+  it.each(FIRMWARE_VERSIONS)(
+    'keeps the default payloads for %s firmware byte-identical',
+    (firmware) => {
+      for (const profileId of ['LongFast', 'NarrowSlow'] as const) {
+        const settings = {...DEFAULT_EXPORT_SETTINGS, firmware};
+        expect(createConfigUrl(PROFILES[profileId], undefined, settings)).toBe(
+          FROZEN_DEFAULT_URLS[firmware][profileId].default,
+        );
+        expect(
+          createConfigUrl(PROFILES[profileId], FULL_OPTIONS, settings),
+        ).toBe(FROZEN_DEFAULT_URLS[firmware][profileId].full);
+      }
     },
   );
 
@@ -100,6 +145,7 @@ describe('firmware versions', () => {
       txEnabled: true,
       sx126xRxBoostedGain: true,
       configOkToMqtt: true,
+      ignoreMqtt: true,
     });
     expect(decoded.settings[0]?.name).toBe('NarrowSlow');
     expect(Array.from(decoded.settings[0]?.psk ?? [])).toEqual([1]);
@@ -134,6 +180,21 @@ describe('firmware versions', () => {
       );
     }
   });
+
+  it.each(FIRMWARE_VERSIONS)(
+    'turns on OK to MQTT and Ignore MQTT by default for %s firmware',
+    (firmware) => {
+      for (const profileId of ['LongFast', 'NarrowSlow'] as const) {
+        const lora = decodeWith(
+          profileId,
+          undefined,
+          withAdvanced({}, firmware),
+        ).loraConfig;
+        expect(lora?.configOkToMqtt).toBe(true);
+        expect(lora?.ignoreMqtt).toBe(true);
+      }
+    },
+  );
 
   it('defaults to firmware 2.8', () => {
     expect(createConfigUrl(PROFILES.NarrowSlow)).toBe(
@@ -221,7 +282,7 @@ describe('advanced settings', () => {
     expect(decoded.settings[2]).toMatchObject({
       name: 'Bots',
       uplinkEnabled: true,
-      downlinkEnabled: true,
+      downlinkEnabled: false,
     });
   });
 
@@ -292,7 +353,7 @@ describe('isAdvancedCustomized', () => {
   it('detects a changed MQTT flag', () => {
     expect(
       isAdvancedCustomized(
-        {...DEFAULT_ADVANCED_SETTINGS, ignoreMqtt: true},
+        {...DEFAULT_ADVANCED_SETTINGS, ignoreMqtt: false},
         [],
       ),
     ).toBe(true);
@@ -303,7 +364,7 @@ describe('isAdvancedCustomized', () => {
       isAdvancedCustomized(
         {
           ...DEFAULT_ADVANCED_SETTINGS,
-          primary: {uplinkEnabled: true, downlinkEnabled: false},
+          primary: {uplinkEnabled: true, downlinkEnabled: true},
         },
         [],
       ),
@@ -329,6 +390,16 @@ describe('isAdvancedCustomized', () => {
   });
 });
 
+// Matches the legacy payloads: Ignore MQTT off and downlink on.
+const LEGACY_EXPORT: ExportSettings = {
+  firmware: '2.7',
+  advanced: {
+    ...DEFAULT_ADVANCED_SETTINGS,
+    ignoreMqtt: false,
+    primary: {uplinkEnabled: true, downlinkEnabled: true},
+  },
+};
+
 describe('Meshtastic configuration profiles', () => {
   it.each(Object.keys(PROFILES) as Array<keyof typeof PROFILES>)(
     'still decodes the frozen legacy %s payload',
@@ -348,9 +419,11 @@ describe('Meshtastic configuration profiles', () => {
     'preserves legacy %s radio and channel semantics',
     (profileId) => {
       const decoded = decodeConfigPayload(
-        createConfigUrl(PROFILES[profileId], LEGACY_OPTIONS, FIRMWARE_27).split(
-          '#',
-        )[1],
+        createConfigUrl(
+          PROFILES[profileId],
+          LEGACY_OPTIONS,
+          LEGACY_EXPORT,
+        ).split('#')[1],
       );
       const legacy = decodeConfigPayload(LEGACY_PAYLOADS[profileId]);
       expect(configToJson({...decoded, settings: []})).toEqual(
@@ -364,7 +437,7 @@ describe('Meshtastic configuration profiles', () => {
   );
 
   it.each(Object.keys(PROFILES) as Array<keyof typeof PROFILES>)(
-    'exports uplink and downlink on every channel for %s',
+    'exports uplink on and downlink off on every channel for %s',
     (profileId) => {
       const decoded = decodeConfigPayload(
         createConfigUrl(PROFILES[profileId], {
@@ -380,7 +453,7 @@ describe('Meshtastic configuration profiles', () => {
       ]);
       for (const setting of decoded.settings) {
         expect(setting.uplinkEnabled).toBe(true);
-        expect(setting.downlinkEnabled).toBe(true);
+        expect(setting.downlinkEnabled).toBe(false);
       }
     },
   );
@@ -466,7 +539,7 @@ describe('Meshtastic configuration profiles', () => {
       expect(Array.from(channelSet.settings[1]?.psk ?? [])).toEqual([2]);
       expect(channelSet.settings[1]).toMatchObject({
         uplinkEnabled: true,
-        downlinkEnabled: true,
+        downlinkEnabled: false,
       });
     },
   );

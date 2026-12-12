@@ -28,14 +28,14 @@ export const DEFAULT_FIRMWARE: FirmwareVersion = '2.8';
 
 const DEFAULT_ADDITIONAL_FLAGS = {
   uplinkEnabled: true,
-  downlinkEnabled: true,
+  downlinkEnabled: false,
   isMuted: false,
 };
 
 export const DEFAULT_ADVANCED_SETTINGS: AdvancedSettings = {
   configOkToMqtt: true,
-  ignoreMqtt: false,
-  primary: {uplinkEnabled: true, downlinkEnabled: true},
+  ignoreMqtt: true,
+  primary: {uplinkEnabled: true, downlinkEnabled: false},
   additional: {Test: DEFAULT_ADDITIONAL_FLAGS, Bots: DEFAULT_ADDITIONAL_FLAGS},
 };
 
