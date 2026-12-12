@@ -34,18 +34,23 @@ const sidebars: SidebarsConfig = {
       items: [
         {
           type: 'doc',
+          id: 'recommended-hardware',
+          label: 'Προτεινόμενο υλικό',
+        },
+        {
+          type: 'doc',
           id: 'get-started',
           label: 'Πρώτα βήματα',
         },
         {
           type: 'doc',
           id: 'network-settings',
-          label: 'Ρυθμίσεις δικτύου',
+          label: 'Preset και προφίλ',
         },
         {
           type: 'doc',
-          id: 'recommended-hardware',
-          label: 'Προτεινόμενο υλικό',
+          id: 'coverage-map',
+          label: 'Κατανομή preset',
         },
         {
           type: 'doc',
@@ -59,6 +64,11 @@ const sidebars: SidebarsConfig = {
       label: 'Κόμβοι',
       collapsed: false,
       items: [
+        {
+          type: 'doc',
+          id: 'roles',
+          label: 'Ρόλοι κόμβων',
+        },
         {
           type: 'doc',
           id: 'personal-node',
@@ -78,7 +88,7 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: 'Monitoring και βοήθεια',
+      label: 'Δίκτυο της κοινότητας',
       collapsed: false,
       items: [
         {
@@ -93,16 +103,6 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: 'doc',
-          id: 'coverage-map',
-          label: 'Κατανομή preset',
-        },
-        {
-          type: 'doc',
-          id: 'faq',
-          label: 'Συχνές ερωτήσεις',
-        },
-        {
-          type: 'doc',
           id: 'backbone',
           label: 'Backbone κόμβοι',
         },
@@ -110,6 +110,23 @@ const sidebars: SidebarsConfig = {
           type: 'link',
           label: 'Κατάσταση backbone κόμβων της κοινότητας',
           href: '/status',
+        },
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Βοήθεια',
+      collapsed: false,
+      items: [
+        {
+          type: 'doc',
+          id: 'troubleshooting',
+          label: 'Αν κάτι δεν δουλεύει',
+        },
+        {
+          type: 'doc',
+          id: 'faq',
+          label: 'Συχνές ερωτήσεις',
         },
       ],
     },

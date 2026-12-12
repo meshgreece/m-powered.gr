@@ -34,7 +34,7 @@ function card(
 describe('buildCategoryIndex', () => {
   it('maps guides to their sidebar category', () => {
     expect(categories.docs.get('configuration-generator')).toBe('Ξεκίνα');
-    expect(categories.docs.get('faq')).toBe('Monitoring και βοήθεια');
+    expect(categories.docs.get('faq')).toBe('Βοήθεια');
   });
 
   it('reads shorthand string items as doc ids', () => {

@@ -30,7 +30,7 @@ describe('contentTitleOf', () => {
 
 describe('OG_CATEGORIES', () => {
   it('indexes both sidebars', () => {
-    expect(OG_CATEGORIES.docs.get('faq')).toBe('Monitoring και βοήθεια');
+    expect(OG_CATEGORIES.docs.get('faq')).toBe('Βοήθεια');
     expect(OG_CATEGORIES.community.get('nodes/junction-box-node')).toBe(
       'Κόμβοι',
     );

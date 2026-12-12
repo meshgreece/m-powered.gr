@@ -169,7 +169,11 @@ const config: Config = {
               to: '/docs/get-started',
             },
             {
-              label: 'Ρυθμίσεις δικτύου',
+              label: 'Τι είναι το Meshtastic',
+              to: '/docs/what-is-meshtastic',
+            },
+            {
+              label: 'Preset και προφίλ',
               to: '/docs/network-settings',
             },
             {

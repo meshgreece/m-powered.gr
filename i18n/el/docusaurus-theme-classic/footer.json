@@ -35,12 +35,16 @@
     "message": "Το m-powered.gr είναι ανεξάρτητος ιστότοπος κοινότητας. Δεν ανήκει στο έργο Meshtastic και δεν έχει επίσημη έγκριση ή χορηγία από αυτό.<br />© 2026 m-powered.gr. Δημιουργήθηκε με Docusaurus.",
     "description": "The footer copyright"
   },
-  "link.item.label.Ρυθμίσεις δικτύου": {
-    "message": "Ρυθμίσεις δικτύου",
-    "description": "The label of footer link with label=Ρυθμίσεις δικτύου linking to /docs/network-settings"
-  },
   "link.item.label.Σταθεροί κόμβοι": {
     "message": "Σταθεροί κόμβοι",
     "description": "The label of footer link with label=Σταθεροί κόμβοι linking to /docs/fixed-nodes"
+  },
+  "link.item.label.Preset και προφίλ": {
+    "message": "Preset και προφίλ",
+    "description": "The label of footer link with label=Preset και προφίλ linking to /docs/network-settings"
+  },
+  "link.item.label.Τι είναι το Meshtastic": {
+    "message": "Τι είναι το Meshtastic",
+    "description": "The label of footer link with label=Τι είναι το Meshtastic linking to /docs/what-is-meshtastic"
   }
 }

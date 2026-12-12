@@ -272,9 +272,8 @@ export default function MeshtasticConfigGenerator() {
                 <strong>Έλεγξε και τον ρόλο του κόμβου</strong>
                 <span>
                   {' '}
-                  Διάβασε τις{' '}
-                  <Link to="/docs/network-settings">ρυθμίσεις δικτύου</Link>.
-                  Για καθημερινή χρήση, επίλεξε <code>CLIENT</code> και{' '}
+                  Διάβασε τους <Link to="/docs/roles">ρόλους κόμβων</Link>. Για
+                  καθημερινή χρήση, επίλεξε <code>CLIENT</code> και{' '}
                   <code>CLIENT_MUTE</code> μόνο για πρόσθετη προσωπική συσκευή.
                   Για <code>ROUTER</code> ή <code>ROUTER_LATE</code>,
                   συνεννοήσου πρώτα με την κοινότητα.

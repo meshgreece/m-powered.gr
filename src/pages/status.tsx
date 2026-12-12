@@ -862,8 +862,8 @@ function StatusHeader({
           >
             Meshview
           </a>
-          {isLoading ? '…' : '.'} Η καταχώριση ενός πακέτου δεν επιβεβαιώνει
-          παράδοση σε άλλον κόμβο. Δες{' '}
+          {isLoading ? '…' : '.'} Η καταχώριση ενός πακέτου δεν επιβεβαιώνει την
+          παράδοσή του σε άλλον κόμβο. Δες{' '}
           <Link
             className={styles.pageSubtitleLink}
             to="/docs/backbone#η-σελίδα-κατάστασης"
