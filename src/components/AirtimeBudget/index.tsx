@@ -4,7 +4,6 @@ import {
   MetricTile,
   SegmentedControl,
   StepCaption,
-  Takeaway,
   WidgetFrame,
   formatNumber,
 } from '@site/src/components/teaching';
@@ -26,12 +25,6 @@ import type {
   TelemetryOption,
 } from './budget';
 import styles from './styles.module.css';
-
-const NOTE =
-  'Υπολογισμός, όχι προσομοίωση. Όλοι οι κόμβοι γύρω σου έχουν τις ίδιες ρυθμίσεις και κάθε πακέτο ακούγεται τρεις φορές: στην αρχική εκπομπή και σε δύο αναμεταδόσεις. Στο firmware 2.8 η κοινοποίηση θέσης είναι απενεργοποιημένη από προεπιλογή στα κανάλια με το δημόσιο κλειδί και οι εκπομπές telemetry στο mesh είναι απενεργοποιημένες, ενώ με πάνω από 40 κόμβους οι περιοδικές εκπομπές θέσης και telemetry αραιώνουν αυτόματα. Όταν η χρήση του καναλιού ξεπερνά το 25%, οι κόμβοι παραλείπουν εκπομπές θέσης και telemetry και, όταν η χρήση ξεπερνά το 40%, παραλείπουν και τις εκπομπές NodeInfo. Σύμφωνα με το firmware 2.8.2.';
-
-const TAKEAWAY =
-  'ό,τι ενεργοποιείς το στέλνουν και οι γείτονές σου, και οι αναμεταδόσεις το πολλαπλασιάζουν. Ενεργοποίησε μόνο ό,τι χρειάζεσαι.';
 
 const POSITION_OPTIONS: {value: PositionOption; label: string}[] = [
   {value: 'off', label: 'Ανενεργή'},
@@ -76,7 +69,7 @@ export default function AirtimeBudget() {
   };
 
   return (
-    <WidgetFrame title="Ένα λεπτό στο κανάλι" note={NOTE}>
+    <WidgetFrame title="Ένα λεπτό στο κανάλι">
       <div className={styles.controls}>
         <SegmentedControl
           legend="Θέση"
@@ -168,7 +161,6 @@ export default function AirtimeBudget() {
         ))}
       </div>
       <StepCaption>{budgetCaption(input, budget)}</StepCaption>
-      <Takeaway>{TAKEAWAY}</Takeaway>
     </WidgetFrame>
   );
 }

@@ -9,7 +9,6 @@ import {
   StateLegend,
   StepCaption,
   StepDots,
-  Takeaway,
   WidgetFrame,
   formatOneDecimal,
   type NodeTokenState,
@@ -21,13 +20,7 @@ import {
 import {useReducedMotion} from '@site/src/lib/useReducedMotion';
 import {useStepPlayer} from '@site/src/lib/useStepPlayer';
 
-import {
-  ROLES,
-  ROLE_LINKS,
-  relayOutcome,
-  roleSteps,
-  roleTakeaway,
-} from './roles';
+import {ROLES, ROLE_LINKS, relayOutcome, roleSteps} from './roles';
 import type {
   RelayOutcome,
   RelayWindow,
@@ -344,7 +337,6 @@ export default function RoleRelay() {
           bar={{fraction: transmissions / 4}}
         />
       </div>
-      {done && <Takeaway>{roleTakeaway()}</Takeaway>}
     </WidgetFrame>
   );
 }

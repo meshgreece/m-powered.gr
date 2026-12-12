@@ -390,13 +390,7 @@ export default function MeshtasticConfigGenerator() {
               id="configuration-position-recommendations"
             >
               Πρόταση: <strong>14</strong> (≈1,5 km) για προσωπικό ή φορητό
-              κόμβο και <strong>15</strong> (≈729 m) για σταθερό. Σύμφωνα με την{' '}
-              <a href="https://meshtastic.org/docs/configuration/radio/channels/#position-precision">
-                τεκμηρίωση του firmware 2.8
-              </a>
-              , τα κανάλια με δημόσια γνωστό κλειδί, όπως αυτά των προφίλ μας,
-              περιορίζονται σε 15 bits. Μεγαλύτερες τιμές παραμένουν διαθέσιμες
-              για συμβατότητα με παλαιότερο firmware.
+              κόμβο και <strong>15</strong> (≈729 m) για σταθερό.
             </p>
             {showPrivacyWarning && (
               <div

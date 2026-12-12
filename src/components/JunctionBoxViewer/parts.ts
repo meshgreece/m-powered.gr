@@ -87,39 +87,33 @@ export interface PartLabel {
   n: 1 | 2 | 3 | 4 | 5 | 6;
   /** Point on the base plate, in its STL frame (mm). */
   anchor: readonly [number, number, number];
-  text: string;
 }
 
-/** In the order the page text walks the base: the battery bay, the side strip from its USB-C end, then the wall. */
+/** In the order the page text walks the base: the battery bay, the side strip from its USB-C end, then the wall.
+ * The page explains each number in «Πώς δένει»; the viewer shows only the numbers. */
 export const LABELS: readonly PartLabel[] = [
   {
     n: 1,
     anchor: [9, -6, -5],
-    text: 'Θήκη για 4 μπαταρίες 18650 σε παράλληλη σύνδεση, με ελατήρια επαφής στις δύο άκρες.',
   },
   {
     n: 2,
     anchor: [-40, -17, -4.5],
-    text: 'Το καπάκι USB-C βιδώνεται στις δύο κολόνες πάνω από την υποδοχή USB-C και τη συγκρατεί στην εσοχή της.',
   },
   {
     n: 3,
     anchor: [-40.5, 8.5, -9],
-    text: 'Υποδοχή για το XIAO nRF52840 και τη μονάδα LoRa Wio-SX1262 σε στοίβα.',
   },
   {
     n: 4,
     anchor: [-40, 28.5, -10.5],
-    text: 'Σχισμή για τον διακόπτη τροφοδοσίας SS12D00.',
   },
   {
     n: 5,
     anchor: [-20, 35.5, 1],
-    text: 'Ο φορτιστής CN3791 μπαίνει στη σχισμή στην εξωτερική πλευρά του ψηλού τοίχου.',
   },
   {
     n: 6,
     anchor: [-5.59, 40.5, 1],
-    text: 'Η μπάρα φορτιστή βιδώνεται όρθια στις δύο κολόνες του ψηλού τοίχου και συγκρατεί τον CN3791 στη σχισμή.',
   },
 ];

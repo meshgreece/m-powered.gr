@@ -37,7 +37,7 @@ function colorsFor(mode: 'light' | 'dark'): Record<PartId, string> {
 
 function canvasLabel(id: ViewId): string {
   const label = VIEWS.find((v) => v.id === id)?.label ?? '';
-  return `Τρισδιάστατη προβολή: ${label}. Κάτω από το μοντέλο θα βρεις έξι αριθμημένες επεξηγήσεις.`;
+  return `Τρισδιάστατη προβολή: ${label}. Οι αριθμοί αντιστοιχούν στις επεξηγήσεις της ενότητας «Πώς δένει» παρακάτω.`;
 }
 
 type Status = 'loading' | 'ready' | 'failed';
@@ -182,11 +182,6 @@ export default function JunctionBoxViewer() {
           <span className={styles.hintFine}>{HINT_FINE}</span>
         </p>
       )}
-      <ol className={styles.labels}>
-        {LABELS.map((label) => (
-          <li key={label.n}>{label.text}</li>
-        ))}
-      </ol>
     </WidgetFrame>
   );
 }

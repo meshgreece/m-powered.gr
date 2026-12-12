@@ -57,9 +57,6 @@ const MAP_LABELS: Record<Scenario['id'], string> = {
   hidden: 'Οι X, M και Y. Ένας λόφος ανάμεσα στους X και Y.',
 };
 
-const SUMMARY =
-  'Όταν οι κόμβοι ακούν ο ένας τον άλλον, περιμένουν τη σειρά τους. Όταν δεν ακούν ο ένας τον άλλον, μπορεί να εκπέμψουν ταυτόχρονα, και ο κόμβος ανάμεσά τους χάνει και τα δύο μηνύματα.';
-
 const BAR_CLASS: Record<BarKind, string> = {
   tx: styles.barTx,
   rx: styles.barRx,
@@ -256,7 +253,7 @@ export default function ChannelCollisions() {
   const linkKind = (id: Sender) => (states[id] === 'tx' ? 'active' : 'strong');
 
   return (
-    <WidgetFrame note={SUMMARY}>
+    <WidgetFrame>
       <SegmentedControl
         legend="Σενάριο"
         options={scenarioOptions}

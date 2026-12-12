@@ -45,9 +45,6 @@ const LEGEND: NodeTokenState[] = [
   'silenced',
 ];
 
-const NOTE =
-  'Κάθε κόμβος που ακούει το μήνυμα για πρώτη φορά περιμένει λίγο. Ο πιο μακρινός επαναλαμβάνει πρώτος και όσοι τον ακούσουν σωπαίνουν. Το hop limit ορίζει πόσες επαναλήψεις επιτρέπονται.';
-
 const DIAGRAM_LABEL =
   'Δίκτυο οκτώ κόμβων, A έως H, που επαναλαμβάνουν ένα μήνυμα';
 
@@ -168,7 +165,7 @@ export default function FloodingStepper() {
   const wasted = done && floodOutcome(steps) === 'wasted';
 
   return (
-    <WidgetFrame title="Πώς απλώνεται ένα μήνυμα" note={NOTE}>
+    <WidgetFrame title="Πώς απλώνεται ένα μήνυμα">
       <SegmentedControl
         legend="Hop limit"
         options={hopOptions}

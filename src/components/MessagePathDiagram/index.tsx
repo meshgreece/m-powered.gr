@@ -348,7 +348,7 @@ export default function MessagePathDiagram() {
   const {activeLink, caption} = PATH_STEPS[step];
 
   return (
-    <WidgetFrame note="Το μήνυμα πηγαίνει από το κινητό στον κόμβο σου μέσω Bluetooth, μετά από κόμβο σε κόμβο με LoRa, και τέλος στο κινητό του παραλήπτη, χωρίς internet.">
+    <WidgetFrame>
       <WideDiagram activeLink={activeLink} delivered={done} />
       <NarrowDiagram activeLink={activeLink} delivered={done} />
       <PlayControls

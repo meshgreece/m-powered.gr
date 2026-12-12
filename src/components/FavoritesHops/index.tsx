@@ -5,7 +5,6 @@ import {
   PlayControls,
   StepCaption,
   StepDots,
-  Takeaway,
   WidgetFrame,
   type NodeTokenState,
 } from '@site/src/components/teaching';
@@ -24,12 +23,6 @@ import type {Lane} from './favorites';
 import styles from './styles.module.css';
 
 const STEP_MS = 1600;
-
-const NOTE =
-  'Ένας ROUTER, ROUTER_LATE ή CLIENT_BASE δεν μειώνει το hop limit όταν ακούει το πακέτο από ROUTER, ROUTER_LATE ή CLIENT_BASE που έχει στα Favorites του. Το πρώτο hop μετράει πάντα. Σύμφωνα με το firmware 2.8.2.';
-
-const TAKEAWAY =
-  'σε κάθε backbone router, βάλε στα Favorites τους γειτονικούς router της διαδρομής. Έτσι το backbone δεν μειώνει το hop limit των μηνυμάτων.';
 
 const LANE_TITLES = [
   'Χωρίς Favorites',
@@ -195,7 +188,7 @@ export default function FavoritesHops() {
   );
 
   return (
-    <WidgetFrame title="Favorites ανάμεσα σε router" note={NOTE}>
+    <WidgetFrame title="Favorites ανάμεσα σε router">
       <div className={styles.lanes}>
         {LANES.map((lane, k) => (
           <div key={LANE_TITLES[k]} className={styles.lane}>
@@ -228,7 +221,6 @@ export default function FavoritesHops() {
         <StepDots step={step} count={CHAIN_STEP_COUNT} />
       </PlayControls>
       <StepCaption number={step + 1}>{chainCaption(step)}</StepCaption>
-      {done && <Takeaway>{TAKEAWAY}</Takeaway>}
     </WidgetFrame>
   );
 }

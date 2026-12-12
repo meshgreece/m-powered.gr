@@ -57,7 +57,7 @@ export default function AirtimeExplorer() {
   const budget = linkBudgetDb(setting);
 
   return (
-    <WidgetFrame note="Για να επικοινωνήσουν, όλοι οι κόμβοι πρέπει να έχουν τις ίδιες ρυθμίσεις. Οι συνδυασμοί εδώ είναι παραδείγματα. Μην τους εφαρμόσεις στη συσκευή σου.">
+    <WidgetFrame>
       <div className={styles.settings}>
         <SegmentedControl
           legend="Spreading factor (SF)"

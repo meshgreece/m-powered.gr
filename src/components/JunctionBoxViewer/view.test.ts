@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs';
+
 import {describe, expect, it} from 'vitest';
 import {FITS, LABELS, PRINT_PARTS, VIEWS} from './parts';
 import {fitDistance, ndcToPixels, rotatedSize} from './view';
@@ -58,6 +60,21 @@ describe('VIEWS', () => {
 describe('LABELS', () => {
   it('are numbered 1 to 6 in order', () => {
     expect(LABELS.map((l) => l.n)).toEqual([1, 2, 3, 4, 5, 6]);
+  });
+  it('carry only a number and a position; the page explains each part', () => {
+    for (const label of LABELS) {
+      expect(Object.keys(label).sort()).toEqual(['anchor', 'n']);
+    }
+  });
+  it('each number is explained on the community page', () => {
+    const page = readFileSync(
+      new URL(
+        '../../../community/nodes/junction-box-node.mdx',
+        import.meta.url,
+      ),
+      'utf8',
+    );
+    for (const {n} of LABELS) expect(page).toContain(`(${n})`);
   });
   it('walk the side strip from the USB-C end to the switch, then the tall wall', () => {
     const [cap, xiao, sw, charger, bar] = LABELS.slice(1).map((l) => l.anchor);

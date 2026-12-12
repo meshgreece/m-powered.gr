@@ -154,7 +154,3 @@ export function roleSteps(role: Role, sIsFavorite: boolean): RoleStep[] {
   });
   return steps;
 }
-
-export function roleTakeaway(): string {
-  return 'ο ρόλος αλλάζει πότε και αν ο κόμβος επαναλαμβάνει, όχι πόσο καλός είναι. Οι ρόλοι υποδομής επιλέγονται σε συνεννόηση με την κοινότητα.';
-}

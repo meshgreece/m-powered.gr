@@ -4,7 +4,6 @@ import {
   ROLES,
   relayOutcome,
   roleSteps,
-  roleTakeaway,
   type Role,
   type RoleNodeId,
 } from './roles';
@@ -95,6 +94,4 @@ describe('role relay scenario', () => {
         'ο φορητός κόμβος σου',
       ));
   });
-
-  it('takeaway', () => expect(roleTakeaway()).toContain('Οι ρόλοι υποδομής'));
 });

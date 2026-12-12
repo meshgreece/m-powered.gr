@@ -5,7 +5,6 @@ import {
   MetricTile,
   SegmentedControl,
   StepCaption,
-  Takeaway,
   WidgetFrame,
 } from '@site/src/components/teaching';
 import {
@@ -70,10 +69,7 @@ export default function TerrainProfile() {
   const cost = obstacleCost(result);
 
   return (
-    <WidgetFrame
-      title="Ύψος, απόσταση και εμπόδια"
-      note="Απλοποιημένο μοντέλο σε ανοιχτό έδαφος. Δέντρα, κτίρια και το πραγματικό ανάγλυφο προσθέτουν κι άλλες απώλειες."
-    >
+    <WidgetFrame title="Ύψος, απόσταση και εμπόδια">
       <div className={styles.chipRow}>
         <span className={clsx(styles.chip, styles[status])}>
           {PATH_STATUS_LABELS[status]}
@@ -194,11 +190,6 @@ export default function TerrainProfile() {
         </MetricTile>
       </div>
       <StepCaption>{terrainCaption(input, result)}</StepCaption>
-      <Takeaway>
-        η ζώνη Fresnel μεγαλώνει με την απόσταση. Σε μακρινές ζεύξεις χρειάζεται
-        περισσότερο ύψος για να μείνει κατά το μεγαλύτερο μέρος ελεύθερη, ακόμη
-        κι όταν δεν υπάρχει λόφος.
-      </Takeaway>
     </WidgetFrame>
   );
 }
