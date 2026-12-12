@@ -10,21 +10,21 @@ const quickStartSteps = [
   {
     title: 'Φόρτωσε το firmware',
     description:
-      'Σύνδεσε τη συσκευή με USB και φόρτωσε το επίσημο firmware από τον Meshtastic Web Flasher.',
+      'Ακολούθησε τις επίσημες οδηγίες για το μοντέλο σου. Όπου υποστηρίζεται, φόρτωσε το firmware μέσω USB από τον Meshtastic Web Flasher.',
     to: 'https://flash.meshtastic.org/',
     label: 'Άνοιξε τον Meshtastic Web Flasher',
   },
   {
     title: 'Διάλεξε το preset',
     description:
-      'Δες ποιο preset χρησιμοποιεί το mesh της περιοχής σου και εφάρμοσε το αντίστοιχο προφίλ. Στις περισσότερες περιπτώσεις, επίλεξε CLIENT ή CLIENT_MUTE.',
+      'Δες ποιο preset χρησιμοποιεί το mesh της περιοχής σου και εφάρμοσε το αντίστοιχο προφίλ. Για καθημερινή χρήση, επίλεξε τον ρόλο CLIENT.',
     to: '/docs/network-settings#ποιο-preset-να-επιλέξεις',
     label: 'Δες ποιο preset να επιλέξεις',
   },
   {
     title: 'Στείλε ένα «γεια»',
     description:
-      'Γράψε ένα «γεια» στο κύριο κανάλι και στείλε το πρώτο σου μήνυμα.',
+      'Συνεννοήσου με κάποιο μέλος, στείλε ένα «γεια» στο κύριο κανάλι και ζήτησε απάντηση.',
     to: '/docs/get-started#δοκίμασέ-το',
     label: 'Δες πώς γίνεται η δοκιμή',
   },

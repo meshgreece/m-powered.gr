@@ -274,9 +274,10 @@ export default function MeshtasticConfigGenerator() {
                   {' '}
                   Διάβασε τις{' '}
                   <Link to="/docs/network-settings">ρυθμίσεις δικτύου</Link>.
-                  Στις περισσότερες περιπτώσεις, επίλεξε <code>CLIENT</code> ή{' '}
-                  <code>CLIENT_MUTE</code>. Για <code>ROUTER</code> ή{' '}
-                  <code>ROUTER_LATE</code>, συνεννοήσου πρώτα με την κοινότητα.
+                  Για καθημερινή χρήση, επίλεξε <code>CLIENT</code> και{' '}
+                  <code>CLIENT_MUTE</code> μόνο για πρόσθετη προσωπική συσκευή.
+                  Για <code>ROUTER</code> ή <code>ROUTER_LATE</code>,
+                  συνεννοήσου πρώτα με την κοινότητα.
                 </span>
               </div>
             )}
@@ -350,8 +351,8 @@ export default function MeshtasticConfigGenerator() {
               {selection.hopLimit === 3
                 ? 'Η προεπιλογή του Meshtastic.'
                 : selection.hopLimit === 4
-                  ? 'Η αρχική επιλογή της γεννήτριας. Περισσότερα hops επιτρέπουν περισσότερες αναμεταδόσεις.'
-                  : 'Χρησιμοποίησέ το μόνο όπου χρειάζεται, γιατί αυξάνει τον φόρτο του mesh.'}
+                  ? 'Η αρχική επιλογή της γεννήτριας, γιατί κάποιες διαδρομές του δικτύου χρειάζονται 4 hops.'
+                  : 'Χρησιμοποίησέ το μόνο όπου η διαδρομή το χρειάζεται. Δεν φτάνει πιο μακριά από μια ζεύξη που δεν λειτουργεί και αυξάνει τον φόρτο του mesh.'}
             </p>
           </div>
 
