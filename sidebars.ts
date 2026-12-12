@@ -102,6 +102,11 @@ const sidebars: SidebarsConfig = {
           label: 'Συχνές ερωτήσεις',
         },
         {
+          type: 'doc',
+          id: 'backbone',
+          label: 'Backbone κόμβοι',
+        },
+        {
           type: 'link',
           label: 'Κατάσταση backbone κόμβων της κοινότητας',
           href: '/status',

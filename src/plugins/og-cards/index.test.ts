@@ -11,7 +11,7 @@ const siteDir = resolve(__dirname, '../../..');
 describe('collectCards', () => {
   it('finds every guide, community page and blog post plus /status', async () => {
     const cards = await collectCards(siteDir);
-    expect(cards).toHaveLength(14 + 3 + 9 + 1);
+    expect(cards).toHaveLength(15 + 3 + 9 + 1);
     expect(new Set(cards.map((card) => card.url)).size).toBe(cards.length);
     expect(cards.map((card) => card.source)).toContain(
       'community/nodes/junction-box-node.mdx',

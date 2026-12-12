@@ -862,18 +862,15 @@ function StatusHeader({
           >
             Meshview
           </a>
-          {isLoading ? '…' : '.'} Τα στοιχεία δραστηριότητας για τους backbone
-          κόμβους της κοινοτικής λίστας προέρχονται από πακέτα που έφτασαν μέσω
-          MQTT. Η καταχώριση ενός πακέτου δεν επιβεβαιώνει παράδοση σε άλλον
-          κόμβο. Για να ερμηνεύσεις τα δεδομένα, δες τα{' '}
-          <Link className={styles.pageSubtitleLink} to="/docs/community-tools">
-            εργαλεία κοινότητας
-          </Link>{' '}
-          και τον οδηγό για{' '}
-          <Link className={styles.pageSubtitleLink} to="/docs/fixed-nodes">
-            σταθερούς κόμβους
+          {isLoading ? '…' : '.'} Η καταχώριση ενός πακέτου δεν επιβεβαιώνει
+          παράδοση σε άλλον κόμβο. Δες{' '}
+          <Link
+            className={styles.pageSubtitleLink}
+            to="/docs/backbone#η-σελίδα-κατάστασης"
+          >
+            πώς διαβάζεις αυτή τη σελίδα
           </Link>
-          . Η ένδειξη preset βασίζεται στο καταγεγραμμένο όνομα καναλιού.
+          .
         </p>
       </div>
       <div className={styles.refreshCard}>

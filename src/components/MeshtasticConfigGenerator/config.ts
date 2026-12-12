@@ -86,7 +86,7 @@ export const ADDITIONAL_CHANNEL_DESCRIPTIONS: Record<
   AdditionalChannelId,
   string
 > = {
-  Test: 'σύντομες δοκιμές, έπειτα από συνεννόηση, στο ίδιο airtime με το κύριο κανάλι',
+  Test: 'σύντομες δοκιμές έπειτα από συνεννόηση (κοινό airtime με το κύριο κανάλι)',
   Bots: 'αυτοματισμοί και bots της κοινότητας',
 };
 
