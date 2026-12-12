@@ -21,7 +21,9 @@ import {
 export const DEFAULT_PROFILE: ProfileId = 'LongFast';
 export const DEFAULT_HOP_LIMIT: HopLimit = 4;
 export const DEFAULT_POSITION_PRECISION: PositionPrecision = 14;
-export const POSITION_PRIVACY_WARNING_THRESHOLD = 17;
+// Above the 15-bit cap firmware 2.8 applies on public-key channels, so finer
+// values only take effect on 2.7 or private channels: warn from 16.
+export const POSITION_PRIVACY_WARNING_THRESHOLD = 16;
 export const DEFAULT_FIRMWARE: FirmwareVersion = '2.8';
 
 const DEFAULT_ADDITIONAL_FLAGS = {

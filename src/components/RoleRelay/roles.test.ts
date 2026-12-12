@@ -12,7 +12,7 @@ const cases: [Role, boolean, RoleNodeId[], {T: boolean; M: boolean}][] = [
   ['CLIENT', false, ['S', 'N'], {T: true, M: false}],
   ['CLIENT_MUTE', false, ['S', 'N'], {T: true, M: false}],
   ['CLIENT_BASE', false, ['S', 'N'], {T: true, M: false}],
-  ['CLIENT_BASE', true, ['S', 'N', 'Y'], {T: true, M: true}],
+  ['CLIENT_BASE', true, ['S', 'Y'], {T: false, M: true}],
   ['ROUTER', false, ['S', 'Y'], {T: false, M: true}],
   ['ROUTER_LATE', false, ['S', 'N', 'Y'], {T: true, M: true}],
 ];
@@ -33,15 +33,15 @@ describe('role relay scenario', () => {
     expect(out.cancelled).toEqual(['N']);
     expect(out.window.Y).toBe('router');
   });
-  it('ROUTER_LATE and favorite CLIENT_BASE use the late window and never cancel', () => {
-    for (const [r, f] of [
-      ['ROUTER_LATE', false],
-      ['CLIENT_BASE', true],
-    ] as const) {
-      const out = relayOutcome(r, f);
-      expect(out.window.Y).toBe('late');
-      expect(out.cancelled).toEqual([]);
-    }
+  it('ROUTER_LATE uses the late window and never cancels', () => {
+    const out = relayOutcome('ROUTER_LATE', false);
+    expect(out.window.Y).toBe('late');
+    expect(out.cancelled).toEqual([]);
+  });
+  it('favorite CLIENT_BASE hears S directly, so it relays early like a ROUTER (2.8.3)', () => {
+    const out = relayOutcome('CLIENT_BASE', true);
+    expect(out.window.Y).toBe('router');
+    expect(out.cancelled).toEqual(['N']);
   });
   it('the favorite toggle only matters for CLIENT_BASE', () => {
     for (const r of ROLES) {

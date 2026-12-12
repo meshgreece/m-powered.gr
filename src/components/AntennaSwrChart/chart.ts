@@ -11,7 +11,7 @@ export interface AntennaCurve {
 
 export const COMMUNITY_BAND = {startMHz: 869.4, endMHz: 869.65} as const;
 
-/** The community's two presets and their centre frequencies (firmware 2.8.2), lowest first. */
+/** The community's two presets and their centre frequencies (firmware 2.8.3), lowest first. */
 export const COMMUNITY_PRESETS = [
   {name: 'NarrowSlow', mhz: 869.442},
   {name: 'LongFast', mhz: 869.525},

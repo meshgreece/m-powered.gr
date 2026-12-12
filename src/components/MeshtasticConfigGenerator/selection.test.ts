@@ -119,9 +119,9 @@ describe('configuration generator URL selection', () => {
     },
   );
 
-  it('warns for 182 meters or more precise selections', () => {
-    expect(hasPositionPrivacyWarning(16)).toBe(false);
-    expect(hasPositionPrivacyWarning(17)).toBe(true);
+  it('warns above the 15-bit public-channel cap (16 = 364 m and finer)', () => {
+    expect(hasPositionPrivacyWarning(15)).toBe(false);
+    expect(hasPositionPrivacyWarning(16)).toBe(true);
     expect(hasPositionPrivacyWarning(32)).toBe(true);
   });
 });

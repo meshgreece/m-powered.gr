@@ -40,8 +40,10 @@ export interface RoleStep {
   caption: string;
 }
 
-// Firmware 2.8.2: shouldRebroadcastEarlyLikeRouter (only ROUTER is early),
-// roleAllowsCancelingDupe / perhapsCancelDupe, isRebroadcaster.
+// Firmware 2.8.3: shouldRebroadcastEarlyLikeRouter (ROUTER, and CLIENT_BASE for a
+// favorite's packet heard straight from it), roleAllowsCancelingDupe /
+// perhapsCancelDupe, isRebroadcaster. S sends position (one duplicate cancels;
+// RepeatScalingModule only raises that for text). S is the only favorite.
 // N is a CLIENT farther from S, so it always relays in the client window.
 export function relayOutcome(role: Role, sIsFavorite: boolean): RelayOutcome {
   const favoriteBase = role === 'CLIENT_BASE' && sIsFavorite;
@@ -50,11 +52,11 @@ export function relayOutcome(role: Role, sIsFavorite: boolean): RelayOutcome {
   let neverRelays: RoleNodeId[] = [];
   let windowY: RelayWindow | undefined;
 
-  if (role === 'ROUTER') {
+  if (role === 'ROUTER' || favoriteBase) {
     order = ['S', 'Y'];
     cancelled = ['N'];
     windowY = 'router';
-  } else if (role === 'ROUTER_LATE' || favoriteBase) {
+  } else if (role === 'ROUTER_LATE') {
     order = ['S', 'N', 'Y'];
     windowY = 'late';
   } else if (role === 'CLIENT_MUTE') {
@@ -85,7 +87,7 @@ function finalCaption(role: Role, sIsFavorite: boolean): string {
       return 'Ως CLIENT_MUTE δεν επαναλαμβάνεις πακέτα άλλων κόμβων. Ο T το λαμβάνει μέσω του N, ενώ ο M δεν το λαμβάνει. Αν ο N δεν ήταν εκεί, κανείς δεν θα το είχε αναμεταδώσει.';
     case 'CLIENT_BASE':
       return sIsFavorite
-        ? 'Ο S είναι ο φορητός κόμβος σου και βρίσκεται στα Favorites σου. Ως CLIENT_BASE δεν ακυρώνεις ποτέ την αναμετάδοση πακέτων του και περιμένεις μέχρι το late rebroadcast window και αναμεταδίδεις μετά τον N. Το λαμβάνουν και ο T και ο M, με μία εκπομπή παραπάνω.'
+        ? 'Ο S είναι ο φορητός κόμβος σου και βρίσκεται στα Favorites σου. Επειδή έχεις ρόλο CLIENT_BASE και τον ακούς απευθείας, αναμεταδίδεις αμέσως, όπως ένας ROUTER, και ο S ακούει γρήγορα την αναμετάδοση του πακέτου του. Ο N σε ακούει και σωπαίνει, οπότε ο M το λαμβάνει, ενώ ο T όχι.'
         : 'Ο S δεν είναι στα Favorites σου, οπότε ως CLIENT_BASE συμπεριφέρεσαι όπως ένας CLIENT: ακούς τον N να το επαναλαμβάνει και ακυρώνεις τη δική σου αναμετάδοση. Ο T το λαμβάνει, ο M όχι.';
     case 'ROUTER':
       return 'Ως ROUTER αναμεταδίδεις πρώτος. Σε καλή θέση για backbone, αυτό βοηθά. Εδώ ο N σε ακούει και σωπαίνει, οπότε ο T, που ακούει μόνο τον N, δεν το λαμβάνει.';
