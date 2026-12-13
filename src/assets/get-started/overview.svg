@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 282" role="img">
+  <title>Πώς φτάνει το μήνυμά σου: το κινητό συνδέεται με τον κόμβο σου μέσω Bluetooth, ο κόμβος εκπέμπει με LoRa σε κόμβους μελών και σε gateways, και ένα gateway στέλνει αντίγραφο μέσω MQTT στο Meshview.</title>
+  <!-- links -->
+  <line class="guide-link" x1="90" y1="66" x2="170" y2="66"/>
+  <text class="guide-link-label" x="130" y="57" text-anchor="middle">Bluetooth</text>
+  <line class="guide-link guide-link--radio" x1="258" y1="66" x2="338" y2="66"/>
+  <text class="guide-link-label" x="298" y="57" text-anchor="middle">LoRa</text>
+  <line class="guide-link guide-link--radio" x1="214" y1="122" x2="214" y2="176"/>
+  <text class="guide-link-label" x="223" y="154">LoRa</text>
+  <line class="guide-link" x1="170" y1="226" x2="90" y2="226"/>
+  <path class="guide-arrow" d="M90 226 l9 -5 v10 z"/>
+  <text class="guide-link-label" x="130" y="217" text-anchor="middle">MQTT</text>
+
+  <!-- phone -->
+  <rect class="guide-card" x="2" y="12" width="88" height="110" rx="10"/>
+  <rect class="guide-icon" x="36" y="26" width="20" height="34" rx="4"/>
+  <line class="guide-icon" x1="42" y1="54" x2="50" y2="54"/>
+  <text class="guide-label" x="46" y="88" text-anchor="middle">Το κινητό</text>
+  <text class="guide-label" x="46" y="106" text-anchor="middle">σου</text>
+
+  <!-- your node -->
+  <rect class="guide-card guide-card--you" x="170" y="12" width="88" height="110" rx="10"/>
+  <rect class="guide-icon guide-icon--you" x="198" y="38" width="30" height="20" rx="3"/>
+  <line class="guide-icon guide-icon--you" x1="224" y1="38" x2="224" y2="24"/>
+  <circle class="guide-dot guide-dot--you" cx="224" cy="23" r="2.5"/>
+  <text class="guide-label guide-label--strong" x="214" y="88" text-anchor="middle">Ο κόμβος</text>
+  <text class="guide-label guide-label--strong" x="214" y="106" text-anchor="middle">σου</text>
+
+  <!-- member node -->
+  <rect class="guide-card guide-card--member" x="338" y="12" width="88" height="110" rx="10"/>
+  <rect class="guide-icon guide-icon--member" x="366" y="38" width="30" height="20" rx="3"/>
+  <line class="guide-icon guide-icon--member" x1="392" y1="38" x2="392" y2="24"/>
+  <circle class="guide-dot guide-dot--member" cx="392" cy="23" r="2.5"/>
+  <text class="guide-label" x="382" y="88" text-anchor="middle">Κόμβος</text>
+  <text class="guide-label" x="382" y="106" text-anchor="middle">μέλους</text>
+
+  <!-- gateway -->
+  <rect class="guide-card" x="170" y="176" width="88" height="100" rx="10"/>
+  <rect class="guide-icon" x="198" y="200" width="30" height="20" rx="3"/>
+  <line class="guide-icon" x1="224" y1="200" x2="224" y2="188"/>
+  <circle class="guide-dot" cx="224" cy="187" r="2.5"/>
+  <path class="guide-icon" d="M204 210 h8 M204 214 h14"/>
+  <text class="guide-label" x="214" y="252" text-anchor="middle">Gateway</text>
+
+  <!-- meshview -->
+  <rect class="guide-card" x="2" y="176" width="88" height="100" rx="10"/>
+  <rect class="guide-icon" x="30" y="194" width="32" height="22" rx="2"/>
+  <line class="guide-icon" x1="46" y1="216" x2="46" y2="222"/>
+  <line class="guide-icon" x1="38" y1="223" x2="54" y2="223"/>
+  <polyline class="guide-icon" points="34,210 41,204 47,208 57,199"/>
+  <text class="guide-label" x="46" y="252" text-anchor="middle">Meshview</text>
+</svg>

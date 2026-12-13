@@ -1,0 +1,315 @@
+---
+sidebar_position: 1
+description: Στήσε τον πρώτο σου κόμβο με το Meshtastic app και το προφίλ LongFast ή NarrowSlow που ταιριάζει στο τοπικό mesh.
+---
+
+# Πρώτα βήματα στο δίκτυο της κοινότητας
+
+Ο οδηγός καλύπτει τα βήματα από το άνοιγμα του κουτιού μέχρι το πρώτο μήνυμα που φτάνει σε άλλο μέλος της κοινότητας. Οι εικόνες δείχνουν το Meshtastic app στα αγγλικά, γιατί έτσι γράφουμε και τα ονόματα των ρυθμίσεων.
+
+<figure className="guide-figure guide-figure--long">
+  <Overview className="guide-diagram" role="img" />
+  <figcaption>Το κινητό συνδέεται μόνο με τον δικό σου κόμβο, μέσω Bluetooth. Ο κόμβος εκπέμπει με LoRa στους κόμβους που τον ακούν. Αν κάποιο gateway ακούσει το μήνυμα, στέλνει αντίγραφο μέσω MQTT στο Meshview. Το Meshview δείχνει ότι το μήνυμα έφτασε σε κάποιο gateway, όχι ότι το παρέλαβε ο κόμβος του μέλους.</figcaption>
+</figure>
+
+## Τι χρειάζεσαι
+
+- Μια συσκευή Meshtastic για 868 MHz με την κεραία της. Δες το [προτεινόμενο υλικό](./recommended-hardware).
+- Το [Meshtastic app](https://meshtastic.org/docs/software/) σε Android ή iOS. Από υπολογιστή μπορείς να χρησιμοποιήσεις το [web client](https://client.meshtastic.org/), αλλά οι οθόνες του διαφέρουν από τις εικόνες.
+- Το [preset](./network-settings#ποιο-preset-να-επιλέξεις) του mesh στο οποίο θέλεις να συνδεθείς.
+
+## 1. Βάλε την κεραία {/* #βάλε-την-κεραία */}
+
+Βίδωσε την κεραία πριν ενεργοποιήσεις τη συσκευή. Αν ο πομπός εκπέμψει χωρίς κεραία, μπορεί να πάθει ζημιά.
+
+<figure className="guide-figure">
+  <img className="guide-photo" src={antenna} width="480" height="240" loading="lazy" alt="Τρισδιάστατη απεικόνιση: συσκευή Meshtastic με βιδωμένη κεραία." />
+  <figcaption>Η κεραία βιδώνεται πριν από την ενεργοποίηση της συσκευής.</figcaption>
+</figure>
+
+## 2. Φόρτωσε νέο firmware {/* #φόρτωσε-το-firmware */}
+
+Φόρτωσε νέο firmware ακόμη κι αν η συσκευή έχει προεγκατεστημένο το Meshtastic: το εργοστασιακό firmware είναι σχεδόν πάντα παλιό. Ακολούθησε τις [επίσημες οδηγίες εγκατάστασης](https://meshtastic.org/docs/getting-started/) για το μοντέλο σου ή, όπου υποστηρίζεται, χρησιμοποίησε τον [Meshtastic Web Flasher](https://flash.meshtastic.org/). Διάλεξε την πιο πρόσφατη έκδοση alpha 2.8, όπως προτείνει η [γεννήτρια προφίλ](./configuration-generator). Την έκδοση θα τη δεις στο επόμενο βήμα, στην οθόνη σύνδεσης της εφαρμογής.
+
+## 3. Σύνδεσε το κινητό {/* #σύνδεσε-το-κινητό */}
+
+Εγκατάστησε το Meshtastic app, άνοιξέ το και δώσε τις άδειες Bluetooth που ζητά.
+
+Στη λίστα Bluetooth η συσκευή εμφανίζεται με όνομα που αρχίζει με `Meshtastic_` και τελειώνει σε τέσσερις χαρακτήρες, π.χ. `Meshtastic_5283`. Οι τέσσερις χαρακτήρες είναι συνήθως οι τελευταίοι του node ID.
+
+Το PIN είναι ο κωδικός που δείχνει η οθόνη της συσκευής. Αν η συσκευή δεν έχει οθόνη, ο κωδικός είναι `123456`.
+
+<figure className="guide-figure">
+  <img className="guide-photo" src={pinScreen} width="480" height="320" loading="lazy" alt="Τρισδιάστατη απεικόνιση: η οθόνη μιας συσκευής Meshtastic δείχνει το PIN για τη σύνδεση Bluetooth." />
+  <figcaption>Το PIN που δείχνει η οθόνη της συσκευής κατά τη σύζευξη.</figcaption>
+</figure>
+
+Μετά τη σύνδεση ίσως ανοίξει ο οδηγός αρχικής ρύθμισης της εφαρμογής. Παράλειψέ τον: το προφίλ στο επόμενο βήμα ορίζει region και preset, και το όνομα το δίνεις στο βήμα 6. Μέχρι να οριστεί region, ο κόμβος δεν εκπέμπει ούτε λαμβάνει.
+
+<Tabs groupId="phone-os">
+<TabItem value="android" label="Android" default>
+
+Πάτα το `Meshtastic_xxxx` στη λίστα της εφαρμογής και γράψε το PIN στο παράθυρο σύζευξης του Android. Στον οδηγό «Set up your radio» πάτα «Not now». Η κάρτα «Set your region» στην οθόνη σύνδεσης φεύγει μόλις εφαρμόσεις το προφίλ.
+
+<figure className="guide-figure">
+  <div className="guide-pair">
+    <img className="guide-shot" src={pairListAndroid} width="300" height="76" loading="lazy" alt="Η συσκευή Meshtastic_5283 στη λίστα Bluetooth της εφαρμογής." />
+    <img className="guide-shot" src={pairPinAndroid} width="300" height="107" loading="lazy" alt="Το παράθυρο σύζευξης «Pair with Meshtastic_5283?» του Android με κενό πεδίο για το PIN." />
+  </div>
+  <figcaption>Η συσκευή στη λίστα της εφαρμογής και το παράθυρο σύζευξης του ίδιου του Android. Η υπόδειξη «Usually 0000 or 1234» είναι του Android και δεν ισχύει εδώ: γράψε το PIN της συσκευής σου.<br />Meshtastic app 2.8.5 για Android.</figcaption>
+</figure>
+
+</TabItem>
+<TabItem value="ios" label="iOS">
+
+Διάλεξε το `Meshtastic_xxxx` στη λίστα συσκευών της εφαρμογής και δώσε το PIN όταν σου το ζητήσει το iOS. Στον οδηγό «Set Up Your Radio» πάτα «Not Now».
+
+</TabItem>
+</Tabs>
+
+Μόλις γίνει η σύνδεση, η εφαρμογή δείχνει τον κόμβο και την έκδοση firmware του.
+
+Αν η σύνδεση αποτύχει μετά από επαναφορά ή αναβάθμιση της συσκευής, διάγραψε την παλιά σύζευξη από τις ρυθμίσεις Bluetooth του κινητού και δοκίμασε ξανά.
+
+## 4. Εφάρμοσε το προφίλ της κοινότητας {/* #εφάρμοσε-τις-ρυθμίσεις */}
+
+Άνοιξε τη [γεννήτρια προφίλ](./configuration-generator) και διάλεξε το preset του mesh και την έκδοση firmware της συσκευής σου: `2.8` για 2.8.1 ή νεότερο, `2.7` για 2.7. Από το κινητό πάτα «Άνοιγμα στο Meshtastic app»: η εφαρμογή ανοίγει την οθόνη εισαγωγής του προφίλ. Από υπολογιστή, σκάναρε το QR code της οθόνης με την κάμερα του κινητού ή με το Meshtastic app.
+
+<figure className="guide-figure">
+  <div className="guide-pair">
+    <div>
+      <div className="guide-pair-label">NarrowSlow</div>
+      <img className="guide-shot" src={generatorNs} width="304" height="405" loading="lazy" alt="Ο σύνδεσμος ρυθμίσεων της γεννήτριας για το NarrowSlow με firmware 2.8, με QR code που γράφει «Παράδειγμα»." />
+    </div>
+    <div>
+      <div className="guide-pair-label">LongFast</div>
+      <img className="guide-shot" src={generatorLf} width="304" height="405" loading="lazy" alt="Ο σύνδεσμος ρυθμίσεων της γεννήτριας για το LongFast με firmware 2.8, με QR code που γράφει «Παράδειγμα»." />
+    </div>
+  </div>
+  <figcaption>Η γεννήτρια προφίλ. Το QR code της εικόνας είναι παράδειγμα: σκάναρε αυτό της γεννήτριας.</figcaption>
+</figure>
+
+Όταν η εφαρμογή ανοίξει το προφίλ, άφησε επιλεγμένο το «Replace». Μην επιλέξεις «Add»: προσθέτει μόνο τα κανάλια και κρατά τις παλιές ρυθμίσεις LoRa, οπότε οι ρυθμίσεις του κόμβου δεν θα ταιριάζουν με το mesh. Το «Replace» αφαιρεί τα κανάλια που έχει ήδη ο κόμβος.
+
+Με το προφίλ, τα μηνύματα του καναλιού μπορούν να φτάσουν μέσω gateways στο monitoring, και η θέση σου κοινοποιείται με την [ακρίβεια που διάλεξες στη γεννήτρια](./configuration-generator#τι-περιλαμβάνει). Το κανάλι έχει δημόσια γνωστό κλειδί, οπότε ό,τι γράφεις εκεί μπορεί να το διαβάσει οποιοσδήποτε.
+
+Μόλις επιβεβαιώσεις, ο κόμβος μπορεί να αποσυνδεθεί για λίγο και να κάνει επανεκκίνηση. Περίμενε να ξανασυνδεθεί.
+
+Με το προφίλ NarrowSlow σε firmware 2.8 ίσως δεις το μήνυμα «Channel 0 'NarrowSlow' looks like preset 'NarrowSlow' but won't auto-resolve - clear the name to fix it.». Άφησε το όνομα όπως είναι: ο κόμβος επικοινωνεί κανονικά με το mesh. Το μήνυμα λέει μόνο ότι το όνομα του καναλιού έχει οριστεί ρητά και δεν θα αλλάξει αν αλλάξεις αργότερα preset.
+
+<Tabs groupId="phone-os">
+<TabItem value="android" label="Android" default>
+
+Η εφαρμογή ανοίγει το παράθυρο «Import channels». Πάτα «Replace channels». Στο ίδιο παράθυρο, οι γραμμές «Forwards this channel's messages to MQTT» και «Shares your approximate location» αφορούν το monitoring και τη θέση. Αν εμφανιστεί το παράθυρο «Client Notification» για το όνομα του καναλιού, πάτα «OK».
+
+<figure className="guide-figure">
+  <div className="guide-pair">
+    <div>
+      <div className="guide-pair-label">NarrowSlow</div>
+      <img className="guide-shot" src={importNsAndroid} width="300" height="635" loading="lazy" alt="Το παράθυρο «Import channels» με επιλεγμένο το «Replace», το κανάλι NarrowSlow, τις ρυθμίσεις LoRa που αλλάζουν και το κουμπί «Replace channels»." />
+    </div>
+    <div>
+      <div className="guide-pair-label">LongFast</div>
+      <img className="guide-shot" src={importLfAndroid} width="300" height="594" loading="lazy" alt="Το παράθυρο «Import channels» με επιλεγμένο το «Replace», το κανάλι LongFast, τις ρυθμίσεις LoRa που αλλάζουν και το κουμπί «Replace channels»." />
+    </div>
+  </div>
+  <figcaption>Άφησε επιλεγμένο το «Replace» και πάτα «Replace channels». Σε συσκευή με εργοστασιακές ρυθμίσεις, το προφίλ LongFast δεν αλλάζει το preset.<br />Meshtastic app 2.8.5 για Android.</figcaption>
+</figure>
+
+<figure className="guide-figure">
+  <img className="guide-shot" src={noticeAndroid} width="300" height="235" loading="lazy" alt="Το παράθυρο «Client Notification» με το μήνυμα για το όνομα του καναλιού NarrowSlow και το κουμπί «OK»." />
+  <figcaption>Εμφανίζεται μόνο με το προφίλ NarrowSlow: πάτα «OK».<br />Meshtastic app 2.8.5 για Android.</figcaption>
+</figure>
+
+</TabItem>
+<TabItem value="ios" label="iOS">
+
+Η εφαρμογή ανοίγει το παράθυρο «Channel QR Code». Το «Replace» είναι ήδη επιλεγμένο: πάτα «Save», πάνω δεξιά. Κάτω από το όνομα του καναλιού η εφαρμογή γράφει «Unencrypted», γιατί το κλειδί του καναλιού είναι δημόσια γνωστό.
+
+Το μήνυμα για το όνομα του καναλιού εμφανίζεται μόνο ως ειδοποίηση «Firmware Notification» και μόνο αν έχεις επιτρέψει τις ειδοποιήσεις.
+
+<figure className="guide-figure">
+  <div className="guide-pair">
+    <div>
+      <div className="guide-pair-label">NarrowSlow</div>
+      <img className="guide-shot" src={importNsIos} width="300" height="442" loading="lazy" alt="Το παράθυρο «Channel QR Code» με επιλεγμένο το «Replace», το κανάλι NarrowSlow, τις αλλαγές LoRa και το κουμπί «Save»." />
+    </div>
+    <div>
+      <div className="guide-pair-label">LongFast</div>
+      <img className="guide-shot" src={importLfIos} width="300" height="405" loading="lazy" alt="Το παράθυρο «Channel QR Code» με επιλεγμένο το «Replace», το κανάλι LongFast, τις αλλαγές LoRa και το κουμπί «Save»." />
+    </div>
+  </div>
+  <figcaption>Άφησε επιλεγμένο το «Replace» και πάτα «Save». Σε συσκευή με εργοστασιακές ρυθμίσεις, το προφίλ LongFast δεν αλλάζει το preset.<br />Meshtastic app 2.7.30 για iOS.</figcaption>
+</figure>
+
+<figure className="guide-figure">
+  <img className="guide-shot" src={noticeIos} width="300" height="83" loading="lazy" alt="Ειδοποίηση «Firmware Notification» του iOS με το μήνυμα για το όνομα του καναλιού NarrowSlow." />
+  <figcaption>Εμφανίζεται μόνο με το προφίλ NarrowSlow.<br />Meshtastic app 2.7.30 για iOS.</figcaption>
+</figure>
+
+</TabItem>
+</Tabs>
+
+## 5. Έλεγξε τις ρυθμίσεις {/* #έλεγξε-τις-ρυθμίσεις */}
+
+Όταν ο κόμβος ξανασυνδεθεί, άνοιξε την ενότητα «LoRa» στις ρυθμίσεις της εφαρμογής.
+
+<Tabs groupId="phone-os">
+<TabItem value="android" label="Android" default>
+
+Πήγαινε στο «Settings → LoRa → Advanced».
+
+<figure className="guide-figure">
+  <img className="guide-shot" src={loraAndroid} width="300" height="156" loading="lazy" alt="Η ενότητα «Advanced» των ρυθμίσεων LoRa με ενεργά τα Ignore MQTT και OK to MQTT." />
+  <figcaption>Έλεγξε ότι το `Ignore MQTT` και το `OK to MQTT` είναι ενεργά.<br />Meshtastic app 2.8.5 για Android.</figcaption>
+</figure>
+
+</TabItem>
+<TabItem value="ios" label="iOS">
+
+Πήγαινε στο «Settings → Radio Configuration → LoRa». Οι δύο διακόπτες είναι στην ενότητα «Advanced» της οθόνης «LoRa Config».
+
+Αν ενεργοποιήσεις κάποιον διακόπτη, πάτα «Save» και επιβεβαίωσε την αποθήκευση.
+
+<figure className="guide-figure">
+  <img className="guide-shot" src={loraIos} width="300" height="138" loading="lazy" alt="Η ενότητα «Advanced» της οθόνης «LoRa Config» με ενεργά τα Ignore MQTT και OK to MQTT." />
+  <figcaption>Μετά την αποθήκευση, έλεγξε ότι το `Ignore MQTT` και το `OK to MQTT` είναι ενεργά.<br />Meshtastic app 2.7.30 για iOS.</figcaption>
+</figure>
+
+</TabItem>
+</Tabs>
+
+Το `Ignore MQTT` και το `OK to MQTT` πρέπει να είναι ενεργά. Αν κάποιο δεν είναι, ενεργοποίησέ το και πάτα «Save». Σε δοκιμές με την εφαρμογή 2.8.5 για Android και 2.7.30 για iOS, το `OK to MQTT` του προφίλ [δεν αποθηκεύτηκε](./mqtt#μετά-την-εισαγωγή-του-προφίλ).
+
+Με ενεργό το `OK to MQTT`, τα γειτονικά gateways μπορούν να προωθούν στο monitoring τα πακέτα που στέλνεις στα κανάλια, συμπεριλαμβανομένων των δημόσιων μηνυμάτων. Δες τη [λειτουργία MQTT](./mqtt) και την [πολιτική απορρήτου](/privacy).
+
+Η ετικέτα με το region και το preset πρέπει να αντιστοιχεί στο προφίλ. Σε firmware 2.7 η εφαρμογή δείχνει διαφορετικές ετικέτες: σύγκρινε με τις [ρυθμίσεις των προφίλ](./network-settings#ρυθμίσεις-των-προφίλ).
+
+Στην ενότητα «Device», το `Device Role` πρέπει να είναι `Client`, δηλαδή `CLIENT`, η προεπιλογή του firmware. Το προφίλ δεν αλλάζει τον ρόλο του κόμβου. Για πρόσθετο προσωπικό κόμβο που δεν χρειάζεται να αναμεταδίδει, διάλεξε `Client Mute` (`CLIENT_MUTE`). Για τους άλλους ρόλους δες τη [σύγκρισή τους](./roles#ποιον-ρόλο-να-επιλέξεις).
+
+<Tabs groupId="phone-os">
+<TabItem value="android" label="Android" default>
+
+Πήγαινε στο «Settings → Device configuration → Device → Device Role».
+
+</TabItem>
+<TabItem value="ios" label="iOS">
+
+Πήγαινε στο «Settings → Device Configuration → Device → Device Role».
+
+</TabItem>
+</Tabs>
+
+## 6. Δώσε όνομα στον κόμβο {/* #δώσε-όνομα-στον-κόμβο */}
+
+Άνοιξε την ενότητα «User» στις ρυθμίσεις της εφαρμογής.
+
+<Tabs groupId="phone-os">
+<TabItem value="android" label="Android" default>
+
+Πήγαινε στο «Settings → User».
+
+<figure className="guide-figure">
+  <img className="guide-shot" src={userAndroid} width="300" height="164" loading="lazy" alt="Οι ρυθμίσεις «User» με Node ID !8ebb5283, Long Name m-pwrd.gr test και Short Name MPWR." />
+  <figcaption>Συμπλήρωσε το `Long Name` και το `Short Name` και σημείωσε το `Node ID`.<br />Meshtastic app 2.8.5 για Android.</figcaption>
+</figure>
+
+</TabItem>
+<TabItem value="ios" label="iOS">
+
+Πήγαινε στο «Settings → Device Configuration → User». Τα ονόματα είναι στην κάρτα «User Details» της οθόνης «User Config».
+
+Η οθόνη αυτή δεν δείχνει το node ID. Θα το βρεις στην καρτέλα «Nodes»: πάτα τον δικό σου κόμβο, τον πρώτο της λίστας, και δες το `User Id` στην ενότητα «Node».
+
+<figure className="guide-figure">
+  <img className="guide-shot" src={userIos} width="300" height="306" loading="lazy" alt="Η κάρτα «User Details» με Long Name m-pwrd.gr test και Short Name MPWR." />
+  <figcaption>Συμπλήρωσε το `Long Name` και το `Short Name` στην κάρτα «User Details».<br />Meshtastic app 2.7.30 για iOS.</figcaption>
+</figure>
+
+</TabItem>
+</Tabs>
+
+Γράψε ένα αναγνωρίσιμο `Long Name` και ένα `Short Name` με έως 4 λατινικούς χαρακτήρες (κάθε ελληνικό γράμμα πιάνει διπλάσιο χώρο, οπότε χωρούν μόνο 2). Τα ονόματα τα βλέπουν όλοι στο mesh, στον χάρτη και στο monitoring.
+
+Σημείωσε το `Node ID` (π.χ. `!8ebb5283`). Θα το χρειαστείς στο Meshview και αν ζητήσεις βοήθεια.
+
+Μετά την επόμενη επανεκκίνηση, η συσκευή εμφανίζεται στη λίστα Bluetooth με το `Short Name` της και τους ίδιους τέσσερις χαρακτήρες, π.χ. `MPWR_5283`. Ένα κινητό που έχει ήδη συνδεθεί μπορεί να δείχνει για λίγο το παλιό όνομα.
+
+## 7. Στείλε το πρώτο μήνυμα {/* #δοκίμασέ-το */}
+
+Συνεννοήσου με κάποιο μέλος, για παράδειγμα στο [Telegram της κοινότητας](https://t.me/+F3EjmkRNR8swZjhk), στείλε ένα σύντομο μήνυμα στο κύριο κανάλι και ζήτησε απάντηση. Περίμενε πριν επαναλάβεις τη δοκιμή.
+
+Η απάντηση του μέλους είναι η απόδειξη ότι η επικοινωνία δουλεύει. Η εφαρμογή δείχνει την κατάσταση του μηνύματός σου:
+
+- «Sending...»: ο κόμβος σου το εκπέμπει και περιμένει.
+- «Delivered to mesh»: ο κόμβος σου άκουσε κάποιον άλλο κόμβο να το αναμεταδίδει. Δεν σημαίνει ότι το παρέλαβε το μέλος.
+- «Failed to deliver to mesh»: ο κόμβος σου δεν άκουσε κανέναν να το αναμεταδίδει, ούτε μετά τις επαναλήψεις. Ίσως δεν το άκουσε κανείς ή το άκουσαν μόνο κόμβοι που δεν αναμεταδίδουν. Περίμενε πριν ξαναστείλεις και δες [τι να ελέγξεις](./troubleshooting).
+
+<Tabs groupId="phone-os">
+<TabItem value="android" label="Android" default>
+
+Η κατάσταση εμφανίζεται μέσα στο μήνυμά σου.
+
+<figure className="guide-figure">
+  <img className="guide-shot" src={messageAndroid} width="300" height="151" loading="lazy" alt="Το μήνυμα «Δοκιμή από τον οδηγό του m-pwrd.gr» με την ένδειξη «Delivered to mesh» και από κάτω η απάντηση του κόμβου m-pwrd.gr relay." />
+  <figcaption>Δες την ένδειξη «Delivered to mesh» και την απάντηση, εδώ από τον κόμβο «m-pwrd.gr relay», στο κανάλι NarrowSlow.<br />Meshtastic app 2.8.5 για Android.</figcaption>
+</figure>
+
+</TabItem>
+<TabItem value="ios" label="iOS">
+
+Η κατάσταση εμφανίζεται κάτω από το μήνυμά σου.
+
+<figure className="guide-figure">
+  <img className="guide-shot" src={messageIos} width="300" height="123" loading="lazy" alt="Το μήνυμα «Δοκιμή από τον οδηγό του m-pwrd.gr» με την ένδειξη «Delivered to mesh» από κάτω και η απάντηση του κόμβου m-pwrd.gr relay." />
+  <figcaption>Δες την ένδειξη «Delivered to mesh» και την απάντηση, εδώ από τον κόμβο «m-pwrd.gr relay», στο κανάλι NarrowSlow.<br />Meshtastic app 2.7.30 για iOS.</figcaption>
+</figure>
+
+</TabItem>
+</Tabs>
+
+## 8. Δες το στο Meshview {/* #δες-το-στο-meshview */}
+
+Άνοιξε το [Meshview](https://meshview.m-powered.gr/) και βρες τον κόμβο σου με το node ID ή το όνομά του. Στο Meshview το node ID της εφαρμογής εμφανίζεται ως «Hex ID». Το «Node ID» του Meshview είναι ο ίδιος αριθμός σε δεκαδική μορφή. Αν το μήνυμα εμφανίζεται, έφτασε σε κάποιο MQTT gateway. Αυτό δεν δείχνει αν το παρέλαβε ο άλλος κόμβος: δες [τι αποδεικνύει μια καταχώριση](./community-tools#τι-αποδεικνύει-μια-καταχώριση).
+
+Αν δεν βλέπεις κανένα πακέτο του κόμβου σου, έλεγξε ξανά το `OK to MQTT` στο [βήμα 5](#έλεγξε-τις-ρυθμίσεις). Μπορεί επίσης να μην υπάρχει gateway κοντά σου.
+
+<figure className="guide-figure">
+  <img className="guide-shot guide-shot--wide" src={meshview} width="600" height="382" loading="lazy" alt="Η σελίδα του κόμβου m-pwrd.gr test στο Meshview, με τα στοιχεία του κόμβου και το μήνυμα «Δοκιμή από τον οδηγό του m-pwrd.gr» στον πίνακα των πακέτων." />
+  <figcaption>Παράδειγμα σελίδας κόμβου στο Meshview.</figcaption>
+</figure>
+
+## Αν κάτι δεν δουλεύει
+
+Αν κάτι δεν δουλεύει, δες [τι να ελέγξεις και πώς να ζητήσεις βοήθεια](./troubleshooting).
+
+## Επόμενα βήματα
+
+Συνέχισε με τον [προσωπικό κόμβο](./personal-node) ή τους [σταθερούς κόμβους](./fixed-nodes). Η θέση ενός φορητού κόμβου στέλνεται από προεπιλογή με `Smart Broadcast`. Για σταθερό κόμβο όρισε `Fixed Position`. Οι [καλές πρακτικές](./best-practices) καλύπτουν τη θέση, το telemetry και το airtime.
+
+---
+
+Οι τρισδιάστατες απεικονίσεις στα βήματα [1](#βάλε-την-κεραία) και [3](#σύνδεσε-το-κινητό) δείχνουν τη θήκη [3D-Printed Case for Heltec V4 (GPS)](https://www.printables.com/model/1524638-3d-printed-case-for-heltec-v4gps) του Adi CEvil, με δικές μας αλλαγές στα χρώματα και στην επιγραφή «m-pwrd.gr». Οι απεικονίσεις διατίθενται με άδεια [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.el).
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Overview from '@site/src/assets/get-started/overview.svg';
+import antenna from '@site/src/assets/get-started/1-antenna.webp';
+import pinScreen from '@site/src/assets/get-started/3-pin-screen.webp';
+import pairListAndroid from '@site/src/assets/get-started/3-pair-list-android.webp';
+import pairPinAndroid from '@site/src/assets/get-started/3-pair-pin-android.webp';
+import generatorNs from '@site/src/assets/get-started/4-generator-ns.webp';
+import generatorLf from '@site/src/assets/get-started/4-generator-lf.webp';
+import importNsAndroid from '@site/src/assets/get-started/4-import-ns-android.webp';
+import importLfAndroid from '@site/src/assets/get-started/4-import-lf-android.webp';
+import noticeAndroid from '@site/src/assets/get-started/4-notice-android.webp';
+import importNsIos from '@site/src/assets/get-started/4-import-ns-ios.webp';
+import importLfIos from '@site/src/assets/get-started/4-import-lf-ios.webp';
+import noticeIos from '@site/src/assets/get-started/4-notice-ios.webp';
+import loraAndroid from '@site/src/assets/get-started/5-lora-android.webp';
+import loraIos from '@site/src/assets/get-started/5-lora-ios.webp';
+import userAndroid from '@site/src/assets/get-started/6-user-android.webp';
+import userIos from '@site/src/assets/get-started/6-user-ios.webp';
+import messageAndroid from '@site/src/assets/get-started/7-message-android.webp';
+import messageIos from '@site/src/assets/get-started/7-message-ios.webp';
+import meshview from '@site/src/assets/get-started/8-meshview.webp';

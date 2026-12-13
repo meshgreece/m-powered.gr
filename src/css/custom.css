@@ -65,3 +65,140 @@
     display: none;
   }
 }
+
+/* Guide figures: screenshots, photos and diagrams in step-by-step guides
+   (first used by docs/get-started.mdx). The inner guide-* classes style the
+   inline SVG diagrams, so they follow the light and dark theme. */
+.guide-figure {
+  margin: 1.25rem 0 1.5rem;
+  text-align: center;
+}
+.guide-figure figcaption {
+  /* Centred under the picture, no wider than a pair of screenshots
+     (2 × 300 px + gap), in a muted colour so it reads as a caption. */
+  max-width: 616px;
+  margin: 0.5rem auto 0;
+  font-size: 0.875rem;
+  color: var(--ifm-color-emphasis-700); /* 5.7:1 on white */
+  text-align: center;
+  text-wrap: balance;
+}
+[data-theme='dark'] .guide-figure figcaption {
+  color: var(--ifm-color-emphasis-400); /* 5.6:1 on the dark background */
+}
+/* A paragraph-long caption reads better left-aligned. */
+.guide-figure--long figcaption {
+  text-align: left;
+}
+.guide-shot {
+  max-width: min(100%, 300px);
+  height: auto;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+}
+.guide-shot--wide {
+  max-width: min(100%, 600px);
+}
+.guide-photo {
+  max-width: min(100%, 480px);
+  height: auto;
+  border-radius: 8px;
+}
+.guide-pair-label {
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ifm-color-emphasis-800);
+}
+.guide-pair {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: flex-start;
+}
+.guide-pair > * {
+  flex: 0 1 300px;
+}
+@media (max-width: 520px) {
+  .guide-shot:not(.guide-shot--wide) {
+    max-width: min(100%, 280px);
+  }
+  .guide-pair {
+    flex-direction: column;
+    align-items: center;
+  }
+  .guide-pair > * {
+    flex: none;
+    width: min(100%, 280px);
+  }
+}
+.guide-diagram {
+  --guide-blue: #0b62d6;
+  --guide-green: #1a7f37;
+  --guide-line: #818b98;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  font-family: var(--ifm-font-family-base);
+}
+[data-theme='dark'] .guide-diagram {
+  --guide-blue: #58a6ff;
+  --guide-green: #3fb950;
+  --guide-line: #6e7681;
+}
+.guide-diagram .guide-card {
+  fill: var(--ifm-background-surface-color);
+  stroke: var(--ifm-color-emphasis-300);
+  stroke-width: 1.5;
+}
+.guide-diagram .guide-card--you {
+  stroke: var(--guide-blue);
+  stroke-width: 2;
+}
+.guide-diagram .guide-card--member {
+  stroke: var(--guide-green);
+  stroke-width: 2;
+}
+.guide-diagram .guide-icon {
+  fill: none;
+  stroke: var(--ifm-font-color-base);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.guide-diagram .guide-icon--you {
+  stroke: var(--guide-blue);
+}
+.guide-diagram .guide-icon--member {
+  stroke: var(--guide-green);
+}
+.guide-diagram .guide-dot {
+  fill: var(--ifm-font-color-base);
+}
+.guide-diagram .guide-dot--you {
+  fill: var(--guide-blue);
+}
+.guide-diagram .guide-dot--member {
+  fill: var(--guide-green);
+}
+.guide-diagram .guide-label {
+  fill: var(--ifm-font-color-base);
+  font-size: 15px;
+}
+.guide-diagram .guide-label--strong {
+  font-weight: 700;
+}
+.guide-diagram .guide-link {
+  stroke: var(--guide-line);
+  stroke-width: 2;
+}
+.guide-diagram .guide-link--radio {
+  stroke-dasharray: 5 4;
+}
+.guide-diagram .guide-arrow {
+  fill: var(--guide-line);
+}
+.guide-diagram .guide-link-label {
+  fill: var(--ifm-color-emphasis-700);
+  font-size: 15px;
+}

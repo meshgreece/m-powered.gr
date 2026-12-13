@@ -3,46 +3,7 @@ import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
 import styles from './styles.module.css';
-
-const TELEGRAM_URL = 'https://t.me/+F3EjmkRNR8swZjhk';
-
-const quickStartSteps = [
-  {
-    title: 'Φόρτωσε το firmware',
-    description:
-      'Ακολούθησε τις επίσημες οδηγίες για το μοντέλο σου. Όπου υποστηρίζεται, φόρτωσε το firmware μέσω USB από τον Meshtastic Web Flasher.',
-    to: 'https://flash.meshtastic.org/',
-    label: 'Άνοιξε τον Meshtastic Web Flasher',
-  },
-  {
-    title: 'Διάλεξε το preset',
-    description:
-      'Δες ποιο preset χρησιμοποιεί το mesh της περιοχής σου και εφάρμοσε το αντίστοιχο προφίλ. Για καθημερινή χρήση, επίλεξε τον ρόλο CLIENT.',
-    to: '/docs/network-settings#ποιο-preset-να-επιλέξεις',
-    label: 'Δες ποιο preset να επιλέξεις',
-  },
-  {
-    title: 'Στείλε ένα «γεια»',
-    description:
-      'Συνεννοήσου με κάποιο μέλος, στείλε ένα «γεια» στο κύριο κανάλι και ζήτησε απάντηση.',
-    to: '/docs/get-started#δοκίμασέ-το',
-    label: 'Δες πώς γίνεται η δοκιμή',
-  },
-  {
-    title: 'Έλεγξε το monitoring',
-    description:
-      'Στο Meshview βλέπεις πακέτα που έφτασαν στο MQTT monitoring. Για να ελέγξεις την παράδοση σε συγκεκριμένο κόμβο, ζήτησε απάντηση.',
-    to: 'https://meshview.m-powered.gr/firehose',
-    label: 'Άνοιξε το live feed',
-  },
-  {
-    title: 'Έλα στην κοινότητα',
-    description:
-      'Πες μας από πού είσαι, γνώρισε τους υπόλοιπους και ρώτησε ό,τι σε δυσκολεύει.',
-    to: TELEGRAM_URL,
-    label: 'Μπες στο Telegram',
-  },
-];
+import {TELEGRAM_URL, quickStartSteps} from './quickStartSteps';
 
 const nodeGuides = [
   {
@@ -168,7 +129,8 @@ export default function HomepageFeatures(): ReactNode {
                   </Heading>
                   <p className={styles.stepDescription}>{step.description}</p>
                   <Link className={styles.stepLink} to={step.to}>
-                    {step.label} →
+                    {/* No-break space: a wrapped label never leaves the arrow alone on a line. */}
+                    {step.label}&nbsp;→
                   </Link>
                 </div>
               </li>
