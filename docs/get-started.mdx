@@ -7,9 +7,9 @@ description: Στήσε τον πρώτο σου κόμβο με το Meshtastic
 
 Ο οδηγός καλύπτει τα βήματα από το άνοιγμα του κουτιού μέχρι το πρώτο μήνυμα που φτάνει σε άλλο μέλος της κοινότητας. Οι εικόνες της εφαρμογής είναι από το Meshtastic app 2.8.5 για Android και 2.7.30 για iOS, στα αγγλικά, γιατί έτσι γράφουμε και τα ονόματα των ρυθμίσεων. Σε άλλες εκδόσεις οι οθόνες μπορεί να διαφέρουν.
 
-<figure className="guide-figure guide-figure--long">
-  <Overview className="guide-diagram" role="img" />
-  <figcaption>Το κινητό συνδέεται μόνο με τον δικό σου κόμβο, μέσω Bluetooth. Ο κόμβος εκπέμπει με LoRa στους κόμβους που τον ακούν. Αν κάποιο gateway ακούσει το μήνυμα, στέλνει αντίγραφο μέσω MQTT στο Meshview.</figcaption>
+<figure className="guide-figure">
+  <OverviewMesh className="guide-diagram" role="img" />
+  <figcaption>Το κινητό συνδέεται μόνο με τον δικό σου κόμβο, μέσω Bluetooth. Ο κόμβος εκπέμπει με LoRa στους κόμβους που τον ακούν.</figcaption>
 </figure>
 
 ## Τι χρειάζεσαι
@@ -91,7 +91,7 @@ description: Στήσε τον πρώτο σου κόμβο με το Meshtastic
 
 Όταν η εφαρμογή ανοίξει το προφίλ, άφησε επιλεγμένο το «Replace». Μην επιλέξεις «Add»: προσθέτει μόνο τα κανάλια και κρατά τις παλιές ρυθμίσεις LoRa, οπότε οι ρυθμίσεις του κόμβου δεν θα ταιριάζουν με το mesh. Το «Replace» αφαιρεί τα κανάλια που έχει ήδη ο κόμβος.
 
-Με το προφίλ, τα μηνύματα του καναλιού μπορούν να φτάσουν μέσω gateways στο monitoring, και η θέση σου κοινοποιείται με την [ακρίβεια που διάλεξες στη γεννήτρια](./configuration-generator#τι-περιλαμβάνει). Το κανάλι έχει δημόσια γνωστό κλειδί, οπότε ό,τι γράφεις εκεί μπορεί να το διαβάσει οποιοσδήποτε.
+Με το προφίλ, τα μηνύματα του καναλιού μπορούν να φτάσουν μέσω [gateways](./mqtt) στο monitoring, και η θέση σου κοινοποιείται με την [ακρίβεια που διάλεξες στη γεννήτρια](./configuration-generator#τι-περιλαμβάνει). Το κανάλι έχει δημόσια γνωστό κλειδί, οπότε ό,τι γράφεις εκεί μπορεί να το διαβάσει οποιοσδήποτε.
 
 Μόλις επιβεβαιώσεις, ο κόμβος μπορεί να αποσυνδεθεί για λίγο και να κάνει επανεκκίνηση. Περίμενε να ξανασυνδεθεί.
 
@@ -270,6 +270,11 @@ description: Στήσε τον πρώτο σου κόμβο με το Meshtastic
 
 ## 8. Δες το στο Meshview {/* #δες-το-στο-meshview */}
 
+<figure className="guide-figure">
+  <Overview className="guide-diagram" role="img" />
+  <figcaption>Αν κάποιο gateway ακούσει το μήνυμα, στέλνει αντίγραφο μέσω MQTT στο Meshview. Έτσι το μήνυμά σου μπορεί να εμφανιστεί εκεί.</figcaption>
+</figure>
+
 Άνοιξε το [Meshview](https://meshview.m-powered.gr/) και βρες τον κόμβο σου με το node ID ή το όνομά του. Στο Meshview το node ID της εφαρμογής εμφανίζεται ως «Hex ID». Το «Node ID» του Meshview είναι ο ίδιος αριθμός σε δεκαδική μορφή. Αν το μήνυμα εμφανίζεται, έφτασε σε κάποιο MQTT gateway. Αυτό δεν δείχνει αν το παρέλαβε ο άλλος κόμβος: δες [τι αποδεικνύει μια καταχώριση](./community-tools#τι-αποδεικνύει-μια-καταχώριση).
 
 Αν δεν βλέπεις κανένα πακέτο του κόμβου σου, έλεγξε ξανά το `OK to MQTT` στο [βήμα 5](#έλεγξε-τις-ρυθμίσεις). Μπορεί επίσης να μην υπάρχει gateway κοντά σου.
@@ -293,6 +298,7 @@ description: Στήσε τον πρώτο σου κόμβο με το Meshtastic
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import OverviewMesh from '@site/src/assets/get-started/overview-mesh.svg';
 import Overview from '@site/src/assets/get-started/overview.svg';
 import antenna from '@site/src/assets/get-started/1-antenna.webp';
 import pinScreen from '@site/src/assets/get-started/3-pin-screen.webp';
