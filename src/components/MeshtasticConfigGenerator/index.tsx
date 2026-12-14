@@ -236,11 +236,7 @@ export default function MeshtasticConfigGenerator() {
             </div>
             <div className={styles.selectWrapper}>
               <select
-                aria-describedby={`configuration-profile-description${
-                  selection.profileId === 'NarrowSlow'
-                    ? ' configuration-narrow-slow-warning'
-                    : ''
-                }`}
+                aria-describedby="configuration-profile-description"
                 id="configuration-profile"
                 className={styles.select}
                 value={selection.profileId}
@@ -262,24 +258,6 @@ export default function MeshtasticConfigGenerator() {
             <p className={styles.hint} id="configuration-profile-description">
               {profile.description}
             </p>
-            {selection.profileId === 'NarrowSlow' && (
-              <div
-                aria-live="polite"
-                className={styles.migrationWarning}
-                id="configuration-narrow-slow-warning"
-                role="status"
-              >
-                <strong>Έλεγξε και τον ρόλο του κόμβου</strong>
-                <span>
-                  {' '}
-                  Διάβασε τους <Link to="/docs/roles">ρόλους κόμβων</Link>. Για
-                  καθημερινή χρήση, επίλεξε <code>CLIENT</code> και κράτησε το{' '}
-                  <code>CLIENT_MUTE</code> μόνο για πρόσθετη προσωπική συσκευή.
-                  Για <code>ROUTER</code> ή <code>ROUTER_LATE</code>,
-                  συνεννοήσου πρώτα με την κοινότητα.
-                </span>
-              </div>
-            )}
           </div>
 
           <div className={`${styles.row} ${styles.rowCompact}`}>
@@ -402,9 +380,9 @@ export default function MeshtasticConfigGenerator() {
                 <strong>Προσοχή στην ιδιωτικότητα</strong>
                 <span>
                   {' '}
-                  Σε firmware χωρίς το όριο των 15 bits, αυτή η επιλογή μπορεί
-                  να αποκαλύπτει το σπίτι ή τη διαδρομή σου. Το κανάλι
-                  χρησιμοποιεί δημόσια γνωστό κλειδί.
+                  Σε firmware 2.7, αυτή η επιλογή μπορεί να αποκαλύπτει το σπίτι
+                  ή τη διαδρομή σου. Το κανάλι χρησιμοποιεί δημόσια γνωστό
+                  κλειδί.
                 </span>
               </div>
             )}
@@ -443,8 +421,7 @@ export default function MeshtasticConfigGenerator() {
               <summary>Ρυθμίσεις για προχωρημένους</summary>
               <p className={styles.hint}>
                 Οι προεπιλογές είναι οι προτεινόμενες τιμές για το κοινοτικό
-                δίκτυο και τυχόν αλλαγές τους δεν αποθηκεύονται στον σύνδεσμο
-                αυτής της σελίδας. Δες{' '}
+                δίκτυο. Δες{' '}
                 <Link to={MQTT_RECOMMENDATIONS_URL}>
                   γιατί προτείνουμε αυτές τις τιμές
                 </Link>
@@ -573,11 +550,6 @@ export default function MeshtasticConfigGenerator() {
 
           <p className={styles.summary}>{selectionSummary}</p>
 
-          <p className={styles.mqttTopic}>
-            MQTT root topic: <code>{profile.mqttRootTopic}</code>. Ορίζεται
-            χωριστά στο MQTT module, μόνο για gateway.
-          </p>
-
           <a
             className={styles.url}
             href={configUrl}
@@ -621,8 +593,9 @@ export default function MeshtasticConfigGenerator() {
       </details>
 
       <p className={styles.note}>
-        Ο σύνδεσμος αυτής της σελίδας μπορεί να κοινοποιηθεί για να ανοίξει η
-        σελίδα με τις ίδιες βασικές επιλογές: <code>{shareableUrl}</code>
+        Η διεύθυνση αυτής της σελίδας κρατά τις βασικές επιλογές της φόρμας,
+        χωρίς την έκδοση firmware και τις ρυθμίσεις για προχωρημένους:{' '}
+        <code>{shareableUrl}</code>
       </p>
     </section>
   );

@@ -862,8 +862,8 @@ function StatusHeader({
           >
             Meshview
           </a>
-          {isLoading ? '…' : '.'} Η καταχώριση ενός πακέτου δεν επιβεβαιώνει την
-          παράδοσή του σε άλλον κόμβο. Δες{' '}
+          {isLoading ? '…' : '.'} Τα στοιχεία φτάνουν μέσω MQTT, οπότε ένας
+          κόμβος που λειτουργεί μπορεί να μη δείχνει πρόσφατα πακέτα. Δες{' '}
           <Link
             className={styles.pageSubtitleLink}
             to="/docs/backbone#η-σελίδα-κατάστασης"
@@ -891,14 +891,9 @@ function StatusHeader({
         <div className={styles.refreshRow}>
           <span className={styles.refreshLabel}>Κατάσταση ανανέωσης</span>
           <span className={styles.refreshStatus}>
-            {isLoading ? 'Φόρτωση…' : isRefreshing ? 'Ανανέωση…' : 'Live'}
+            {isLoading ? 'Φόρτωση…' : isRefreshing ? 'Ανανέωση…' : 'Αυτόματη'}
           </span>
         </div>
-        <p className={styles.refreshHint}>
-          Η ένδειξη «Live» αφορά την αυτόματη ανανέωση της σελίδας. Δεν
-          επιβεβαιώνει ότι η τελευταία λήψη πέτυχε ή ότι κάθε κόμβος είναι
-          online.
-        </p>
       </div>
     </header>
   );

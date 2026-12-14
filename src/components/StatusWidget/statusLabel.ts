@@ -52,5 +52,5 @@ export function getStatusAccessibleName(label: string): string {
     {status: label},
   );
   const separator = /[.…]$/.test(label) ? ' ' : '. ';
-  return `${name}${separator}Η ένδειξη βασίζεται στην πρόσφατη κίνηση πακέτων και στα σφάλματα του live feed του Meshview. Δεν ελέγχει κάθε κόμβο ή διαδρομή RF.`;
+  return `${name}${separator}Η ένδειξη δεν ελέγχει κάθε κόμβο ή διαδρομή RF.`;
 }

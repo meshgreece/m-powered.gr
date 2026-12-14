@@ -57,7 +57,7 @@ const TRANSMIT_CAPTIONS: Partial<Record<NodeId, string>> = {
 function transmitCaption(id: NodeId, hop: number): string {
   if (id === 'F') {
     return hop === 0
-      ? 'Ο F επαναλαμβάνει με hop limit 0. Ο H το λαμβάνει αλλά δεν το επαναλαμβάνει.'
+      ? 'Ο F κάνει την τελευταία αναμετάδοση που επιτρέπει το hop limit. Ο H το λαμβάνει αλλά δεν το επαναλαμβάνει.'
       : 'Ο F επαναλαμβάνει. Ο G τον ακούει και σωπαίνει. Ο H το λαμβάνει και περιμένει.';
   }
   return TRANSMIT_CAPTIONS[id] ?? '';

@@ -322,10 +322,6 @@ export default function MeshtasticCoverageMap() {
 
                 <div className={styles.positionless}>
                   <p className={styles.detailTitle}>Χωρίς συντεταγμένες</p>
-                  <p className={styles.footnote}>
-                    Αυτές οι καταχωρίσεις δεν έχουν συντεταγμένες. Αυτό δεν
-                    σημαίνει ότι ο χρήστης απενεργοποίησε την κοινοποίηση θέσης.
-                  </p>
                   <CountList
                     rows={[
                       ['LongFast', data.coverage.positionlessByPreset.LongFast],

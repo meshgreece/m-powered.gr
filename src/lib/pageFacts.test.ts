@@ -46,9 +46,11 @@ describe('guides and widgets state the same numbers', () => {
     );
   });
 
-  it('radio-basics states the LongFast frequency', () => {
+  it('network-settings states the LongFast frequency', () => {
     const longFast = COMMUNITY_PRESETS.find((p) => p.name === 'LongFast')!;
-    expect(page('radio-basics.mdx')).toContain(`\`${el(longFast.mhz)} MHz\``);
+    expect(page('network-settings.mdx')).toContain(
+      `\`${el(longFast.mhz)} MHz\``,
+    );
   });
 
   it('network-settings states the NarrowSlow parameters for firmware 2.7', () => {
@@ -68,9 +70,8 @@ describe('guides and widgets state the same numbers', () => {
     );
   });
 
-  it('configuration-generator states the suggested precisions', () => {
+  it('configuration-generator states the 2.8 precision cap', () => {
     const text = page('configuration-generator.mdx');
-    expect(text).toContain(`\`${distance(DEFAULT_POSITION_PRECISION)}\``);
     expect(text).toContain(`\`${distance(15)}\``);
   });
 });

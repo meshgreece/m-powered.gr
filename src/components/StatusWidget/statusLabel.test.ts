@@ -50,7 +50,7 @@ describe('status label', () => {
     'joins %j to its explanation with one sentence boundary',
     (status, sentence) => {
       expect(getStatusAccessibleName(getStatusLabel(status))).toBe(
-        `Κατάσταση του live feed: ${sentence} Η ένδειξη βασίζεται στην πρόσφατη κίνηση πακέτων και στα σφάλματα του live feed του Meshview. Δεν ελέγχει κάθε κόμβο ή διαδρομή RF.`,
+        `Κατάσταση του live feed: ${sentence} Η ένδειξη δεν ελέγχει κάθε κόμβο ή διαδρομή RF.`,
       );
     },
   );

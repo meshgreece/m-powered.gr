@@ -98,7 +98,6 @@ export const PROFILES: Record<ProfileId, ConfigurationProfile> = {
     name: 'LongFast',
     description:
       'Για περιοχές με LongFast ή για νέο mesh χωρίς γνωστούς κοντινούς κόμβους.',
-    mqttRootTopic: 'msh/EU_868/GR',
     channelSet: {
       settings: [
         {
@@ -121,7 +120,6 @@ export const PROFILES: Record<ProfileId, ConfigurationProfile> = {
     name: 'NarrowSlow',
     description:
       'Για να συνδεθείς με κόμβους NarrowSlow, κυρίως στην Αττική και σε γύρω περιοχές.',
-    mqttRootTopic: 'msh/EU_N_868/GR',
     channelSet: {
       settings: [
         {

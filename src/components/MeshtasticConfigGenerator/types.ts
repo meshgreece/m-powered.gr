@@ -60,7 +60,6 @@ export type ConfigurationProfile = {
   id: ProfileId;
   name: string;
   description: string;
-  mqttRootTopic: string;
   channelSet: NonNullable<ChannelSetInit>;
   // Replaces channelSet.loraConfig for that firmware.
   firmwareLoraConfig?: Partial<Record<FirmwareVersion, LoRaConfigInit>>;

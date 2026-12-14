@@ -31,15 +31,13 @@ const networkTools = [
   },
   {
     title: 'Meshview',
-    description:
-      'Δες πακέτα και telemetry στο Meshview του m-powered.gr μέσω MQTT.',
+    description: 'Δες τα πιο πρόσφατα πακέτα και το telemetry κάθε κόμβου.',
     to: 'https://meshview.m-powered.gr/',
     label: 'Άνοιξε το Meshview',
   },
   {
     title: 'Malla',
-    description:
-      'Εξέτασε πακέτα και διαδρομές στο Malla του m-powered.gr, από την ίδια κοινοτική ροή MQTT.',
+    description: 'Εξέτασε το ιστορικό των πακέτων και τις διαδρομές τους.',
     to: 'https://malla.m-powered.gr/',
     label: 'Άνοιξε το Malla',
   },
@@ -151,11 +149,11 @@ export default function HomepageFeatures(): ReactNode {
           >
             <div className={styles.starterCopy}>
               <Heading as="h3" className={styles.starterTitle}>
-                Πρώτη φορά στο Meshtastic; Ξεκίνα από εδώ
+                Τα πρώτα βήματα αναλυτικά
               </Heading>
               <p className={styles.cardDescription}>
-                Τα βασικά για τον πρώτο σου κόμβο, χωρίς να χαθείς στις
-                ρυθμίσεις.
+                Ο πλήρης οδηγός για τον πρώτο σου κόμβο, με εικόνες από την
+                εφαρμογή.
               </p>
             </div>
             <span className={styles.starterCta}>Άνοιξε τον βασικό οδηγό →</span>

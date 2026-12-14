@@ -300,13 +300,6 @@
 
 /* Footer -------------------------------------------------------------- */
 
-.footnote {
-  margin: 1.5rem 0 0;
-  color: var(--ifm-color-emphasis-700);
-  font-size: 0.84rem;
-  line-height: 1.6;
-}
-
 .attribution {
   margin: 0.5rem 0 0;
   color: var(--ifm-color-emphasis-600);
