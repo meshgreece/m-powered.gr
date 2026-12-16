@@ -119,6 +119,16 @@ export const STATUS_CARD: CardSpec = makeCard(
   'src/pages/status.tsx',
 );
 
+export const HOST_CARD: CardSpec = makeCard(
+  'pages',
+  'host-a-node',
+  'Φιλοξένησε κόμβο',
+  'Έχεις ψηλό σημείο με ανοιχτή θέα;',
+  'src/pages/host-a-node.tsx',
+);
+
+export const PAGE_CARDS: CardSpec[] = [STATUS_CARD, HOST_CARD];
+
 // The same rules as Docusaurus (plugin-content-docs numberPrefix.js):
 // «01-intro» → «intro», but «2021-11-foo» and «7.0-foo» stay as they are.
 const IGNORED_PREFIX = /^\d+[-_.]\d+/;

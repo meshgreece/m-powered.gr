@@ -173,6 +173,10 @@ export default function HomepageFeatures(): ReactNode {
               </Link>
             ))}
           </div>
+          <p className={styles.guideNote}>
+            Έχεις ψηλό σημείο αλλά όχι κόμβο;{' '}
+            <Link to="/host-a-node">Φιλοξένησε κόμβο της κοινότητας →</Link>
+          </p>
         </div>
       </section>
 

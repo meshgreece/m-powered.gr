@@ -1,6 +1,6 @@
 // Draws a share card for every guide, community page and blog post (plus
-// /status) into build/img/og/ after the build. The URLs come from the same
-// cardForFile() that markdown.parseFrontMatter uses in docusaurus.config.ts;
+// the standalone pages) into build/img/og/ after the build. The URLs come from
+// the same cardForFile() that markdown.parseFrontMatter uses in docusaurus.config.ts;
 // checkOgImages() fails the build if the two ever disagree.
 
 import {access, mkdir, readFile, readdir, writeFile} from 'node:fs/promises';
@@ -9,7 +9,7 @@ import {dirname, join, relative} from 'node:path';
 import type {LoadContext, Plugin} from '@docusaurus/types';
 import {DEFAULT_PARSE_FRONT_MATTER} from '@docusaurus/utils';
 
-import {STATUS_CARD, cardForFile, type CardSpec} from '../../lib/ogCards';
+import {PAGE_CARDS, cardForFile, type CardSpec} from '../../lib/ogCards';
 import {OG_CATEGORIES, contentTitleOf} from './content';
 
 const CONTENT_DIRS = ['docs', 'community', 'blog'];
@@ -50,7 +50,7 @@ export async function collectCards(siteDir: string): Promise<CardSpec[]> {
       if (card) cards.push(card);
     }
   }
-  cards.push(STATUS_CARD);
+  cards.push(...PAGE_CARDS);
   return cards;
 }
 

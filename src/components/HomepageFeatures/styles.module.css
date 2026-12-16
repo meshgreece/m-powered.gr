@@ -273,6 +273,13 @@
   gap: 1.5rem;
 }
 
+.guideNote {
+  margin: 1.5rem 0 0;
+  padding-bottom: 3rem;
+  color: var(--ink-72);
+  text-align: center;
+}
+
 .guideCard {
   padding: 1.5rem;
 }

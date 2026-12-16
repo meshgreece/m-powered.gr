@@ -92,7 +92,11 @@
   color: rgba(255, 255, 255, 0.8);
 }
 
-@media (max-width: 1024px) {
+/* The navbar has six labelled items plus the logo before the pill. Below
+   1150px they no longer fit beside the widest label («Το live feed δεν είναι
+   διαθέσιμο»), so the text hides; the icon stays and the link keeps its
+   aria-label. */
+@media (max-width: 1150px) {
   .message {
     display: none;
   }

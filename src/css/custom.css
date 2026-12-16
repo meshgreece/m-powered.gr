@@ -48,19 +48,28 @@
   white-space: nowrap;
 }
 
-@media (max-width: 1300px) {
+/* With «Φιλοξένησε κόμβο» (the navbar's 6th item) the title only has room for
+   at least master's ~176px from about 1450px up, so it hides at 1460px and
+   below instead of 1300px. */
+@media (max-width: 1460px) {
   .navbar__title {
     display: none;
   }
 }
 
-@media (max-width: 1460px) {
+/* The «Meshtastic Project» link costs about 190px, so the title keeps at
+   least ~176px only once the viewport is above 1640px; hide the link up to
+   1650px. */
+@media (max-width: 1650px) {
   .navbar__link.navbar-meshtastic-link {
     display: none;
   }
 }
 
-@media (max-width: 1100px) {
+/* With «Φιλοξένησε κόμβο» in the navbar, the logo touches «Οδηγοί» and the
+   status pill crowds «Εργαλεία» at 1230px with the widest pill label («Το live
+   feed δεν είναι διαθέσιμο»). 1260px leaves about 25px of slack. */
+@media (max-width: 1260px) {
   .navbar__link.navbar-github-link {
     display: none;
   }

@@ -122,6 +122,7 @@ const config: Config = {
         },
         {to: '/blog', label: 'Ενημερώσεις', position: 'left'},
         {to: '/status', label: 'Κατάσταση', position: 'left'},
+        {to: '/host-a-node', label: 'Φιλοξένησε κόμβο', position: 'left'},
         {
           label: 'Εργαλεία',
           position: 'left',
@@ -212,6 +213,10 @@ const config: Config = {
             {
               label: 'Από την κοινότητα',
               to: '/community',
+            },
+            {
+              label: 'Φιλοξένησε κόμβο',
+              to: '/host-a-node',
             },
             {
               label: 'Πολιτική απορρήτου',

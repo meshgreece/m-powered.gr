@@ -1,0 +1,537 @@
+/* A light page in the site's own palette: navy actions, a light-grey header
+   with a line drawing, plain cards. The homepage's dark hero and numbered
+   step row stay on the homepage. */
+
+.page {
+  --page: #ffffff;
+  --hub: #f4f6fa;
+  --surface: #ffffff;
+  --ink: #202431;
+  --ink-72: rgba(44, 45, 60, 0.76);
+  --line: rgba(44, 45, 60, 0.12);
+  --line-soft: rgba(44, 45, 60, 0.08);
+  --line-strong: rgba(44, 45, 60, 0.3);
+  --link: #0d5eaf;
+  --link-hover: #2f80ed;
+  --focus: #0d5eaf;
+  --action: #2c2d3c;
+  --action-hover: #3e3f59;
+  --action-ink: #ffffff;
+  --signal: #2f80ed;
+  --sun: #e0a100;
+  --panel: #dfe6f1;
+  --skyline: #e4e9f2;
+  background: var(--page);
+  color: var(--ink);
+}
+
+:global([data-theme='dark']) .page {
+  --page: #1b1b1d;
+  --hub: #22242b;
+  --surface: #1f2026;
+  --ink: #e9eaee;
+  --ink-72: rgba(255, 255, 255, 0.74);
+  --line: rgba(255, 255, 255, 0.14);
+  --line-soft: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.32);
+  --link: #9ecbff;
+  --link-hover: #c5e0ff;
+  --focus: #9ecbff;
+  --action: #58a6ff;
+  --action-hover: #9ecbff;
+  --action-ink: #1b1b1d;
+  --signal: #58a6ff;
+  --sun: #f2b84b;
+  --panel: rgba(88, 166, 255, 0.18);
+  --skyline: #2a2d36;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Links, focus and buttons */
+
+.page a:not(.primaryButton):not(.secondaryButton):not(:global(.hash-link)) {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.15em;
+}
+
+.page
+  a:not(.primaryButton):not(.secondaryButton):not(:global(.hash-link)):hover {
+  color: var(--link-hover);
+  text-decoration-color: currentColor;
+}
+
+.page a:focus-visible,
+.faqQuestion:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--action);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.primaryButton {
+  background: var(--action);
+  color: var(--action-ink);
+}
+
+.primaryButton:hover {
+  border-color: var(--action-hover);
+  background: var(--action-hover);
+  color: var(--action-ink);
+  text-decoration: none;
+}
+
+.secondaryButton {
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+}
+
+.secondaryButton:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Header */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--hub);
+}
+
+/* The pale skyline sits in the header's bottom padding, behind the content. */
+.skyline {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 56px;
+}
+
+.skylineShape {
+  fill: var(--skyline);
+}
+
+.heroInner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  align-items: center;
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.heroText {
+  flex: 1 1 28rem;
+  min-width: 0;
+}
+
+.heroTitle {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.heroLead {
+  margin: 1rem 0 0;
+  color: var(--ink-72);
+  font-size: clamp(1.05rem, 1.5vw, 1.15rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.sketch {
+  flex: 1 1 26rem;
+  min-width: 0;
+  max-width: 35rem;
+  height: auto;
+}
+
+.sketchInk {
+  stroke: var(--ink);
+}
+
+.sketchFaint {
+  stroke: var(--ink);
+  opacity: 0.35;
+}
+
+.sketchBox {
+  fill: var(--surface);
+}
+
+.sketchPanel {
+  fill: var(--panel);
+}
+
+.sketchSignal {
+  stroke: var(--signal);
+}
+
+.sketchSun {
+  stroke: var(--sun);
+}
+
+/* Sections */
+
+main.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+.section {
+  min-width: 0;
+}
+
+.prose {
+  max-width: 47.5rem;
+}
+
+.prose p {
+  color: var(--ink-72);
+  font-size: 1.03rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.prose strong {
+  color: var(--ink);
+}
+
+.sectionHead {
+  max-width: 47.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 2.6vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.sectionLead {
+  margin: 0.5rem 0 0;
+  color: var(--ink-72);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.itemTitle {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.itemText {
+  margin: 0.35rem 0 0;
+  color: var(--ink-72);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* What makes a spot good: icons over text, no boxes. */
+
+.qualityGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quality {
+  min-width: 0;
+  margin: 0;
+}
+
+.qualityIcon {
+  display: inline-flex;
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+}
+
+/* Who can host */
+
+.hostList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 52rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.hostItem {
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--hub);
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+/* What we take on: one bordered card, a check before each title. */
+
+.promiseBox {
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.promiseGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.promise {
+  min-width: 0;
+  margin: 0;
+}
+
+.promise .itemTitle::before {
+  content: '✓ ';
+  color: var(--ink);
+}
+
+.agreement {
+  margin: 1.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-soft);
+  color: var(--ink-72);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.agreement strong {
+  color: var(--ink);
+}
+
+/* How it goes: five columns, each under a navy rule. */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  min-width: 0;
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--ink);
+}
+
+/* Your details and the FAQ, side by side. */
+
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.privacyBox {
+  flex: 1 1 26rem;
+  min-width: 0;
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: var(--hub);
+}
+
+.privacyBox .sectionHead {
+  margin-bottom: 0.75rem;
+}
+
+.privacyList {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--ink-72);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.privacyList li + li {
+  margin-top: 0.45rem;
+}
+
+.faqColumn {
+  flex: 1 1 26rem;
+  min-width: 0;
+}
+
+.faqColumn .sectionHead {
+  margin-bottom: 0.75rem;
+}
+
+.faq {
+  border-top: 1px solid var(--line);
+}
+
+.faqItem {
+  border-bottom: 1px solid var(--line);
+}
+
+.faqQuestion {
+  position: relative;
+  padding: 0.8rem 2.25rem 0.8rem 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faqQuestion::-webkit-details-marker {
+  display: none;
+}
+
+/* Plus that turns into a minus when the answer is open. */
+.faqQuestion::before,
+.faqQuestion::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  width: 0.8rem;
+  height: 2px;
+  background: var(--ink-72);
+}
+
+.faqQuestion::after {
+  transform: rotate(90deg);
+}
+
+.faqItem[open] .faqQuestion::after {
+  display: none;
+}
+
+.faqQuestion:hover {
+  color: var(--link-hover);
+}
+
+.faqAnswer {
+  margin: 0 0 1rem;
+  color: var(--ink-72);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+/* Closing */
+
+.closing {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+  text-align: center;
+}
+
+.closingNote {
+  margin: 0;
+  color: var(--ink-72);
+}
+
+@media screen and (max-width: 1040px) {
+  .qualityGrid,
+  .promiseGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .heroInner {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .qualityGrid,
+  .promiseGrid,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .promiseBox,
+  .privacyBox {
+    padding: 1.25rem;
+  }
+}

@@ -3,7 +3,9 @@ import {describe, expect, it} from 'vitest';
 import sidebars from '../../sidebars';
 import sidebarsCommunity from '../../sidebarsCommunity';
 import {
+  HOST_CARD,
   OG_TEMPLATE_VERSION,
+  PAGE_CARDS,
   STATUS_CARD,
   buildCategoryIndex,
   cardForFile,
@@ -189,5 +191,20 @@ describe('STATUS_CARD', () => {
     );
     expect(STATUS_CARD.sectionLine).toBe('Κατάσταση');
     expect(STATUS_CARD.title).toBe('Κατάσταση backbone κόμβων της κοινότητας');
+  });
+});
+
+describe('HOST_CARD', () => {
+  it('lives under pages with the host-a-node title', () => {
+    expect(HOST_CARD.url).toMatch(
+      /^\/img\/og\/pages\/host-a-node-[0-9a-f]{8}\.png$/,
+    );
+    expect(HOST_CARD.sectionLine).toBe('Φιλοξένησε κόμβο');
+    expect(HOST_CARD.title).toBe('Έχεις ψηλό σημείο με ανοιχτή θέα;');
+    expect(HOST_CARD.source).toBe('src/pages/host-a-node.tsx');
+  });
+
+  it('is drawn with the other page cards', () => {
+    expect(PAGE_CARDS).toEqual([STATUS_CARD, HOST_CARD]);
   });
 });
