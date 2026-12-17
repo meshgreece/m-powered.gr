@@ -2,10 +2,14 @@ import {readdirSync, readFileSync} from 'node:fs';
 import path from 'node:path';
 import {describe, expect, it} from 'vitest';
 
-import {FITS, PRINT_PARTS, PUBLISHED_FILES, STILLS, STL_HEADER} from './parts';
+import type {PrintModel} from './model';
+import {MODELS} from './models';
+import {FITS, JUNCTION_BOX} from './models/junctionBox';
+import {POLE_MOUNT} from './models/poleMount';
 import {rotationMatrix} from './view';
 
-const DIR = path.resolve(__dirname, '../../../static/files/junction-box-node');
+const STATIC = path.resolve(__dirname, '../../../static');
+const dirOf = (model: PrintModel) => path.join(STATIC, model.filesBase);
 
 function readStl(buf: Buffer) {
   const header = buf.subarray(0, 80).toString('latin1');
@@ -50,47 +54,95 @@ function readPng(buf: Buffer) {
   return {width: buf.readUInt32BE(16), chunks};
 }
 
-describe('published files', () => {
-  it('contains exactly the published files', () => {
-    expect(readdirSync(DIR).sort()).toEqual([...PUBLISHED_FILES].sort());
-  });
+/** JPEG markers a clean photo may carry: JFIF header, tables, frame, scan. No EXIF/GPS, XMP, ICC or comments. */
+const JPEG_MARKERS = [0xe0, 0xdb, 0xc0, 0xc2, 0xc4, 0xdd];
 
-  it('stills carry no metadata', () => {
-    for (const file of Object.values(STILLS)) {
-      const png = readPng(readFileSync(path.join(DIR, file)));
-      expect(png.chunks[0]).toBe('IHDR');
-      expect(png.chunks.at(-1)).toBe('IEND');
-      for (const type of png.chunks) expect(PNG_CHUNKS).toContain(type);
-      expect(png.width).toBeLessThanOrEqual(960);
-    }
-  });
+function jpegMarkers(buf: Buffer): number[] {
+  expect(buf.readUInt16BE(0)).toBe(0xffd8);
+  const markers: number[] = [];
+  for (let o = 2; o < buf.length;) {
+    expect(buf[o]).toBe(0xff);
+    const marker = buf[o + 1];
+    if (marker === 0xda) break; // start of scan: image data follows
+    markers.push(marker);
+    o += 2 + buf.readUInt16BE(o + 2);
+  }
+  return markers;
+}
 
-  for (const part of PRINT_PARTS) {
-    describe(part.file, () => {
-      const buf = readFileSync(path.join(DIR, part.file));
-      const stl = readStl(buf);
-      it('has the expected size and triangle count', () => {
-        expect(buf.length).toBe(84 + 50 * part.triangles);
-        expect(stl.count).toBe(part.triangles);
-      });
-      it('has the exact header and zero attribute bytes', () => {
-        expect(stl.header).toBe(STL_HEADER.padEnd(80, ' '));
-        expect(stl.attrsZero).toBe(true);
-      });
-      it('has the expected bounding box', () => {
-        for (let i = 0; i < 3; i++) {
-          expect(
-            Math.abs(stl.max[i] - stl.min[i] - part.sizeMm[i]),
-          ).toBeLessThan(0.05);
-        }
-      });
-      if (part.id === 'tray') {
-        it('is centred on XY with the floor at -16', () => {
-          [-49.5, -49.5, -16].forEach((v, i) =>
-            expect(Math.abs(stl.min[i] - v)).toBeLessThan(0.05),
-          );
-        });
+describe.each(MODELS.map((m) => [m.filesBase, m] as const))(
+  'published files in %s',
+  (_, model) => {
+    const DIR = dirOf(model);
+
+    it('contains exactly the published files', () => {
+      expect(readdirSync(DIR).sort()).toEqual([...model.publishedFiles].sort());
+    });
+
+    it('stills carry no metadata', () => {
+      for (const file of Object.values(model.stills)) {
+        const png = readPng(readFileSync(path.join(DIR, file)));
+        expect(png.chunks[0]).toBe('IHDR');
+        expect(png.chunks.at(-1)).toBe('IEND');
+        for (const type of png.chunks) expect(PNG_CHUNKS).toContain(type);
+        expect(png.width).toBeLessThanOrEqual(960);
       }
+    });
+
+    it('photos carry no metadata', () => {
+      for (const file of model.publishedFiles.filter((f) =>
+        f.endsWith('.jpg'),
+      )) {
+        const markers = jpegMarkers(readFileSync(path.join(DIR, file)));
+        expect(markers[0]).toBe(0xe0);
+        for (const m of markers) expect(JPEG_MARKERS).toContain(m);
+      }
+    });
+
+    for (const part of model.parts) {
+      describe(part.file, () => {
+        const buf = readFileSync(path.join(DIR, part.file));
+        const stl = readStl(buf);
+        it('has the expected size and triangle count', () => {
+          expect(buf.length).toBe(84 + 50 * part.triangles);
+          expect(stl.count).toBe(part.triangles);
+        });
+        it('has the exact header and zero attribute bytes', () => {
+          expect(stl.header).toBe(model.stlHeader.padEnd(80, ' '));
+          expect(stl.attrsZero).toBe(true);
+        });
+        it('has the expected bounding box', () => {
+          for (let i = 0; i < 3; i++) {
+            expect(
+              Math.abs(stl.max[i] - stl.min[i] - part.sizeMm[i]),
+            ).toBeLessThan(0.05);
+          }
+        });
+      });
+    }
+  },
+);
+
+describe('junction-box base plate', () => {
+  it('is centred on XY with the floor at -16', () => {
+    const stl = readStl(
+      readFileSync(path.join(dirOf(JUNCTION_BOX), 'base-plate.stl')),
+    );
+    [-49.5, -49.5, -16].forEach((v, i) =>
+      expect(Math.abs(stl.min[i] - v)).toBeLessThan(0.05),
+    );
+  });
+});
+
+describe('pole-mount parts', () => {
+  for (const part of POLE_MOUNT.parts) {
+    it(`${part.file} is centred on XY with the floor at 0`, () => {
+      const stl = readStl(
+        readFileSync(path.join(dirOf(POLE_MOUNT), part.file)),
+      );
+      [stl.min[0] + stl.max[0], stl.min[1] + stl.max[1], stl.min[2]].forEach(
+        (v) => expect(Math.abs(v)).toBeLessThan(0.05),
+      );
     });
   }
 });
@@ -98,7 +150,7 @@ describe('published files', () => {
 type Vec3 = [number, number, number];
 
 function stlVertices(file: string): Vec3[] {
-  const buf = readFileSync(path.join(DIR, file));
+  const buf = readFileSync(path.join(dirOf(JUNCTION_BOX), file));
   const out: Vec3[] = [];
   for (let f = 0; f < buf.readUInt32LE(80); f++) {
     for (let v = 0; v < 3; v++) {

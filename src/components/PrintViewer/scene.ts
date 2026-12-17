@@ -2,37 +2,37 @@
 // createViewerScene, so nothing here runs during the server render.
 import type {BufferGeometry, MeshStandardMaterial, Object3D} from 'three';
 
-import {FITS, LABELLED_VIEWS, LABELS, PRINT_PARTS} from './parts';
-import type {PartId, ViewId} from './parts';
+import {allLabels, labelsFor} from './model';
+import type {PrintModel, Vec3} from './model';
 import {fitDistance, ndcToPixels} from './view';
 
 const FOV = 35;
-/** ¾ view from above, from the XIAO side and behind the charger wall, so the strip and both fitted parts show */
-const VIEW_DIRECTION = [-1, 0.9, -1.2] as const;
-/** Starting distance as a share of the bounding-sphere fit; at the ¾ view the parts fill the 4:3 box unclipped. */
-const FRAMING = 0.75;
 
 export interface ViewerScene {
   canvas: HTMLCanvasElement;
   /** Resolves true once the view is on screen, false if a later call or dispose superseded it. */
-  showView(id: ViewId): Promise<boolean>;
-  setColors(colors: Readonly<Record<PartId, string>>): void;
+  showView(id: string): Promise<boolean>;
+  /** Colours by part id. */
+  setColors(colors: Readonly<Record<string, string>>): void;
   dispose(): void;
 }
 
 export async function createViewerScene({
+  model,
   host,
   pins,
   stlBase,
   colors,
 }: {
+  model: PrintModel;
   /** Element the canvas fills; its size drives the renderer. */
   host: HTMLElement;
-  /** Numbered label elements, in LABELS order. */
+  /** Numbered label elements, in allLabels(model) order. */
   pins: () => readonly (HTMLElement | null)[];
   /** Base URL the part files sit under. */
   stlBase: string;
-  colors: Readonly<Record<PartId, string>>;
+  /** Colours by part id. */
+  colors: Readonly<Record<string, string>>;
 }): Promise<ViewerScene> {
   const [THREE, {STLLoader}, {OrbitControls}] = await Promise.all([
     import('three'),
@@ -57,7 +57,7 @@ export async function createViewerScene({
   scene.add(camera);
 
   const materials = Object.fromEntries(
-    PRINT_PARTS.map((p) => [
+    model.parts.map((p) => [
       p.id,
       new THREE.MeshStandardMaterial({
         color: colors[p.id],
@@ -65,7 +65,7 @@ export async function createViewerScene({
         metalness: 0,
       }),
     ]),
-  ) as Record<PartId, MeshStandardMaterial>;
+  ) as Record<string, MeshStandardMaterial>;
 
   const controls = new OrbitControls(camera, canvas);
   controls.enablePan = false;
@@ -88,24 +88,27 @@ export async function createViewerScene({
   canvas.addEventListener('touchmove', onMultiTouch, {passive: false});
 
   const loader = new STLLoader();
-  const geometries = new Map<PartId, Promise<BufferGeometry>>();
-  const views = new Map<ViewId, Promise<Object3D>>();
+  const geometries = new Map<string, Promise<BufferGeometry>>();
+  const views = new Map<string, Promise<{object: Object3D; offset: Vec3}>>();
+  const labels = allLabels(model);
   const point = new THREE.Vector3();
-  let shown: {id: ViewId; object: Object3D} | null = null;
-  let requested: ViewId | null = null;
+  let shown: {id: string; object: Object3D; offset: Vec3} | null = null;
+  let requested: string | null = null;
   let disposed = false;
   let width = 0;
   let height = 0;
 
   function placePins() {
     const elements = pins();
-    const labelled = shown !== null && LABELLED_VIEWS.includes(shown.id);
-    LABELS.forEach((label, i) => {
+    const onView = shown ? labelsFor(model, shown.id) : [];
+    labels.forEach((label, i) => {
       const el = elements[i];
       if (!el) return;
       let visible = false;
-      if (labelled && shown) {
-        point.set(...label.anchor);
+      if (shown && onView.includes(i)) {
+        const [x, y, z] = label.anchor;
+        const [ox, oy, oz] = shown.offset;
+        point.set(x + ox, y + oy, z + oz);
         shown.object.localToWorld(point).project(camera);
         const pos = ndcToPixels(point, width, height);
         visible = pos.visible;
@@ -139,10 +142,10 @@ export async function createViewerScene({
   observer.observe(host);
   controls.addEventListener('change', render);
 
-  function loadGeometry(id: PartId): Promise<BufferGeometry> {
+  function loadGeometry(id: string): Promise<BufferGeometry> {
     let geometry = geometries.get(id);
     if (!geometry) {
-      const part = PRINT_PARTS.find((p) => p.id === id);
+      const part = model.parts.find((p) => p.id === id);
       if (!part) throw new Error(`Unknown part ${id}`);
       geometry = loader.loadAsync(stlBase + part.file);
       geometry.catch(() => geometries.delete(id)); // let a later request retry the load
@@ -151,36 +154,46 @@ export async function createViewerScene({
     return geometry;
   }
 
-  /** One part on its own, or every part with the cap and bar fitted on the base plate. */
-  function loadView(id: ViewId): Promise<Object3D> {
+  /**
+   * The view's parts, placed in the frame part's STL frame and shifted so the frame part's
+   * bounding box is centred on the origin, where the camera looks.
+   */
+  function loadView(id: string): Promise<{object: Object3D; offset: Vec3}> {
     let view = views.get(id);
     if (!view) {
-      const ids: PartId[] = id === 'all' ? ['tray', 'cap', 'bar'] : [id];
-      view = Promise.all(ids.map(loadGeometry)).then((loaded) => {
-        const group = new THREE.Group();
-        group.rotation.x = -Math.PI / 2; // STL is Z-up, three.js is Y-up
-        loaded.forEach((geometry, i) => {
-          const partId = ids[i];
-          const mesh = new THREE.Mesh(geometry, materials[partId]);
-          if (id === 'all' && partId !== 'tray') {
-            mesh.position.set(...FITS[partId].position);
-            mesh.rotation.set(...FITS[partId].rotation);
-          }
-          group.add(mesh);
-        });
-        return group;
-      });
+      const spec = model.views.find((v) => v.id === id);
+      if (!spec) throw new Error(`Unknown view ${id}`);
+      view = Promise.all(spec.parts.map((p) => loadGeometry(p.id))).then(
+        (loaded) => {
+          const frame =
+            loaded[spec.parts.findIndex((p) => p.id === spec.frame)];
+          frame.computeBoundingBox();
+          const centre = frame.boundingBox!.getCenter(new THREE.Vector3());
+          const offset: Vec3 = [-centre.x, -centre.y, -centre.z];
+          const group = new THREE.Group();
+          group.rotation.x = -Math.PI / 2; // STL is Z-up, three.js is Y-up
+          loaded.forEach((geometry, i) => {
+            const part = spec.parts[i];
+            const mesh = new THREE.Mesh(geometry, materials[part.id]);
+            const [x, y, z] = part.position ?? [0, 0, 0];
+            mesh.position.set(x + offset[0], y + offset[1], z + offset[2]);
+            if (part.rotation) mesh.rotation.set(...part.rotation);
+            group.add(mesh);
+          });
+          return {object: group, offset};
+        },
+      );
       view.catch(() => views.delete(id));
       views.set(id, view);
     }
     return view;
   }
 
-  async function showView(id: ViewId): Promise<boolean> {
+  async function showView(id: string): Promise<boolean> {
     requested = id;
-    let object: Object3D;
+    let loaded: {object: Object3D; offset: Vec3};
     try {
-      object = await loadView(id);
+      loaded = await loadView(id);
     } catch (error) {
       if (disposed || requested !== id) return false;
       throw error;
@@ -188,18 +201,18 @@ export async function createViewerScene({
     if (disposed || requested !== id) return false;
 
     if (shown) scene.remove(shown.object);
-    scene.add(object);
-    shown = {id, object};
+    scene.add(loaded.object);
+    shown = {id, ...loaded};
 
-    const sizeOf = id === 'all' ? 'tray' : id;
+    const view = model.views.find((v) => v.id === id)!;
     const fit = fitDistance(
-      PRINT_PARTS.find((p) => p.id === sizeOf)!.sizeMm,
+      model.parts.find((p) => p.id === view.frame)!.sizeMm,
       FOV,
     );
     camera.position
-      .set(...VIEW_DIRECTION)
+      .set(...view.direction)
       .normalize()
-      .multiplyScalar(fit * FRAMING);
+      .multiplyScalar(fit * view.framing);
     camera.near = fit / 100;
     camera.far = fit * 10;
     camera.updateProjectionMatrix();
@@ -215,7 +228,7 @@ export async function createViewerScene({
     canvas,
     showView,
     setColors(next) {
-      for (const p of PRINT_PARTS) materials[p.id].color.set(next[p.id]);
+      for (const p of model.parts) materials[p.id].color.set(next[p.id]);
       render();
     },
     dispose() {

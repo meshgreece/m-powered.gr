@@ -5,60 +5,43 @@ import {useColorMode} from '@docusaurus/theme-common';
 import ThemedImage from '@theme/ThemedImage';
 import {SegmentedControl, WidgetFrame} from '@site/src/components/teaching';
 
-import {
-  FILES_BASE,
-  LABELS,
-  PART_COLORS,
-  PRINT_PARTS,
-  STILLS,
-  VIEWS,
-} from './parts';
-import type {PartId, PrintPart, ViewId} from './parts';
+import {allLabels} from './model';
+import type {ModelPart, PrintModel} from './model';
 import {createViewerScene} from './scene';
 import type {ViewerScene} from './scene';
 import styles from './styles.module.css';
 
-const STILL_ALT =
-  'Τρισδιάστατη απεικόνιση της βάσης στήριξης με θήκη για τέσσερις μπαταρίες 18650. Το μπλε καπάκι USB-C βρίσκεται οριζόντια στη στενή πλαϊνή λωρίδα. Η πορτοκαλί μπάρα φορτιστή είναι όρθια στην εξωτερική πλευρά του ψηλού τοίχου της θήκης.';
 const FAILED =
   'Η τρισδιάστατη προβολή δεν φορτώθηκε. Μπορείς να κατεβάσεις τα αρχεία STL από την ενότητα «Αρχεία εκτύπωσης».';
 const HINT_COARSE = 'Με δύο δάχτυλα περιστρέφεις και μεγεθύνεις.';
 const HINT_FINE = 'Σύρε για περιστροφή, Ctrl (ή ⌘) + ροδέλα για μεγέθυνση.';
 
-const VIEW_OPTIONS = VIEWS.map((v) => ({value: v.id, label: v.label}));
-
-function colorsFor(mode: 'light' | 'dark'): Record<PartId, string> {
-  return {
-    tray: PART_COLORS.tray[mode],
-    cap: PART_COLORS.cap[mode],
-    bar: PART_COLORS.bar[mode],
-  };
-}
-
-function canvasLabel(id: ViewId): string {
-  const label = VIEWS.find((v) => v.id === id)?.label ?? '';
-  return `Τρισδιάστατη προβολή: ${label}. Οι αριθμοί της προβολής «Όλα μαζί» αντιστοιχούν στις επεξηγήσεις της ενότητας «Πώς δένει» παρακάτω.`;
+function colorsFor(
+  model: PrintModel,
+  mode: 'light' | 'dark',
+): Record<string, string> {
+  return Object.fromEntries(model.parts.map((p) => [p.id, p.color[mode]]));
 }
 
 type Status = 'loading' | 'ready' | 'failed';
 
-export default function JunctionBoxViewer() {
+export default function PrintViewer({model}: {model: PrintModel}) {
   const {colorMode} = useColorMode();
-  const stillLight = useBaseUrl(FILES_BASE + STILLS.light);
-  const stillDark = useBaseUrl(FILES_BASE + STILLS.dark);
-  const stlBase = useBaseUrl(FILES_BASE);
+  const stillLight = useBaseUrl(model.filesBase + model.stills.light);
+  const stillDark = useBaseUrl(model.filesBase + model.stills.dark);
+  const stlBase = useBaseUrl(model.filesBase);
 
-  const [view, setView] = useState<ViewId>('all');
+  const [view, setView] = useState<string>(model.views[0].id);
   const [status, setStatus] = useState<Status>('loading');
   const hostRef = useRef<HTMLDivElement>(null);
   const pinRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const sceneRef = useRef<ViewerScene | null>(null);
-  const viewRef = useRef<ViewId>(view);
-  const shownRef = useRef<ViewId | null>(null);
+  const viewRef = useRef<string>(view);
+  const shownRef = useRef<string | null>(null);
   const modeRef = useRef(colorMode);
 
   // Swaps the still for the canvas once the first frame of a view is drawn.
-  function display(id: ViewId) {
+  function display(id: string) {
     const scene = sceneRef.current;
     if (!scene) return;
     scene.showView(id).then(
@@ -66,7 +49,10 @@ export default function JunctionBoxViewer() {
         if (!drawn) return;
         shownRef.current = id;
         // Labelled once drawn, so the canvas never names a view it isn't showing.
-        scene.canvas.setAttribute('aria-label', canvasLabel(id));
+        scene.canvas.setAttribute(
+          'aria-label',
+          model.canvasLabel(model.views.find((v) => v.id === id)!),
+        );
         setStatus((s) => (s === 'loading' ? 'ready' : s));
       },
       () => {
@@ -92,10 +78,11 @@ export default function JunctionBoxViewer() {
     if (!host) return undefined;
     let cancelled = false;
     createViewerScene({
+      model,
       host,
       pins: () => pinRefs.current,
       stlBase,
-      colors: colorsFor(modeRef.current),
+      colors: colorsFor(model, modeRef.current),
     }).then(
       (scene) => {
         if (cancelled) {
@@ -104,7 +91,7 @@ export default function JunctionBoxViewer() {
         }
         scene.canvas.setAttribute('role', 'img');
         // The colour mode can settle while the scene loads (hydration starts in the default mode).
-        scene.setColors(colorsFor(modeRef.current));
+        scene.setColors(colorsFor(model, modeRef.current));
         sceneRef.current = scene;
         display(viewRef.current);
       },
@@ -117,15 +104,15 @@ export default function JunctionBoxViewer() {
       sceneRef.current?.dispose();
       sceneRef.current = null;
     };
-    // Built once per base URL; view and colour changes reach the scene through display() and setColors().
-  }, [stlBase]);
+    // Built once per model and base URL; view and colour changes reach the scene through display() and setColors().
+  }, [model, stlBase]);
 
   useEffect(() => {
     modeRef.current = colorMode;
-    sceneRef.current?.setColors(colorsFor(colorMode));
-  }, [colorMode]);
+    sceneRef.current?.setColors(colorsFor(model, colorMode));
+  }, [model, colorMode]);
 
-  function choose(id: ViewId) {
+  function choose(id: string) {
     viewRef.current = id;
     setView(id);
     display(id);
@@ -135,7 +122,7 @@ export default function JunctionBoxViewer() {
     <WidgetFrame>
       <SegmentedControl
         legend="Προβολή"
-        options={VIEW_OPTIONS}
+        options={model.views.map((v) => ({value: v.id, label: v.label}))}
         value={view}
         onChange={choose}
         disabled={status === 'failed'}
@@ -144,7 +131,7 @@ export default function JunctionBoxViewer() {
         {status !== 'ready' && (
           <ThemedImage
             className={styles.still}
-            alt={STILL_ALT}
+            alt={model.stillAlt}
             sources={{light: stillLight, dark: stillDark}}
           />
         )}
@@ -155,7 +142,7 @@ export default function JunctionBoxViewer() {
           )}
         >
           <div ref={hostRef} className={styles.host} />
-          {LABELS.map((label, i) => (
+          {allLabels(model).map((label, i) => (
             <span
               key={label.n}
               ref={(el) => {
@@ -186,8 +173,8 @@ export default function JunctionBoxViewer() {
   );
 }
 
-function DownloadLink({part}: {part: PrintPart}) {
-  const href = useBaseUrl(FILES_BASE + part.file);
+function DownloadLink({filesBase, part}: {filesBase: string; part: ModelPart}) {
+  const href = useBaseUrl(filesBase + part.file);
   return (
     <a href={href} download>
       {part.label} (STL)
@@ -195,12 +182,12 @@ function DownloadLink({part}: {part: PrintPart}) {
   );
 }
 
-export function JunctionBoxDownloads() {
+export function PrintDownloads({model}: {model: PrintModel}) {
   return (
     <ul className={styles.downloads}>
-      {PRINT_PARTS.map((part) => (
+      {model.parts.map((part) => (
         <li key={part.id}>
-          <DownloadLink part={part} />
+          <DownloadLink filesBase={model.filesBase} part={part} />
         </li>
       ))}
     </ul>

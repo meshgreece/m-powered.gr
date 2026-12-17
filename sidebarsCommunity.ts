@@ -31,6 +31,11 @@ const sidebars: SidebarsConfig = {
           id: 'nodes/junction-box-node',
           label: 'Κόμβος σε κουτί διακλάδωσης',
         },
+        {
+          type: 'doc',
+          id: 'nodes/pole-mount-node',
+          label: 'Κόμβος σε κουτί με στήριγμα για κοντάρι',
+        },
       ],
     },
   ],

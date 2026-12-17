@@ -1,65 +1,28 @@
 import {readFileSync} from 'node:fs';
 
 import {describe, expect, it} from 'vitest';
-import {FITS, LABELS, PRINT_PARTS, VIEWS} from './parts';
-import {fitDistance, ndcToPixels, rotatedSize} from './view';
+import {allLabels, labelsFor} from '../model';
+import {rotatedSize} from '../view';
+import {FITS, JUNCTION_BOX} from './junctionBox';
 
-const part = (id: string) => PRINT_PARTS.find((p) => p.id === id)!;
-
-describe('ndcToPixels', () => {
-  it('maps the centre to the middle of the box', () => {
-    expect(ndcToPixels({x: 0, y: 0, z: 0.5}, 400, 300)).toEqual({
-      left: 200,
-      top: 150,
-      visible: true,
-    });
-  });
-  it('maps the top-left corner to the origin', () => {
-    expect(ndcToPixels({x: -1, y: 1, z: 0}, 400, 300)).toEqual({
-      left: 0,
-      top: 0,
-      visible: true,
-    });
-  });
-  it('hides points outside the frustum', () => {
-    expect(ndcToPixels({x: 1.2, y: 0, z: 0}, 400, 300).visible).toBe(false);
-    expect(ndcToPixels({x: 0, y: 0, z: 1.01}, 400, 300).visible).toBe(false);
-  });
-});
-
-describe('fitDistance', () => {
-  it('fits the bounding sphere with a 15% margin', () => {
-    const expected =
-      (Math.hypot(99, 99, 32) / 2 / Math.sin((17.5 * Math.PI) / 180)) * 1.15;
-    expect(fitDistance([99, 99, 32], 35)).toBeCloseTo(expected, 3);
-  });
-  it('needs more distance for the tray than for the cap', () => {
-    expect(fitDistance(part('tray').sizeMm, 35)).toBeGreaterThan(
-      fitDistance(part('cap').sizeMm, 35),
-    );
-  });
-});
-
-describe('rotatedSize', () => {
-  it('leaves an unrotated box as it is', () => {
-    expect(rotatedSize([19, 10, 2], [0, 0, 0])).toEqual([19, 10, 2]);
-  });
-  it('stands the charger bar upright: length along Z, thickness along Y', () => {
-    rotatedSize([30, 4.5, 2], FITS.bar.rotation).forEach((v, i) =>
-      expect(v).toBeCloseTo([4.5, 2, 30][i], 6),
-    );
-  });
-});
+const part = (id: string) => JUNCTION_BOX.parts.find((p) => p.id === id)!;
+const LABELS = JUNCTION_BOX.views.find((v) => v.id === 'all')!.labels;
 
 describe('VIEWS', () => {
   it('start with all parts together, then each part on its own', () => {
-    expect(VIEWS.map((v) => v.id)).toEqual(['all', 'tray', 'cap', 'bar']);
+    expect(JUNCTION_BOX.views.map((v) => v.id)).toEqual([
+      'all',
+      'tray',
+      'cap',
+      'bar',
+    ]);
   });
 });
 
 describe('LABELS', () => {
   it('are numbered 1 to 6 in order', () => {
-    expect(LABELS.map((l) => l.n)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(allLabels(JUNCTION_BOX).map((l) => l.n)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(labelsFor(JUNCTION_BOX, 'all')).toEqual([0, 1, 2, 3, 4, 5]);
   });
   it('carry only a number and a position; the page explains each part', () => {
     for (const label of LABELS) {
@@ -69,7 +32,7 @@ describe('LABELS', () => {
   it('each number is explained on the community page', () => {
     const page = readFileSync(
       new URL(
-        '../../../community/nodes/junction-box-node.mdx',
+        '../../../../community/nodes/junction-box-node.mdx',
         import.meta.url,
       ),
       'utf8',

@@ -15,7 +15,8 @@ keywords:
 ---
 
 import CommunityCredit from '@site/src/components/CommunityCredit';
-import JunctionBoxViewer, {JunctionBoxDownloads} from '@site/src/components/JunctionBoxViewer';
+import PrintViewer, {PrintDownloads} from '@site/src/components/PrintViewer';
+import {JUNCTION_BOX} from '@site/src/components/PrintViewer/models/junctionBox';
 
 # Κόμβος με ηλιακό πάνελ σε κουτί διακλάδωσης 101×101
 
@@ -23,11 +24,11 @@ import JunctionBoxViewer, {JunctionBoxDownloads} from '@site/src/components/Junc
 
 :::tip[Τι να κρατήσεις]
 
-Το σχέδιο είναι για κόμβο με ηλιακό πάνελ σε κοινό κουτί διακλάδωσης 101×101 mm IP65. Η βάση στήριξης έχει θέσεις για τέσσερις μπαταρίες 18650, ένα XIAO nRF52840 και τον ηλιακό φορτιστή CN3791. Τα αρχεία εκτύπωσης είναι παρακάτω. Το σχέδιο δεν έχει θέση για πλακέτα προστασίας μπαταρίας, οπότε βάλε μια πλακέτα 1S όπου χωράει, π.χ. πάνω στις μπαταρίες.
+Το σχέδιο είναι για κόμβο με ηλιακό πάνελ σε κοινό κουτί διακλάδωσης 101×101 mm IP65. Η βάση στήριξης έχει θέσεις για τέσσερις μπαταρίες 18650, ένα XIAO nRF52840 και τον CN3791, τον φορτιστή του ηλιακού πάνελ. Τα αρχεία εκτύπωσης είναι παρακάτω. Το σχέδιο δεν έχει θέση για πλακέτα προστασίας μπαταρίας, οπότε βάλε μια πλακέτα 1S όπου χωράει, π.χ. πάνω στις μπαταρίες.
 
 :::
 
-<JunctionBoxViewer />
+<PrintViewer model={JUNCTION_BOX} />
 
 ## Πώς δένει
 
@@ -47,7 +48,7 @@ import JunctionBoxViewer, {JunctionBoxDownloads} from '@site/src/components/Junc
 | --- | --- | --- | --- |
 | Κουτί διακλάδωσης 101×101 mm IP65 | Kouvidis, κωδ. 3022032 (CONDUR ISR 1250NT) | <span style={{whiteSpace: 'nowrap'}}>3,35 €</span> | <a href="https://www.kafkas.gr/ilektrologika/plastika-spiral-koutia-chalyvdina/vareos-typou/koutia-vareos-typou-betou/koutia-vareos-typou/kouvidis-kouti-epitoicho-eisodos-101x101mm-ip65-anoichto-gkri-tetragono_180595/" target="_blank" rel="nofollow noopener noreferrer" aria-label="Σελίδα του Kafkas για το κουτί διακλάδωσης Kouvidis (ανοίγει σε νέα καρτέλα)" style={{whiteSpace: 'nowrap'}}>Kafkas ↗</a> |
 | Στυπιοθλίπτης | όποιος ταιριάζει | — | — |
-| Ηλιακός φορτιστής MPPT | CN3791 για 1 στοιχείο 3,7 V. Διάλεξε την έκδοση για την τάση του πάνελ (6, 9 ή 12 V). | <span style={{whiteSpace: 'nowrap'}}>3,44 €</span> | <a href="https://www.aliexpress.com/item/1005008744020414.html" target="_blank" rel="nofollow noopener noreferrer" aria-label="Αγγελία στο AliExpress για τον φορτιστή CN3791 (ανοίγει σε νέα καρτέλα)" style={{whiteSpace: 'nowrap'}}>AliExpress ↗</a> |
+| Φορτιστής του ηλιακού πάνελ | CN3791 MPPT για 1 στοιχείο 3,7 V. Διάλεξε την έκδοση για την τάση του πάνελ (6, 9 ή 12 V). | <span style={{whiteSpace: 'nowrap'}}>3,44 €</span> | <a href="https://www.aliexpress.com/item/1005008744020414.html" target="_blank" rel="nofollow noopener noreferrer" aria-label="Αγγελία στο AliExpress για τον φορτιστή CN3791 (ανοίγει σε νέα καρτέλα)" style={{whiteSpace: 'nowrap'}}>AliExpress ↗</a> |
 | Υποδοχή USB-C | AOKIN, θηλυκή για σασί, 2 ακίδες, 5 τεμ. | <span style={{whiteSpace: 'nowrap'}}>3,82 € / 5 τεμ.</span> | <a href="https://www.aliexpress.com/item/1005009816091295.html" target="_blank" rel="nofollow noopener noreferrer" aria-label="Αγγελία στο AliExpress για την υποδοχή USB-C της AOKIN (ανοίγει σε νέα καρτέλα)" style={{whiteSpace: 'nowrap'}}>AliExpress ↗</a> |
 | Διακόπτης on/off | SS12D00, 3 ακίδες, 20 τεμ. | <span style={{whiteSpace: 'nowrap'}}>2,57 € / 20 τεμ.</span> | <a href="https://www.aliexpress.com/item/1005008330569768.html" target="_blank" rel="nofollow noopener noreferrer" aria-label="Αγγελία στο AliExpress για τον διακόπτη SS12D00 (ανοίγει σε νέα καρτέλα)" style={{whiteSpace: 'nowrap'}}>AliExpress ↗</a> |
 | Ελατήρια επαφής 18650 | 10 ζεύγη +/− | <span style={{whiteSpace: 'nowrap'}}>2,70 € / 20 τεμ.</span> | <a href="https://www.aliexpress.com/item/1005007394265670.html" target="_blank" rel="nofollow noopener noreferrer" aria-label="Αγγελία στο AliExpress για τα ελατήρια επαφής 18650 (ανοίγει σε νέα καρτέλα)" style={{whiteSpace: 'nowrap'}}>AliExpress ↗</a> |
@@ -70,7 +71,7 @@ import JunctionBoxViewer, {JunctionBoxDownloads} from '@site/src/components/Junc
 
 ## Αρχεία εκτύπωσης
 
-<JunctionBoxDownloads />
+<PrintDownloads model={JUNCTION_BOX} />
 
 Προτίμησε PETG ή υλικό με ακόμη μεγαλύτερη αντοχή σε υψηλές θερμοκρασίες. Οι προτεινόμενες ρυθμίσεις είναι nozzle 0,4 mm, layer height 0,16 mm, 2 walls και infill 15%, χωρίς supports.
 
