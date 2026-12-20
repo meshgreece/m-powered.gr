@@ -35,7 +35,7 @@ const sidebars: SidebarsConfig = {
         {
           type: 'doc',
           id: 'recommended-hardware',
-          label: 'Προτεινόμενο υλικό',
+          label: 'Επιλογή συσκευής',
         },
         {
           type: 'doc',

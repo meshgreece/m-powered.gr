@@ -178,7 +178,7 @@ const config: Config = {
               to: '/docs/network-settings',
             },
             {
-              label: 'Προτεινόμενο υλικό',
+              label: 'Επιλογή συσκευής',
               to: '/docs/recommended-hardware',
             },
             {
