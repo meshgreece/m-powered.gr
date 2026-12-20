@@ -16,9 +16,9 @@ description: "Backbone κόμβοι του Meshtastic Greece Community: πώς �
 
 ## Favorites ανάμεσα σε router
 
-Ένας `ROUTER`, `ROUTER_LATE` ή [`CLIENT_BASE`](./roles#ρόλος-client_base) δεν μειώνει το hop limit ενός πακέτου όταν το ακούει από κόμβο που μόλις το αναμετέδωσε, είναι στα `Favorites` του και έχει ρόλο `ROUTER`, `ROUTER_LATE` ή `CLIENT_BASE`. Από το firmware 2.8, αυτό ισχύει μόνο όταν ο κόμβος αναγνωρίζει με βεβαιότητα ποιος το αναμετέδωσε. Το πρώτο hop όμως μετράει πάντα: όταν ένας τέτοιος κόμβος ακούει το πακέτο απευθείας από τον αποστολέα του, μειώνει το hop limit, ακόμη κι αν ο αποστολέας είναι στα `Favorites`.
+Σε κάθε backbone router βάλε στα `Favorites` τους γειτονικούς router της διαδρομής. Ένας `ROUTER`, `ROUTER_LATE` ή [`CLIENT_BASE`](./roles#ρόλος-client_base) συνήθως δεν μειώνει το hop limit ενός πακέτου που αναμετέδωσε κόμβος στα `Favorites` του με έναν από αυτούς τους ρόλους. Έτσι, τα μηνύματα περνούν από το backbone χωρίς να χάνουν hops.
 
-Γι' αυτό, σε κάθε backbone router βάλε στα `Favorites` τους γειτονικούς router της διαδρομής. Έτσι, μετά το πρώτο hop, το backbone δεν μειώνει το hop limit των μηνυμάτων που μεταφέρει. Από το firmware 2.8 αυτό δεν ισχύει για τα κρυπτογραφημένα direct messages, που οι router δεν μπορούν να διαβάσουν.
+Το πρώτο hop μετράει πάντα: ένα πακέτο που ακούγεται απευθείας από τον αποστολέα του χάνει ένα hop, ακόμη κι αν ο αποστολέας είναι στα `Favorites`. Από το firmware 2.8 ο κανόνας δεν ισχύει για τα κρυπτογραφημένα direct messages, που οι router δεν μπορούν να διαβάσουν.
 
 <FavoritesHops />
 
