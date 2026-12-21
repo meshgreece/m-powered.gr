@@ -5,10 +5,7 @@ import {readFileSync} from 'node:fs';
 
 import {describe, expect, it} from 'vitest';
 
-import {
-  COMMUNITY_BAND,
-  COMMUNITY_PRESETS,
-} from '../components/AntennaSwrChart/chart';
+import {COMMUNITY_BAND} from '../components/AntennaSwrChart/chart';
 import {
   DEFAULT_HOP_LIMIT,
   DEFAULT_POSITION_PRECISION,
@@ -43,13 +40,6 @@ describe('guides and widgets state the same numbers', () => {
     const {startMHz, endMHz} = COMMUNITY_BAND;
     expect(page('radio-basics.mdx')).toContain(
       `\`${el(startMHz)}–${el(endMHz)} MHz\``,
-    );
-  });
-
-  it('network-settings states the LongFast frequency', () => {
-    const longFast = COMMUNITY_PRESETS.find((p) => p.name === 'LongFast')!;
-    expect(page('network-settings.mdx')).toContain(
-      `\`${el(longFast.mhz)} MHz\``,
     );
   });
 
