@@ -20,9 +20,11 @@ function HomepageHeader() {
             Ένα δίκτυο που το στήνουμε μαζί
           </Heading>
           <p className={styles.heroLead}>
-            Το m-powered.gr είναι ο ανεξάρτητος ιστότοπος του Meshtastic Greece
-            Community για χρήστες Meshtastic στην Ελλάδα. Βρες οδηγίες, προφίλ
-            ρυθμίσεων και εργαλεία monitoring.
+            Με το <Link to="/docs/what-is-meshtastic">Meshtastic</Link> μικρές
+            συσκευές ανταλλάσσουν σύντομα μηνύματα χωρίς internet και χωρίς
+            δίκτυο κινητής. Στον ανεξάρτητο ιστότοπο του Meshtastic Greece
+            Community θα βρεις οδηγίες, προφίλ ρυθμίσεων και εργαλεία
+            monitoring.
           </p>
           <div className={styles.heroActions}>
             <a className={styles.primaryButton} href="#quick-start">
