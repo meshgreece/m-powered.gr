@@ -48,13 +48,42 @@ description: Ο MQTT broker του m-powered.gr, η διαφορά μεταξύ 
 
 | Ρύθμιση | Τιμή |
 | --- | --- |
-| Server address — `address` | `mqtt.m-powered.gr` |
-| TCP port | `1883` |
-| TLS enabled — `tlsEnabled` | Απενεργοποιημένο — `false` |
+| Address — `address` | `mqtt.m-powered.gr` |
+| Θύρα TCP | `1883`, η προεπιλογή. Δεν χρειάζεται να τη συμπληρώσεις. |
+| TLS Enabled — `tlsEnabled` | Απενεργοποιημένο — `false` |
 | Username — `username` | `meshdev` |
 | Password — `password` | `large4cats` |
-| Root topic — `root`, για NarrowSlow | `msh/EU_N_868/GR` |
-| Root topic — `root`, για LongFast | `msh/EU_868/GR` |
+| Root Topic — `root`, για NarrowSlow | `msh/EU_N_868/GR` |
+| Root Topic — `root`, για LongFast | `msh/EU_868/GR` |
+
+<Tabs groupId="phone-os">
+<TabItem value="android" label="Android" default>
+
+Πήγαινε στο «Settings → Module configuration → MQTT».
+
+Μετά τις αλλαγές πάτα «Save & restart», στο τέλος της οθόνης. Ο κόμβος θα κάνει επανεκκίνηση.
+
+<figure className="guide-figure">
+  <img className="guide-shot" src={mqttAndroid} width="300" height="576" loading="lazy" alt="Οι ρυθμίσεις MQTT στο Android: MQTT Enabled ενεργό, Address mqtt.m-powered.gr, Username meshdev, κρυμμένο Password, TLS Enabled απενεργοποιημένο και Root Topic msh/EU_N_868/GR." />
+  <figcaption>Παράδειγμα για NarrowSlow. Για LongFast άλλαξε το `Root Topic` σε `msh/EU_868/GR`.</figcaption>
+</figure>
+
+</TabItem>
+<TabItem value="ios" label="iOS">
+
+Πήγαινε στο «Settings → Module Configuration → MQTT». Τα πεδία `Username` και `Password` εμφανίζονται μόλις αλλάξεις το `Address`. Το `TLS Enabled` μένει ενεργό, οπότε απενεργοποίησέ το.
+
+Στην αρχή της οθόνης η εφαρμογή προειδοποιεί για το duty cycle. Η προειδοποίηση αφορά την κίνηση MQTT που επιστρέφει στο LoRa, και ο [broker της κοινότητας](#τι-κάνει-ο-δικός-μας-broker) δεν στέλνει τέτοια κίνηση.
+
+Μετά τις αλλαγές πάτα «Save» και επιβεβαίωσε την αποθήκευση.
+
+<figure className="guide-figure">
+  <img className="guide-shot" src={mqttIos} width="300" height="450" loading="lazy" alt="Οι ρυθμίσεις MQTT στο iOS: Root Topic msh/EU_N_868/GR, Address mqtt.m-powered.gr, Username meshdev, κρυμμένο Password και TLS Enabled απενεργοποιημένο." />
+  <figcaption>Παράδειγμα για NarrowSlow. Για LongFast άλλαξε το `Root Topic` σε `msh/EU_868/GR`.</figcaption>
+</figure>
+
+</TabItem>
+</Tabs>
 
 Το `root` είναι πρόθεμα των MQTT topics και δεν αλλάζει το region ή το preset LoRa. Βάλε την τιμή που αντιστοιχεί στο προφίλ σου.
 
@@ -77,3 +106,8 @@ description: Ο MQTT broker του m-powered.gr, η διαφορά μεταξύ 
 Η ροή περιλαμβάνει κάθε τύπο πακέτου Meshtastic που φτάνει στην υποδομή, όπως δημόσια μηνύματα, θέση και telemetry. Για τη δημόσια προβολή των δεδομένων και τη διάκριση ανάμεσα σε δημόσια μηνύματα και κρυπτογραφημένα direct messages, διάβασε την [πολιτική απορρήτου](/privacy).
 
 Οι επίσημες οδηγίες για το [MQTT module](https://meshtastic.org/docs/configuration/module/mqtt/), τα [κανάλια](https://meshtastic.org/docs/configuration/radio/channels/) και τις [ρυθμίσεις LoRa](https://meshtastic.org/docs/configuration/radio/lora/) περιγράφουν τις δυνατότητες του Meshtastic γενικά. Η παραπάνω λειτουργία αφορά τον broker του m-powered.gr.
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import mqttAndroid from '@site/src/assets/app-settings/mqtt-android.webp';
+import mqttIos from '@site/src/assets/app-settings/mqtt-ios.webp';

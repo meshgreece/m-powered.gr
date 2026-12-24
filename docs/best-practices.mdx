@@ -25,11 +25,73 @@ description: Συμβουλές του Meshtastic Greece Community για τη �
 
 Από το firmware 2.8, ο κόμβος δεν κοινοποιεί θέση από προεπιλογή στα κανάλια με δημόσια γνωστό κλειδί. Το ίδιο ισχύει για κόμβους που αναβαθμίζονται από παλαιότερη έκδοση. Αν θέλεις να μοιράζεσαι θέση, ενεργοποίησε την κοινοποίηση στο κανάλι. Το [προφίλ της κοινότητας](./configuration-generator) την ενεργοποιεί στο κύριο κανάλι με ακρίβεια περίπου `1,5 km`. Για σταθερό κόμβο η γεννήτρια προτείνει περίπου `729 m`. Για `CLIENT`, το προεπιλεγμένο `Broadcast Interval` είναι 60 λεπτά.
 
+<Tabs groupId="phone-os">
+<TabItem value="android" label="Android" default>
+
+Πήγαινε στο «Settings → Channels» και πάτα το κύριο κανάλι, εδώ το `NarrowSlow`.
+
+Μετά τις αλλαγές πάτα «Save» και ύστερα «Send», κάτω από τη λίστα των καναλιών. Χωρίς το «Send», οι αλλαγές δεν φτάνουν στον κόμβο.
+
+<figure className="guide-figure">
+  <img className="guide-shot" src={channelPositionAndroid} width="300" height="500" loading="lazy" alt="Το κανάλι NarrowSlow στην εφαρμογή για Android: το Position enabled είναι ενεργό και η ακρίβεια γράφει ± 1.5 km." />
+  <figcaption>Ενεργοποίησε την κοινοποίηση θέσης και διάλεξε την ακρίβεια.</figcaption>
+</figure>
+
+</TabItem>
+<TabItem value="ios" label="iOS">
+
+Πήγαινε στο «Settings → Radio Configuration → Channels» και πάτα το κύριο κανάλι, εδώ το `NarrowSlow`. Μετά τις αλλαγές πάτα «Save».
+
+<figure className="guide-figure">
+  <img className="guide-shot" src={channelPositionIos} width="300" height="376" loading="lazy" alt="Το κανάλι NarrowSlow στην εφαρμογή για iOS: το Positions Enabled είναι ενεργό και το Approximate Location γράφει Within 1.5 km." />
+  <figcaption>Ενεργοποίησε την κοινοποίηση θέσης και διάλεξε την ακρίβεια.</figcaption>
+</figure>
+
+</TabItem>
+</Tabs>
+
 Από το firmware 2.8, με `Fixed Position` ή όταν ο κόμβος δεν μετακινείται, δεν στέλνει την ίδια θέση συχνότερα από μία φορά κάθε 6 ώρες περίπου, ακόμη κι αν το `Broadcast Interval` είναι μικρότερο. Στο 2.7 στέλνει στο κανονικό διάστημα.
 
-Σε φορητό κόμβο, χρησιμοποίησε `Smart Broadcast` και τις προεπιλογές του firmware ως αφετηρία. Λειτουργεί μαζί με το `Broadcast Interval` και προσθέτει ενημερώσεις όταν η κίνηση το δικαιολογεί. Μη μικραίνεις την ελάχιστη απόσταση ή το ελάχιστο διάστημα χωρίς συγκεκριμένη ανάγκη.
+Σε φορητό κόμβο, χρησιμοποίησε `Smart Position` και τις προεπιλογές του firmware ως αφετηρία. Λειτουργεί μαζί με το `Broadcast Interval` και προσθέτει ενημερώσεις όταν η κίνηση το δικαιολογεί. Μη μικραίνεις την ελάχιστη απόσταση ή το ελάχιστο διάστημα χωρίς συγκεκριμένη ανάγκη.
 
-Το `GPS Update Interval` καθορίζει πόσο συχνά η συσκευή προσπαθεί να βρει θέση. Οι ρυθμίσεις εκπομπής καθορίζουν πότε αυτή μεταδίδεται στο mesh. Δες τις [επίσημες ρυθμίσεις θέσης](https://meshtastic.org/docs/configuration/radio/position/) για τα πεδία της εφαρμογής.
+<Tabs groupId="phone-os">
+<TabItem value="android" label="Android" default>
+
+Πήγαινε στο «Settings → Device configuration → Position».
+
+Σε σταθερό κόμβο, ενεργοποίησε το `Fixed Position` και συμπλήρωσε τις συντεταγμένες στα πεδία `Latitude` και `Longitude` που εμφανίζονται.
+
+Μετά τις αλλαγές πάτα «Save & restart», στο τέλος της οθόνης. Ο κόμβος θα κάνει επανεκκίνηση.
+
+<figure className="guide-figure">
+  <div className="guide-pair">
+    <img className="guide-shot" src={positionPacketAndroid} width="300" height="338" loading="lazy" alt="Η κάρτα Position Packet στο Android: Broadcast Interval 1 ώρα, Smart Position ενεργό, Minimum Interval 5 λεπτά και Minimum Distance 100 μέτρα." />
+    <img className="guide-shot" src={positionGpsAndroid} width="300" height="124" loading="lazy" alt="Η ενότητα Device GPS στο Android με το Fixed Position απενεργοποιημένο." />
+  </div>
+  <figcaption>Για φορητό κόμβο κράτησε ενεργό το `Smart Position`. Για σταθερό κόμβο ενεργοποίησε το `Fixed Position`.</figcaption>
+</figure>
+
+</TabItem>
+<TabItem value="ios" label="iOS">
+
+Πήγαινε στο «Settings → Device Configuration → Position».
+
+Σε σταθερό κόμβο, ενεργοποίησε το `Fixed Position` όταν βρίσκεσαι στο σημείο του κόμβου και πάτα «Set»: η εφαρμογή στέλνει στον κόμβο την τρέχουσα θέση του κινητού. Αν δεν βλέπεις το `Fixed Position`, το GPS του κόμβου είναι ενεργό: επίλεξε πρώτα «Disabled».
+
+Μετά τις αλλαγές πάτα «Save» και επιβεβαίωσε την αποθήκευση.
+
+<figure className="guide-figure">
+  <div className="guide-pair">
+    <img className="guide-shot" src={positionPacketIos} width="300" height="296" loading="lazy" alt="Η κάρτα Position Packet στο iOS: Broadcast Interval 1 ώρα, Smart Position ενεργό, Minimum Interval 5 λεπτά και Minimum Distance 100." />
+    <img className="guide-shot" src={positionGpsIos} width="300" height="169" loading="lazy" alt="Η ενότητα Device GPS στο iOS με τις επιλογές Disabled, Enabled και Not Present, και με το Fixed Position απενεργοποιημένο." />
+  </div>
+  <figcaption>Για φορητό κόμβο κράτησε ενεργό το `Smart Position`. Για σταθερό κόμβο ενεργοποίησε το `Fixed Position`.</figcaption>
+</figure>
+
+</TabItem>
+</Tabs>
+
+Το `Update Interval`, στην ενότητα «Device GPS», καθορίζει πόσο συχνά η συσκευή προσπαθεί να βρει θέση. Οι ρυθμίσεις εκπομπής καθορίζουν πότε αυτή μεταδίδεται στο mesh. Αν δεν βλέπεις το `Update Interval`, το GPS του κόμβου δεν είναι ενεργό ή έχεις ενεργοποιήσει το `Fixed Position`. Δες τις [επίσημες ρυθμίσεις θέσης](https://meshtastic.org/docs/configuration/radio/position/) για τα πεδία της εφαρμογής.
 
 Η ακρίβεια κοινοποίησης ρυθμίζεται κι αυτή χωριστά από τη συχνότητα εκπομπής. Διάλεξε με πόση ακρίβεια θέλεις να κοινοποιείς τη θέση σου. Για εμφάνιση στον χάρτη δεν χρειάζεται πλήρης ακρίβεια. Από το firmware 2.8, στα κανάλια με δημόσια γνωστό κλειδί η θέση μεταδίδεται με ακρίβεια έως περίπου `729 m`, όποια τιμή κι αν επιλέξεις. Θέση με μεγαλύτερη ακρίβεια μεταδίδεται μόνο σε ιδιωτικά κανάλια. Στα ιδιωτικά κανάλια, καθώς και σε παλαιότερο firmware, η πλήρης ακρίβεια μπορεί να αποκαλύπτει το σπίτι ή τη διαδρομή σου. Αν ο κόμβος σου είναι gateway, έλεγξε χωριστά το [map reporting](./mqtt#module-gateway-και-ρυθμίσεις-καναλιού). Πριν μοιραστείς θέση σπιτιού ή διαδρομές, διάβασε την [πολιτική απορρήτου](/privacy).
 
@@ -44,6 +106,33 @@ description: Συμβουλές του Meshtastic Greece Community για τη �
 - **Μετρήσεις συσκευής**, όπως μπαταρία και χρήση καναλιού: κάθε 3 ώρες.
 - **Αισθητήρες:** κάθε 1 ώρα, μόνο αν χρησιμοποιείς τα δεδομένα τους.
 - **Θέση:** τις [προεπιλογές του firmware](#θέση).
+
+<Tabs groupId="phone-os">
+<TabItem value="android" label="Android" default>
+
+Πήγαινε στο «Settings → Module configuration → Telemetry».
+
+Μετά τις αλλαγές πάτα «Save & restart», στο τέλος της οθόνης. Ο κόμβος θα κάνει επανεκκίνηση.
+
+<figure className="guide-figure">
+  <img className="guide-shot" src={telemetryAndroid} width="300" height="199" loading="lazy" alt="Οι ρυθμίσεις Telemetry στο Android: Broadcast Device Metrics ενεργό και Device Metrics Interval 3 ώρες." />
+  <figcaption>Ενεργοποίησε τις μετρήσεις συσκευής και όρισε διάστημα 3 ωρών.</figcaption>
+</figure>
+
+</TabItem>
+<TabItem value="ios" label="iOS">
+
+Πήγαινε στο «Settings → Module Configuration → Telemetry». Το `Device Metrics Interval` εμφανίζεται μόλις ενεργοποιήσεις το `Broadcast Device Metrics`.
+
+Μετά τις αλλαγές πάτα «Save» και επιβεβαίωσε την αποθήκευση.
+
+<figure className="guide-figure">
+  <img className="guide-shot" src={telemetryIos} width="300" height="186" loading="lazy" alt="Οι ρυθμίσεις Telemetry στο iOS: Broadcast Device Metrics ενεργό και Device Metrics Interval 3 ώρες." />
+  <figcaption>Ενεργοποίησε τις μετρήσεις συσκευής και όρισε διάστημα 3 ωρών.</figcaption>
+</figure>
+
+</TabItem>
+</Tabs>
 
 ## Hop limit
 
@@ -67,4 +156,14 @@ description: Συμβουλές του Meshtastic Greece Community για τη �
 
 Άλλαζε μία ρύθμιση κάθε φορά και έλεγχε το αποτέλεσμα στην ίδια διαδρομή. Κράτησε σημειώσεις για τις τιμές και τις δοκιμές σου, ώστε να ξέρεις ποια αλλαγή βοήθησε. Η συχνότερη εμφάνιση στον χάρτη δεν αρκεί για να αξιολογήσεις μια εγκατάσταση.
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import AirtimeBudget from '@site/src/components/AirtimeBudget';
+import channelPositionAndroid from '@site/src/assets/app-settings/channel-position-android.webp';
+import channelPositionIos from '@site/src/assets/app-settings/channel-position-ios.webp';
+import positionPacketAndroid from '@site/src/assets/app-settings/position-packet-android.webp';
+import positionPacketIos from '@site/src/assets/app-settings/position-packet-ios.webp';
+import positionGpsAndroid from '@site/src/assets/app-settings/position-gps-android.webp';
+import positionGpsIos from '@site/src/assets/app-settings/position-gps-ios.webp';
+import telemetryAndroid from '@site/src/assets/app-settings/telemetry-android.webp';
+import telemetryIos from '@site/src/assets/app-settings/telemetry-ios.webp';

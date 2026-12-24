@@ -6,6 +6,7 @@ import {join} from 'node:path';
 
 import {describe, expect, it} from 'vitest';
 
+import {guideImages, webpSize} from '../../lib/guideImages';
 import {quickStartSteps} from './quickStartSteps';
 
 const STEP_IDS = [
@@ -88,47 +89,19 @@ describe('get-started page', () => {
 
   it('sizes every image at half its pixel size', () => {
     const mdx = readPage();
-    const fileOf = new Map(
-      [
-        ...mdx.matchAll(
-          /^import (\w+) from '@site\/src\/assets\/get-started\/([^']+\.webp)';$/gm,
-        ),
-      ].map(([, name, file]) => [name, file]),
-    );
-    const tags = [
-      ...mdx.matchAll(/<img [^>]*src=\{(\w+)\} width="(\d+)" height="(\d+)"/g),
+    const imported = [
+      ...mdx.matchAll(
+        /^import \w+ from '@site\/src\/assets\/get-started\/[^']+\.webp';$/gm,
+      ),
     ];
-    expect(tags.length).toBe(fileOf.size);
-    for (const [, name, width, height] of tags) {
-      const file = fileOf.get(name);
-      expect(file, name).toBeDefined();
-      const [w, h] = webpSize(readFileSync(join(process.cwd(), ASSETS, file!)));
+    const images = guideImages(mdx, 'get-started');
+    expect(images.length).toBe(imported.length);
+    for (const {file, width, height} of images) {
+      const [w, h] = webpSize(readFileSync(join(process.cwd(), ASSETS, file)));
       // The page shows each picture at half size for sharp high-DPI screens;
       // odd pixel heights round to the nearest whole attribute.
-      expect(
-        Math.abs(Number(width) * 2 - w),
-        `${file} width`,
-      ).toBeLessThanOrEqual(1);
-      expect(
-        Math.abs(Number(height) * 2 - h),
-        `${file} height`,
-      ).toBeLessThanOrEqual(1);
+      expect(Math.abs(width * 2 - w), `${file} width`).toBeLessThanOrEqual(1);
+      expect(Math.abs(height * 2 - h), `${file} height`).toBeLessThanOrEqual(1);
     }
   });
 });
-
-// Pixel size of a WebP file, from its first chunk header (lossy, lossless or extended).
-function webpSize(buf: Buffer): [number, number] {
-  const chunk = buf.toString('ascii', 12, 16);
-  if (chunk === 'VP8 ') {
-    return [buf.readUInt16LE(26) & 0x3fff, buf.readUInt16LE(28) & 0x3fff];
-  }
-  if (chunk === 'VP8L') {
-    const bits = buf.readUInt32LE(21);
-    return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
-  }
-  if (chunk === 'VP8X') {
-    return [buf.readUIntLE(24, 3) + 1, buf.readUIntLE(27, 3) + 1];
-  }
-  throw new Error(`not a WebP file (chunk ${chunk})`);
-}

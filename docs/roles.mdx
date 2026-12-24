@@ -4,15 +4,63 @@ description: "Ρόλοι κόμβων Meshtastic στο κοινοτικό δί�
 
 # Ρόλοι κόμβων
 
-Ο ρόλος ορίζει αν και πότε ο κόμβος σου αναμεταδίδει πακέτα άλλων. Για τους περισσότερους κόμβους, ακόμη και για σταθερούς σε ψηλό σημείο, η σωστή επιλογή είναι `CLIENT`. Το [προφίλ της κοινότητας](./configuration-generator) δεν αλλάζει τον ρόλο, οπότε τον ρυθμίζεις χωριστά στην εφαρμογή: δες [πού βρίσκεται η ρύθμιση](./get-started#έλεγξε-τις-ρυθμίσεις).
+Ο ρόλος ορίζει αν και πότε ο κόμβος σου αναμεταδίδει πακέτα άλλων. Για τους περισσότερους κόμβους, ακόμη και για σταθερούς σε ψηλό σημείο, η σωστή επιλογή είναι `CLIENT`. Το [προφίλ της κοινότητας](./configuration-generator) δεν αλλάζει τον ρόλο, οπότε τον ρυθμίζεις χωριστά στην εφαρμογή: δες [πού βρίσκεται η ρύθμιση](#ποιον-ρόλο-να-επιλέξεις).
 
 ## Ποιον ρόλο να επιλέξεις
 
 Ξεκίνα με `CLIENT` για συνηθισμένη χρήση. Με αυτόν τον ρόλο, ο κόμβος ήδη αναμεταδίδει πακέτα όταν χρειάζεται. Το `CLIENT_MUTE` δεν αναμεταδίδει πακέτα άλλων και ταιριάζει σε πρόσθετες προσωπικές συσκευές που δεν χρειάζεται να συμμετέχουν στην αναμετάδοση.
 
+<Tabs groupId="phone-os">
+<TabItem value="android" label="Android" default>
+
+Πήγαινε στο «Settings → Device configuration → Device → Device Role». Αν αλλάξεις τον ρόλο, πάτα «Save», στο τέλος της οθόνης.
+
+<figure className="guide-figure">
+  <img className="guide-shot" src={roleAndroid} width="300" height="516" loading="lazy" alt="Η λίστα Device Role ανοιχτή στο Android, με επιλεγμένο το Client." />
+  <figcaption>Για συνηθισμένη χρήση άφησε επιλεγμένο το `Client`.</figcaption>
+</figure>
+
+</TabItem>
+<TabItem value="ios" label="iOS">
+
+Πήγαινε στο «Settings → Device Configuration → Device → Device Role». Αν αλλάξεις τον ρόλο, πάτα «Save» και επιβεβαίωσε την αποθήκευση.
+
+<figure className="guide-figure">
+  <img className="guide-shot" src={roleIos} width="300" height="396" loading="lazy" alt="Η λίστα Device Role ανοιχτή στο iOS, με επιλεγμένο το Client." />
+  <figcaption>Για συνηθισμένη χρήση άφησε επιλεγμένο το `Client`.</figcaption>
+</figure>
+
+</TabItem>
+</Tabs>
+
 ### Ρόλος `CLIENT_BASE`
 
-Το `CLIENT_BASE` είναι χρήσιμο όταν ο προσωπικός σταθμός βάσης βρίσκεται σε καλύτερη θέση και χρειάζεται να εξυπηρετεί δικούς σου, ασθενέστερους κόμβους. Πρόσθεσέ τους στα `Favorites` του σταθμού βάσης: ο σταθμός αναμεταδίδει πάντα πακέτα από ή προς αυτούς. Για να προσθέσεις έναν κόμβο, σύνδεσε την εφαρμογή με τον σταθμό βάσης, κράτησε πατημένο τον κόμβο στη λίστα κόμβων και επίλεξε «Add to favorites». Ο κόμβος πρέπει να υπάρχει ήδη στη λίστα κόμβων του σταθμού. Για την υπόλοιπη κίνηση συμπεριφέρεται σαν `CLIENT`. Αν δεν έχεις αυτή την ανάγκη, κράτησε `CLIENT`.
+Το `CLIENT_BASE` είναι χρήσιμο όταν ο προσωπικός σταθμός βάσης βρίσκεται σε καλύτερη θέση και χρειάζεται να εξυπηρετεί δικούς σου, ασθενέστερους κόμβους. Πρόσθεσέ τους στα `Favorites` του σταθμού βάσης: ο σταθμός αναμεταδίδει πάντα πακέτα από ή προς αυτούς. Για να προσθέσεις έναν κόμβο, σύνδεσε την εφαρμογή με τον σταθμό βάσης και ακολούθησε τα παρακάτω βήματα για το κινητό σου. Ο κόμβος πρέπει να υπάρχει ήδη στη λίστα κόμβων του σταθμού. Για την υπόλοιπη κίνηση συμπεριφέρεται σαν `CLIENT`. Αν δεν έχεις αυτή την ανάγκη, κράτησε `CLIENT`.
+
+<Tabs groupId="phone-os">
+<TabItem value="android" label="Android" default>
+
+Στην καρτέλα «Nodes», κράτησε πατημένο τον κόμβο, πάτα «Add to favorites» και επιβεβαίωσε με «OK».
+
+<figure className="guide-figure">
+  <img className="guide-shot" src={favoriteAndroid} width="300" height="357" loading="lazy" alt="Το μενού του κόμβου m-pwrd.gr relay στο Android, με την επιλογή Add to favorites." />
+  <figcaption>Πάτα «Add to favorites».</figcaption>
+</figure>
+
+</TabItem>
+<TabItem value="ios" label="iOS">
+
+Στην καρτέλα «Nodes», πάτα τον κόμβο για να ανοίξεις τη σελίδα του. Στην ενότητα «Actions», πάτα «Add to favorites». Αν η εφαρμογή είναι συνδεδεμένη με κόμβο `CLIENT_BASE`, ζητά επιβεβαίωση: πάτα «Yes, I control this node» μόνο για δικούς σου κόμβους.
+
+Στην έκδοση 2.7.30 της εφαρμογής, το «Add to favorites» στο μενού που ανοίγει όταν κρατάς πατημένο τον κόμβο δεν λειτουργεί με `CLIENT_BASE`.
+
+<figure className="guide-figure">
+  <img className="guide-shot" src={favoriteIos} width="300" height="238" loading="lazy" alt="Η επιλογή Add to favorites στο iOS και το παράθυρο επιβεβαίωσης με το κουμπί Yes, I control this node." />
+  <figcaption>Πάτα «Add to favorites» και επιβεβαίωσε ότι ο κόμβος είναι δικός σου.</figcaption>
+</figure>
+
+</TabItem>
+</Tabs>
 
 ### Ρόλοι υποδομής
 
@@ -36,4 +84,10 @@ description: "Ρόλοι κόμβων Meshtastic στο κοινοτικό δί�
 
 <RoleRelay />
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import RoleRelay from '@site/src/components/RoleRelay';
+import roleAndroid from '@site/src/assets/app-settings/role-android.webp';
+import roleIos from '@site/src/assets/app-settings/role-ios.webp';
+import favoriteAndroid from '@site/src/assets/app-settings/favorite-android.webp';
+import favoriteIos from '@site/src/assets/app-settings/favorite-ios.webp';
