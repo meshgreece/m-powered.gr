@@ -1,14 +1,18 @@
+import {readFileSync} from 'node:fs';
+
 import {describe, expect, it} from 'vitest';
 
 import {
   COMMUNITY_BAND,
   COMMUNITY_PRESETS,
+  ZIISOR_AXES,
   chartLayout,
   curvePath,
   formatSwr,
   swrAt,
 } from './chart';
 import {ANTENNA_CURVES} from './curves';
+import {ZIISOR_CURVES} from './ziisorCurves';
 
 const byId = Object.fromEntries(ANTENNA_CURVES.map((c) => [c.id, c]));
 
@@ -110,4 +114,52 @@ describe('chart geometry', () => {
   });
   it('formats ticks with a Greek decimal comma', () =>
     expect(formatSwr(1.25)).toBe('1,25'));
+});
+
+describe('ZIISOR antennas', () => {
+  it('match the published table at 869.442 MHz', () => {
+    const [a, b] = ZIISOR_CURVES;
+    expect([a.id, b.id]).toEqual(['ziisor-a', 'ziisor-b']);
+    expect(swrAt(a.points, 869.442)).toBeCloseTo(2.27, 2);
+    expect(swrAt(b.points, 869.442)).toBeCloseTo(2.28, 2);
+  });
+  it('match the table on their page', () => {
+    const page = readFileSync(
+      new URL(
+        '../../../community/antennas/ziisor-tx868-blg-40.mdx',
+        import.meta.url,
+      ),
+      'utf8',
+    );
+    for (const c of ZIISOR_CURVES) {
+      // The table's first column is just the letter: «Κεραία Α» → «Α».
+      const row = page
+        .split('\n')
+        .find((line) => line.startsWith(`| ${c.label.slice(-1)} |`));
+      const inLabelRange = c.points
+        .filter(([mhz]) => mhz >= 826 && mhz <= 898)
+        .map(([, swr]) => swr);
+      expect(row).toContain(`\`${formatSwr(swrAt(c.points, 869.442))}\``);
+      expect(row).toContain(
+        `\`${formatSwr(Math.min(...inLabelRange))}–${formatSwr(Math.max(...inLabelRange))}\``,
+      );
+    }
+  });
+  it('run from 820 to 900 MHz inside the plot', () => {
+    const [yMin, yMax] = ZIISOR_AXES.yDomain;
+    for (const c of ZIISOR_CURVES) {
+      expect(c.points[0][0]).toBe(820);
+      expect(c.points.at(-1)![0]).toBe(900);
+      for (const [, swr] of c.points) {
+        expect(swr).toBeGreaterThanOrEqual(yMin);
+        expect(swr).toBeLessThanOrEqual(yMax);
+      }
+    }
+  });
+  it('tick every 20 MHz, every 40 on a phone', () => {
+    expect(chartLayout(640, ZIISOR_AXES).xTicks).toEqual([
+      820, 840, 860, 880, 900,
+    ]);
+    expect(chartLayout(360, ZIISOR_AXES).xTicks).toEqual([820, 860, 900]);
+  });
 });

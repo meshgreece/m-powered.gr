@@ -19,6 +19,11 @@ const sidebars: SidebarsConfig = {
           id: 'antennas/antenna-comparison-868',
           label: 'Σύγκριση κεραιών 868 MHz',
         },
+        {
+          type: 'doc',
+          id: 'antennas/ziisor-tx868-blg-40',
+          label: 'ZIISOR TX868-BLG-40',
+        },
       ],
     },
     {

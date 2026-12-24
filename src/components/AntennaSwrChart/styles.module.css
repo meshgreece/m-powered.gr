@@ -64,6 +64,25 @@
   stroke: var(--swr-55);
 }
 
+.toneZiisorA {
+  stroke: var(--tw-blue);
+}
+
+.toneZiisorB {
+  stroke: var(--tw-orange);
+}
+
+.sellerLimit {
+  stroke: var(--tw-ink);
+  stroke-width: 2;
+  stroke-dasharray: 2 3;
+}
+
+.sellerLimitLabel {
+  fill: var(--tw-ink);
+  font-size: 11px;
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;

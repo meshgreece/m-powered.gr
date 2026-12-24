@@ -4,20 +4,14 @@ import {WidgetFrame} from '@site/src/components/teaching';
 import {
   COMMUNITY_BAND,
   COMMUNITY_PRESETS,
-  Y_TICKS,
   chartLayout,
   curvePath,
   formatSwr,
 } from './chart';
 import type {AntennaId} from './chart';
-import {ANTENNA_CURVES} from './curves';
+import {CHARTS} from './charts';
+import type {ChartId} from './charts';
 import styles from './styles.module.css';
-
-const LABEL =
-  'SWR των τεσσάρων κεραιών από 850 έως 890 MHz. Οι τιμές στα 869,442 MHz (NarrowSlow) είναι στον πίνακα. Στα 869,525 MHz (LongFast), το SWR κάθε κεραίας διαφέρει από την αντίστοιχη τιμή του πίνακα κατά λιγότερο από 0,02.';
-
-const NOTE =
-  'Η σκιασμένη λωρίδα δείχνει τη ζώνη 869,4–869,65 MHz, με τις συχνότητες εκπομπής του NarrowSlow (869,442 MHz) και του LongFast (869,525 MHz).';
 
 const BAND_LABEL = COMMUNITY_PRESETS.map((p) => p.name).join(' · ');
 
@@ -26,12 +20,19 @@ const TONE: Record<AntennaId, string> = {
   mikrotik: styles.toneMikrotik,
   '24': styles.tone24,
   '55': styles.tone55,
+  'ziisor-a': styles.toneZiisorA,
+  'ziisor-b': styles.toneZiisorB,
 };
 
 /** Width the server render and first paint use, before the container is measured. */
 const DEFAULT_WIDTH = 640;
 
-export default function AntennaSwrChart() {
+export default function AntennaSwrChart({
+  chart = 'comparison',
+}: {
+  chart?: ChartId;
+}) {
+  const {axes, curves, label, note, sellerLimit} = CHARTS[chart];
   const boxRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(DEFAULT_WIDTH);
 
@@ -45,7 +46,7 @@ export default function AntennaSwrChart() {
     return () => observer.disconnect();
   }, []);
 
-  const layout = chartLayout(width);
+  const layout = chartLayout(width, axes);
   const {x, y} = layout;
   const [xMin, xMax] = [
     layout.xTicks[0],
@@ -53,29 +54,39 @@ export default function AntennaSwrChart() {
   ];
   const bandX = x(COMMUNITY_BAND.startMHz);
   const bandW = Math.max(3, x(COMMUNITY_BAND.endMHz) - bandX);
-  const plotTop = y(2.05);
-  const plotBottom = y(1);
+  const plotTop = y(axes.yDomain[1]);
+  const plotBottom = y(axes.yDomain[0]);
 
   return (
-    <WidgetFrame note={NOTE} className={styles.root}>
+    <WidgetFrame note={note} className={styles.root}>
       <div ref={boxRef} className={styles.box}>
         <svg
           className={styles.svg}
           role="img"
-          aria-label={LABEL}
+          aria-label={label}
           viewBox={`0 0 ${layout.width} ${layout.height}`}
           width={layout.width}
           height={layout.height}
         >
-          {Y_TICKS.map((s) => (
+          {axes.yTicks.map((s) => (
             <g key={s}>
-              <line
-                className={styles.grid}
-                x1={x(xMin)}
-                x2={x(xMax)}
-                y1={y(s)}
-                y2={y(s)}
-              />
+              {/* The grid leaves a gap where the seller's limit is drawn. */}
+              {(s === sellerLimit?.swr
+                ? [
+                    [xMin, sellerLimit.fromMHz],
+                    [sellerLimit.toMHz, xMax],
+                  ]
+                : [[xMin, xMax]]
+              ).map(([from, to]) => (
+                <line
+                  key={from}
+                  className={styles.grid}
+                  x1={x(from)}
+                  x2={x(to)}
+                  y1={y(s)}
+                  y2={y(s)}
+                />
+              ))}
               <text
                 className={styles.tick}
                 x={x(xMin) - 6}
@@ -112,7 +123,25 @@ export default function AntennaSwrChart() {
           >
             {BAND_LABEL}
           </text>
-          {ANTENNA_CURVES.map((c) => (
+          {sellerLimit && (
+            <>
+              <line
+                className={styles.sellerLimit}
+                x1={x(sellerLimit.fromMHz)}
+                x2={x(sellerLimit.toMHz)}
+                y1={y(sellerLimit.swr)}
+                y2={y(sellerLimit.swr)}
+              />
+              <text
+                className={styles.sellerLimitLabel}
+                x={x(sellerLimit.fromMHz)}
+                y={y(sellerLimit.swr) - 6}
+              >
+                όριο πωλητή
+              </text>
+            </>
+          )}
+          {curves.map((c) => (
             <path
               key={c.id}
               className={`${styles.curve} ${TONE[c.id]}`}
@@ -123,7 +152,7 @@ export default function AntennaSwrChart() {
         </svg>
       </div>
       <ul className={styles.legend}>
-        {ANTENNA_CURVES.map((c) => (
+        {curves.map((c) => (
           <li key={c.id}>
             <svg width="28" height="10" aria-hidden="true">
               <line
