@@ -107,7 +107,7 @@ const CORE_NODE_REFERENCES: CoreNodeReference[] = [
     prefecture: 'Νομός Αττικής',
   },
   {
-    nodeId: '3650121153',
+    nodeId: '2147462973',
     prefecture: 'Νομός Αττικής',
   },
   {
