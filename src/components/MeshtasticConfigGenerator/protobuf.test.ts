@@ -54,44 +54,44 @@ const DOWNLINK_OFF_27 = {
   },
 } as const;
 
-// Captured before firmware 2.8 support, when downlink was off; with downlink off, 2.7 output must never change.
+// Captured before firmware 2.8 support, when downlink was off, plus femLnaMode (field 106 = AUTO) since 2026-12.
 const FROZEN_27_URLS = {
   LongFast: {
     default:
-      'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggOEg0IATgDQARIAWgByAYB',
-    full: 'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggPCgsSAQIaBFRlc3QoAQoLEgECGgRCb3RzKAESDQgBOANABUgBaAHIBgE',
+      'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggOEhAIATgDQARIAWgByAYB0AYD',
+    full: 'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggPCgsSAQIaBFRlc3QoAQoLEgECGgRCb3RzKAESEAgBOANABUgBaAHIBgHQBgM',
   },
   NarrowSlow: {
     default:
-      'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA4SFhg-IAgoBjgDQARIAWgBdUpcWUTIBgE',
-    full: 'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA8KCxIBAhoEVGVzdCgBCgsSAQIaBEJvdHMoARIWGD4gCCgGOANABUgBaAF1SlxZRMgGAQ',
+      'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA4SGRg-IAgoBjgDQARIAWgBdUpcWUTIBgHQBgM',
+    full: 'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA8KCxIBAhoEVGVzdCgBCgsSAQIaBEJvdHMoARIZGD4gCCgGOANABUgBaAF1SlxZRMgGAdAGAw',
   },
 } as const;
 
-// The community defaults since 2026-12: OK to MQTT and Ignore MQTT on, downlink off.
+// The community defaults since 2026-12: OK to MQTT and Ignore MQTT on, downlink off, LNA on AUTO.
 const FROZEN_DEFAULT_URLS = {
   '2.8': {
     LongFast: {
       default:
-        'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggOEhAIATgDQARIAWgBwAYByAYB',
-      full: 'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggPCgsSAQIaBFRlc3QoAQoLEgECGgRCb3RzKAESEAgBOANABUgBaAHABgHIBgE',
+        'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggOEhMIATgDQARIAWgBwAYByAYB0AYD',
+      full: 'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggPCgsSAQIaBFRlc3QoAQoLEgECGgRCb3RzKAESEwgBOANABUgBaAHABgHIBgHQBgM',
     },
     NarrowSlow: {
       default:
-        'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA4SEggBEA04IEAESAFoAcAGAcgGAQ',
-      full: 'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA8KCxIBAhoEVGVzdCgBCgsSAQIaBEJvdHMoARISCAEQDTggQAVIAWgBwAYByAYB',
+        'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA4SFQgBEA04IEAESAFoAcAGAcgGAdAGAw',
+      full: 'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA8KCxIBAhoEVGVzdCgBCgsSAQIaBEJvdHMoARIVCAEQDTggQAVIAWgBwAYByAYB0AYD',
     },
   },
   '2.7': {
     LongFast: {
       default:
-        'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggOEhAIATgDQARIAWgBwAYByAYB',
-      full: 'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggPCgsSAQIaBFRlc3QoAQoLEgECGgRCb3RzKAESEAgBOANABUgBaAHABgHIBgE',
+        'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggOEhMIATgDQARIAWgBwAYByAYB0AYD',
+      full: 'https://meshtastic.org/e/#ChMSAQEaCExvbmdGYXN0KAE6AggPCgsSAQIaBFRlc3QoAQoLEgECGgRCb3RzKAESEwgBOANABUgBaAHABgHIBgHQBgM',
     },
     NarrowSlow: {
       default:
-        'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA4SGRg-IAgoBjgDQARIAWgBdUpcWUTABgHIBgE',
-      full: 'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA8KCxIBAhoEVGVzdCgBCgsSAQIaBEJvdHMoARIZGD4gCCgGOANABUgBaAF1SlxZRMAGAcgGAQ',
+        'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA4SHBg-IAgoBjgDQARIAWgBdUpcWUTABgHIBgHQBgM',
+      full: 'https://meshtastic.org/e/#ChUSAQEaCk5hcnJvd1Nsb3coAToCCA8KCxIBAhoEVGVzdCgBCgsSAQIaBEJvdHMoARIcGD4gCCgGOANABUgBaAF1SlxZRMAGAcgGAdAGAw',
     },
   },
 } as const;
@@ -192,6 +192,21 @@ describe('firmware versions', () => {
         ).loraConfig;
         expect(lora?.configOkToMqtt).toBe(true);
         expect(lora?.ignoreMqtt).toBe(true);
+      }
+    },
+  );
+
+  it.each(FIRMWARE_VERSIONS)(
+    'leaves the LNA on automatic for %s firmware instead of turning it off',
+    (firmware) => {
+      for (const profileId of ['LongFast', 'NarrowSlow'] as const) {
+        const lora = decodeWith(
+          profileId,
+          undefined,
+          withAdvanced({}, firmware),
+        ).loraConfig;
+        // A missing value decodes as 0, which the firmware reads as DISABLED.
+        expect(lora?.femLnaMode).toBe(3);
       }
     },
   );
@@ -426,6 +441,8 @@ describe('Meshtastic configuration profiles', () => {
         ).split('#')[1],
       );
       const legacy = decodeConfigPayload(LEGACY_PAYLOADS[profileId]);
+      // The legacy links predate femLnaMode, so set it aside.
+      if (decoded.loraConfig) decoded.loraConfig.femLnaMode = 0;
       expect(configToJson({...decoded, settings: []})).toEqual(
         configToJson({...legacy, settings: []}),
       );

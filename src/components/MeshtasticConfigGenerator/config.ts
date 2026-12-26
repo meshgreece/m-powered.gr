@@ -26,6 +26,12 @@ export const DEFAULT_POSITION_PRECISION: PositionPrecision = 14;
 export const POSITION_PRIVACY_WARNING_THRESHOLD = 16;
 export const DEFAULT_FIRMWARE: FirmwareVersion = '2.8';
 
+// FEM_LNA_Mode.AUTO (firmware 2.8.3 and later), which @meshtastic/protobufs 2.8.0
+// does not name yet. Leaving the field out means DISABLED, and importing the link
+// would then turn off the receive amplifier on boards such as the Heltec V4.
+// Older firmware keeps the amplifier on for any value except DISABLED.
+export const FEM_LNA_MODE_AUTO = 3 as Config.Config_LoRaConfig_FEM_LNA_Mode;
+
 const DEFAULT_ADDITIONAL_FLAGS = {
   uplinkEnabled: true,
   downlinkEnabled: false,

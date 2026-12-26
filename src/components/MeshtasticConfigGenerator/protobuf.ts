@@ -6,6 +6,7 @@ import {
   ADDITIONAL_CHANNELS,
   DEFAULT_EXPORT_SETTINGS,
   DEFAULT_SELECTION,
+  FEM_LNA_MODE_AUTO,
 } from './config';
 import {ADDITIONAL_CHANNEL_IDS} from './types';
 import type {
@@ -61,6 +62,7 @@ export function createChannelSet(
       hopLimit: options.hopLimit,
       configOkToMqtt: advanced.configOkToMqtt,
       ignoreMqtt: advanced.ignoreMqtt,
+      femLnaMode: FEM_LNA_MODE_AUTO,
     },
   });
 }
