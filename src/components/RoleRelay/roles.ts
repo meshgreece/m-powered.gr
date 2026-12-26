@@ -40,8 +40,8 @@ export interface RoleStep {
   caption: string;
 }
 
-// Firmware 2.8.3: shouldRebroadcastEarlyLikeRouter (ROUTER, and CLIENT_BASE for a
-// favorite's packet heard straight from it), roleAllowsCancelingDupe /
+// Firmware 2.8.4: shouldRebroadcastEarlyLikeRouter (ROUTER, and CLIENT_BASE for a
+// packet heard straight from a favorite that is not infrastructure), roleAllowsCancelingDupe /
 // perhapsCancelDupe, isRebroadcaster. S sends position (one duplicate cancels;
 // RepeatScalingModule only raises that for text). S is the only favorite.
 // N is a CLIENT farther from S, so it always relays in the client window.

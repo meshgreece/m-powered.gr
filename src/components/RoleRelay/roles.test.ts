@@ -38,7 +38,7 @@ describe('role relay scenario', () => {
     expect(out.window.Y).toBe('late');
     expect(out.cancelled).toEqual([]);
   });
-  it('favorite CLIENT_BASE hears S directly, so it relays early like a ROUTER (2.8.3)', () => {
+  it('favorite CLIENT_BASE hears S directly, so it relays early like a ROUTER (2.8.4)', () => {
     const out = relayOutcome('CLIENT_BASE', true);
     expect(out.window.Y).toBe('router');
     expect(out.cancelled).toEqual(['N']);
